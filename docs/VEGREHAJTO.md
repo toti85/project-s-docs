@@ -485,12 +485,3 @@ Az egységtesztek ezt mockolt modellel futtatják, külső hálózat és modell 
 Kernelzár alatt az élő próba nem futtatható, azt záron kívül kell ellenőrizni.
 Külső jelentésnél nincs eredeti pillanatkép: a megváltozott vagy elérhetetlen oldal
 nem hamis; az elérhető oldalon hiányzó idézet „nincs az oldalon (most)”.
-
-## Próba mód (2026-11-28, toti)
-„Ha valamit csak ki akarunk próbálni, ne kelljen ellenőrökre várni; a rendszernél marad az ellenőrzés.”
-- `proba` elfogadási szabály (`executor/acceptance.py`): mindig teljesül, „ellenőrizetlen próba” jelöléssel; a mellé adott gépi
-  szabályok (pl. `letezik:`) továbbra is számítanak; `ember`-rel együtt nincs automatikus elfogadás.
-- Indítás: `ugy inditas|folytat … --proba`; MCP `task_submit(proba=true)` (nincs független ellenőr lépés); a Főnök a specben
-  `"acceptance": ["proba"]`.
-- A próba nem vár az ürítési ablakra (`psx.proba_feladat`).
-- Élesítés: a próba eredménye önmagában sosem kerül élesbe – élő kódhoz `review_request` / végrehajtói kérés → két átnéző → `elesites.py`.
