@@ -2,11 +2,19 @@
 
 # Folytatás – hol tartunk
 
-_Utolsó frissítés: 2026-11-25 23:00 CET (Claude Code, napközbeni munka)_
+_Utolsó frissítés: 2026-11-28 22:30 CET (Claude Code)_
 
 > **A teljes rendszer leírása: `docs/RENDSZER.md`.** **Új munkamenet:** a `CLAUDE.md` automatikusan betöltődik. Utána: `ugy lista`, majd a kért ügy
 > (`ugy allapot <ügy>`, `ugy folytat <ügy>`). Rendszerellenőrzés: `systemctl status project-s-rc`,
 > `scripts/gpt-kapcsolat.sh status`.
+
+## ⏭️ HOL TARTUNK (2026-11-28 22:30 CET) – platformok, telefonos böngészés
+- **Holnap innen (toti kérése):** Fiverr gig 1 befejezése (GYIK, galériakép `ugyek/platform-strategia/eredmenyek/portfolio/gig1-galeria.png`,
+  requirements), majd gig 2 és a 7 gigből álló csomag (`ugyek/platform-strategia/eredmenyek/fiverr-gig-tervezet.md`); Oleksandra B régi üzenete.
+- **Cél (toti):** S-Browser egy felületen szerveren, telefonon és a DEV gépen (`sbrowser --hol szerver|telefon|dev`).
+- **Módszer:** toti CC-átadás („Átadás Claude-nak”, `~/bin/telefon`) + vezeték nélküli hibakeresés → adb CDP (`scripts/telefon_cdp.py`);
+  a Save gombot valódi érintéssel. Részletek a memóriában (telefonos-bongeszes-cdp).
+- Leltárak kész: Immunefi, HackenProof (DPSC-432 informative), Code4rena, Upwork/Fiverr/LinkedIn. Base Everest audit: jelölt nincs, megálló 11-29 este.
 
 ## ⏭️ HOL TARTUNK (2026-11-25 23:00 CET) – napközbeni javítások
 - **Élesítve ma (két független átnézéssel):** kiemelt cél azonosítójának fordítása, ami az „ismeretlen cél” hibát javítja (`009b71a2`);
