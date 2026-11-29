@@ -510,3 +510,6 @@ nem hamis; az elérhető oldalon hiányzó idézet „nincs az oldalon (most)”
   ellenőrzés. A felügyelő (`kerelem.atnezes_potlas`, minden ütemben) ilyenkor a párt leállítja, és a kiesett gyártókat kizárva új párt
   indít (commitonként legfeljebb 3×; a régi első feladat `atnezes_potolva` / `atnezes_potlas_kimerult` eseményt kap). Valódi
   elutasításnál nincs pótlás. Az ügygazda a kettőt külön mutatja (`atnezes_sikertelen_ellenorzes` / `atnezes_elutasitva`).
+- **Modellenkénti lehűlés** (toti, 2026-11-29): kifejezett modellű lépés (CodeWhale/OpenRouter) korlátjánál csak a `<szolgáltató>:<modell>`
+  kulcs hűl le a `providers.json`-ban (`psx.modell_kulcs`, `psx.elerheto`); fiókszintű korlát (402/egyenleg, havi/heti kvóta –
+  `psx.FIOKSZINTU`) továbbra is a teljes szolgáltatót hűti. Az átnézőválasztó (`kerelem.atnezok`) a lehűlt modellt kihagyja.
