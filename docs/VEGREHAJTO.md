@@ -513,3 +513,7 @@ nem hamis; az elérhető oldalon hiányzó idézet „nincs az oldalon (most)”
 - **Modellenkénti lehűlés** (toti, 2026-11-29): kifejezett modellű lépés (CodeWhale/OpenRouter) korlátjánál csak a `<szolgáltató>:<modell>`
   kulcs hűl le a `providers.json`-ban (`psx.modell_kulcs`, `psx.elerheto`); fiókszintű korlát (402/egyenleg, havi/heti kvóta –
   `psx.FIOKSZINTU`) továbbra is a teljes szolgáltatót hűti. Az átnézőválasztó (`kerelem.atnezok`) a lehűlt modellt kihagyja.
+- **Külső beadás szerep** (toti, 2026-11-30): `ugy inditas|folytat … --kulso-beadas` / Főnök `ps-chat inditas … --kulso-beadas` →
+  `tartalek_bekuldes="kulso-beadas"` → `kapacitas` szerep `kulso_beadas` (védett): az erős tartalék nem veszi ki a Claude-ot a láncból.
+  Indok: a make.fun-beadásokat (11-29 éjjel) a tartalékolás miatt a DeepSeek végezte – claim kód a jelentésben, másolt kód beadva, hibás táblázat.
+  A védettséget csak a szerveroldali beküldési út adhatja (a spec `tartalek_bekuldes` mezőjét a psx.submit eldobja).
