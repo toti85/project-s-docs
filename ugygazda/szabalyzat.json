@@ -73,7 +73,10 @@
   {
    "id": "elso-fizetett-megbizas",
    "leiras": "Az első fizetett megbízás (toti jóváhagyása, 2026-11-26): a Projekt-S egy platformon (Upwork, Fiverr, Immunefi, HackenProof, Code4rena…) valódi lehetőséget talál, ajánlatot készít, amelyet toti jóváhagy és bead, a munkát teljesíti, és a kifizetés igazoltan megérkezik. Valós személyazonosság, tapasztalat és referenciák; a beküldés, a szerződés, a fizetés és az azonosítás toti lépése.",
-   "meroszam": "napi: talált valódi lehetőségek, toti jóváhagyására váró ajánlatok, beadott ajánlatok, folyamatban lévő munkák; a cél teljesül: 1 igazolt kifizetés (scripts/uzletszerzes.py, ugyek/platform-strategia)"
+   "meroszam": "napi: LEADOTT munkák és ajánlatok (beadott ajánlat, bejelentett lelet, leszállított munka), toti döntésére váró kész ajánlatok, folyamatban lévő munkák; NEM mérőszám az elkészült szűrő/lánc/nyilvántartó szkriptek száma (toti, 2026-12-01). A cél teljesül: 1 igazolt kifizetés (scripts/uzletszerzes.py, ugyek/platform-strategia)",
+   "max_uj_ugy_naponta": 2,
+   "toti_dontes_ervenyes_ora": 72,
+   "_fek": "toti (2026-12-01): amíg ebben a célban a döntésére vár valami, az ügygazda erre a célra nem nyit új ügyet; egyébként legfeljebb max_uj_ugy_naponta saját ügy / 24 óra. Ok: 11-30 22:42 – 12-01 07:26 között 9 egymásra épülő szűrő/lánc-ügy nyílt."
   },
   {
    "id": "onallosag-proba-mentes",
