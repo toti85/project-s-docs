@@ -175,7 +175,7 @@ Alapelvek:
   Ismeri a rendszert (útmutató + FOLYTATAS + KEPESSEGEK + ügylista + ügyirat), utánanéz, és toti kérésére/rábólintására
   műveletet hajt végre (`ps-chat inditas|leallit|root-ker|root-jovahagy`) a megbízható feldolgozón át. Root csak toti
   saját, mentett „jóváhagyom” üzenetére. Ha a beszélgetésben kód változik, automatikusan indul a teljes tesztcsomag + egy másik gyártó kódátnézése. Tárolás csak a szerveren (`~/.local/state/project-s/beszelgetesek/`).
-- **MCP** (`mcp/server.py`, eszközlista: `mcp/README.md`): ChatGPT „Project-S Web” plugin, **38 eszköz** (verzió a `capabilities`-ben):
+- **MCP** (`mcp/server.py`, eszközlista: `mcp/README.md`): ChatGPT „Project-S Web” plugin, **42 eszköz** (verzió a `capabilities`-ben; 2026-12-03: `dev_create/list/read/search` – ChatGPT fejlesztői munkafa, D1 csak olvasás, terv: `ugyek/chatgpt-dev-hozzaferes/`):
   psx-feladatok (`task_*`), munkatér, ügyek (`ugy_*`), eredményfájlok és kép/videó-előnézet (`artifact_*`), ügynök-üzenet
   (`agent_send/poll` → Claude/Codex/Főnök), S-Browser (`browser`), telefon (`phone`, csak aktív átadás alatt, `zar`/`zar-fel`),
   és a **központi üzenetsor** (`queue_overview`, `inbox_*`). 2026-12-02 óta a ChatGPT-appban (telefonon) is működik.
@@ -303,6 +303,10 @@ Alapelvek:
 - OVH-t nem módosítjuk. A `project-s` tmux-munkamenetet nem töröljük. Git-előzményt nem írunk át.
 - Az önálló fejlődés a cél (toti, 2026-11-12): a rendszer méretét a feladat indokolja, ellenőrizhető lépésekben haladunk.
 
+## 10a. Kockázatalapú ellenőrzés (toti, 2026-12-03)
+Próba → nincs átnéző; nem kritikus, visszafordítható élő kód → teszt + visszaállítási címke + közvetlen élesítés + élő ellenőrzés; kritikus
+(jogosultság, titok, pénz, végrehajtási és élesítési kapu, védett fájlok) → két független átnéző és a kapu. Részletek és besorolás: `CLAUDE.md`.
+
 ## 10b. Helyreállítás és tanulságok (2026-11-16…18)
 Az önálló működés megszakadt, mert (1) egy ügyfeladat csak a lehűlt Codexre volt kötve (`tartalek: False`), és az ügygazda egyszerre egy aktív saját ügyet enged; (2) az éles repó egy végrehajtó-feladat miatt egy
 fejlesztési ágon állt, a `main` nem mozdult; (3) egy halott körű, nem auto szál `folyamatban` jelzője az egy-főnök-zárat (ébresztés) letiltotta; (4) az ügygazda Copilot-hívása a tokenszűrés miatt nem tudott hitelesíteni.
@@ -314,6 +318,14 @@ Szabály: végrehajtó-feladat nem vált ágat és nem commitol az éles repóba
 Helyreállítás adatvesztés nélkül, az eredeti HEAD megtartásával: teljes mentés (`~/git-incidens-20261202/`), az ép objektumok a GitHubról
 elkülönített repóba, hash-ellenőrzés, javítás másolaton, független ellenőrzés (DeepSeek), élesítés, `git fsck --full` 0 hiba.
 Megelőzés: az élő repóban `core.fsync=committed`. Jelentés: `ugyek/git-helyreallitas-20261202/eredmenyek/jelentes.md`.
+
+## 10d. Fejlesztési szakasz 2026-12 (toti, 2026-12-03)
+Három párhuzamos irány – **S Core** (önállóság, `dev_*`, üzenetsor), **S Factory** (szoftvergyár, ügy `s-factory`), **S Pilot** (személyi
+AI-asszisztens, ügy `s-pilot`): terv, mérföldkövek, gépi elfogadás, ütközési szabályok: [SZAKASZ-2026-12.md](SZAKASZ-2026-12.md).
+
+## 10e. Claude ↔ ChatGPT együttműködés (2026-12-01/02)
+Hogyan dolgozott együtt a két AI egy éjszakán át (telefonos CDP-híd + plugin), ki kezdeményezett, mi maradt meg, mi használható újra,
+és mi hiányzik (a ChatGPT nem ébreszthető a szerverről): [AI-EGYUTTMUKODES.md](AI-EGYUTTMUKODES.md).
 
 ## 11. Nyitott pontok
 - Hálózati proxy domain-engedélylistával a saját ciklusnak. Ügyenkénti eseménynapló és helyi visszaállítási próba elkészült
