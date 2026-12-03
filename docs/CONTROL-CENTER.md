@@ -21,7 +21,25 @@ meglévő psx / ügygazda / rendszerlépés / S Bridge függvényeit hívja – 
 kimenet, döntés) · Ügyek · Kapcsolati térkép (ki kinek dolgozik, élő állapottal) · Ügygazda · Rendszerlépések ·
 Modellek és költség · Önállóság · Élesítés és mentés (visszaállítási próbák, címkék) · Rendszer (erőforrás, egységek,
 journal) · Napló (minden forrásban keres) · Értesítések · S Bridge (telefon) · Terminál · Fájlok · Böngésző ·
-Főnök-szálak · Beállítások.
+Főnök-szálak · Beszélgetések (AI) · Beállítások.
+
+## Beszélgetések (AI) – S Dialogue (2026-12-03)
+Csak olvasó nézet a központi üzenetsor (`executor/uzenetsor.py`) AI–AI beszélgetéseiről (`#/beszelgetesek`, menü: Eszközök).
+- **Adat:** `GET /cc/api/beszelgetesek?resztvevok=chatgpt,claude&q=…&limit=30` → `cc_adat.beszelgetesek()`. Szál = az üzenet
+  `szal` mezője; a szálon belül a `valasz_erre` lánc szerinti mélységi sorrend (`szint`), testvérek időrendben. Üzenetenként:
+  `id, szal, valasz_erre, melyseg, felado, cimzett, tipus, prioritas, ugy, cim, tartalom` (teljes), `allapot, kritikus,
+  letrehozva, frissitve, archiv, szint`. Szűrés: `resztvevok` (alap `chatgpt,claude`: olyan szál, amelyben van e kettő
+  egymás közti üzenete; `mind` = minden), `q` (kis-/nagybetű-független részszöveg bármely üzenetben), `limit` (1–100).
+  Ismeretlen résztvevő → 400.
+- **Titok:** csak a felsorolt oszlopok kerülnek ki – `lease_id`, `lease_*`, `idempotencia_kulcs`, `kulso_ref` soha; a címben és
+  a tartalomban a kulcs-/tokenmintákat (`sk-…`, `ghp_…`, Bearer, JWT, privát kulcs, `token=…`, `lease_id=…`) `[KITAKARVA]` váltja.
+- **Csak olvas:** a tárat `mode=ro` SQLite-kapcsolattal nyitja (nem hoz létre fájlt; ha nincs tár: üres lista + `hiba`); új
+  írási művelet nincs, a hitelesítés a meglévő panel-hitelesítés. Út: `CC_UZENETSOR_DB` → `$PS_STATE_DIR` → `CC_ALLAPOT_DIR`
+  alatti `uzenetsor/uzenetsor.sqlite3` (ugyanaz, amit az író használ).
+- **Felület:** szálanként lenyitható kártya, buborékok feladó szerint (ChatGPT balra, Claude jobbra), állapot-, típus- és
+  kritikus-jelvény; mobilon teljes szélességű buborékok. Minden szöveg a `CC.h` segéddel szövegcsomópontként kerül a DOM-ba
+  (nincs `innerHTML`). Frissítés: az SSE `uzenetsor` ujjlenyomata (az SQLite-fájl és a `-wal` mérete/ideje).
+- **Teszt:** `scripts/test_panel_cc_dialogue.py` (a `scripts/tesztek.sh` része).
 
 ## Élő működés
 A `/cc/api/elo` SSE-folyam 2 mp-enként összeveti a források ujjlenyomatát, és csak a megváltozott nézetek nevét küldi;
@@ -55,6 +73,7 @@ visszaállítása: `python3 scripts/elesites.py visszaallit <elozo-címke>`.
 ## Tesztelés
 ```sh
 python3 -m unittest executor.tests.test_panel_cc            # a scripts/tesztek.sh része
+python3 scripts/test_panel_cc_dialogue.py                   # S Dialogue, a scripts/tesztek.sh része
 ~/.local/opt/bongeszo-venv/bin/python scripts/cc_bongeszo_proba.py --izolalt
 ~/.local/opt/bongeszo-venv/bin/python scripts/cc_bongeszo_proba.py --elo http://127.0.0.1:8820
 ```
