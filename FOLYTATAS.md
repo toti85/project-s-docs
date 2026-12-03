@@ -2,11 +2,50 @@
 
 # Folytatás – hol tartunk
 
-_Utolsó frissítés: 2026-11-28 22:30 CET (Claude Code)_
+_Utolsó frissítés: 2026-12-03 21:00 CET (Claude Code)_
 
 > **A teljes rendszer leírása: `docs/RENDSZER.md`.** **Új munkamenet:** a `CLAUDE.md` automatikusan betöltődik. Utána: `ugy lista`, majd a kért ügy
 > (`ugy allapot <ügy>`, `ugy folytat <ügy>`). Rendszerellenőrzés: `systemctl status project-s-rc`,
 > `scripts/gpt-kapcsolat.sh status`.
+
+## ⏭️ ÚJ SZAKASZ (2026-12-03, toti): S Core · S Factory · S Pilot – terv: `docs/SZAKASZ-2026-12.md`
+- Három párhuzamos irány, külön dev-klónokban (`core-*`, `factory-*`, `pilot-*`), a meglévő psx-szel és élesítési kapuval. Vezető: Claude Code (Fable);
+  rutin: DeepSeek; tervezés/ellenőrzés: ChatGPT (üzenetsorban átnézési kérés a tervre).
+- Fut: **F0** piackutatás (`s-factory`, t20261203-201046-5ead0e), **P0** hang/helyi modell mérés (`s-pilot`, t20261203-201049-ef2980), **C0** három javítás 2. átnézési köre.
+- Következő: C1 `dev_create/read/list/search` (Fable) ∥ P1 Pilot-mag szándékosztályozó + megerősítési kapu (Fable) ∥ F1 rangsor (DeepSeek + ChatGPT).
+- **Előzmény-dokumentum:** a 12-01/02-i Claude–ChatGPT éjszaka műszaki leírása: `docs/AI-EGYUTTMUKODES.md` (csatornák, kezdeményezés, kontextus, újrahasznosítható elemek, hiányok).
+- Tile Scout: nincs S Bridge-eszközként regisztrálva (csak `redmi` aktív) → toti: telepítés + `sbridge eszkoz-kiad`.
+
+## ⏭️ HOL TARTUNK (2026-12-03 21:00 CET) – végrehajtóváltás-javítás, NEAR-gyökérok, dev_* terv
+- **Claude-auth:** a token lejárt (`Failed to authenticate…`). Gyökérok: a psx az auth-hibát `error`-nak vette, nem `limited`-nek → nem volt átadás.
+  Javítás (dev-klón `~/project-s-dev/claude-auth-atadas`, 2 független átnézésen: Codex + DeepSeek): auth-hiba = szolgáltatókiesés, 30 napos
+  központi blokk (`auth_blokk`, egyszeri push, `claude-belepes.json`), nincs óránkénti újrapróba/ügy; `claude-token beallit|ellenoriz|allapot`
+  (rejtett bevitel, 600-as fájl, próba → feloldás). A `claude` provider kézzel előre blokkolva (providers.json). **Teendő totinak:** `claude setup-token`, majd `claude-token beallit`.
+- **NEAR (tévedés helyreigazítva):** a 320/320 mai hiba a NEAR-ToS elfogadás hiánya (nyers napló), NEM Claude-auth. Egyetlen akadály: toti elfogadja a
+  feltételeket a market.near.ai-n. Ügygazda `near:tos` + `claude:belepes` akadályjelzés (dev-klón `ugygazda-akadaly-jelzes`, átnézésen), a kezdeményező prompt
+  tiltja a miattuk nyitott új ügyet. 6 ismétlődő near-hiba ügy lezárva. Leálló-kör javítás: `near-feltetel-szunet` dc35a2d2 átnézésen.
+- **310db101** élesítve (supervisor 10:08 UTC, a commit 02:00 UTC után; `psx providers`: proba „kikapcsolva”).
+- **Ügyek:** 86 lezáratlan, csoportosítva: `ugyek/akadaly-dontes-lezaras-javaslat/eredmenyek/lezaratlan-csoportositas-20261203.md`.
+- **Üzenetsor:** `u20261202-204943-853fb9da` még `kiosztva` – a ChatGPT nem vette át (connector-Refresh + új cset kell, toti/ChatGPT).
+- **dev_* terv:** `ugyek/chatgpt-dev-hozzaferes/eredmenyek/terv.md` (7 új eszköz, minden más meglévő). Következő: D1.
+
+## ⏭️ HOL TARTUNK (2026-12-02 22:00 CET) – üzenetsor, plugin, bevétel
+- **Központi üzenetsor F0+F1 él** (`044e1752`): 9 új ChatGPT-eszköz (`queue_overview`, `inbox_*`), parancs `uzenet`; két független átnézés
+  (DeepSeek + Copilot) accept. ChatGPT postaládájában próbafeladat: `u20261202-204943-853fb9da` – toti személyesen teszteli a csetből
+  (előtte connector-Refresh + új cset). **Következő: F2** (szabálytáblás útválasztás, kézbesítés psx-be, költségkeret) – csak az F0–F1 élő
+  tesztje után; F3 panel/értesítés; F4 ChatGPT-aktiválás külön vizsgálat. Terv: `ugyek/kozponti-uzenetsor/`.
+- **Döntések (toti + ChatGPT):** munkamegosztás marad (ChatGPT irányít/átnéz – a cset ingyenes, maximálisan kihasználjuk; Claude összetett
+  fejlesztés; DeepSeek rutin + független ellenőrzés; Codex tartalék ≤ 20% heti keret); OpenAI API 0 USD; archiválás 180 nap; kritikus csak jóváhagyással.
+- **Git-sérülés helyreállítva** (15:09-es szabálytalan újraindulás): adatvesztés nincs, `core.fsync=committed`. `ugyek/git-helyreallitas-20261202/`.
+  Nyitott: a 15:09–16:41 között befejezett feladatok hook-commitjai meghiúsulhattak (a fájlok megvannak); az újraindulás oka ismeretlen.
+- **Fiverr:** gig A átdolgozva (videó T&S átnézés alatt), gig B új leírása él (12-02 07:30 UTC) → **72 óráig ne módosítsuk**. Mérés 12-02 reggel:
+  A 1 megjelenés, B/C 0. Következő mérés 12:00 és 20:00 UTC (ChatGPT kérése). Gig A csomagnevei régiek (gépről kell).
+- **YouTube Odd Tomorrow:** 5 Short kint (#1 153 néző, 33%); **#6 kész, feltöltésre vár** (`ugyek/video-csatorna/eredmenyek/odd-tomorrow-06-*`).
+  Csatornaprofil-linkek (Fiverr) a Studióban beírva, de a mentéshez toti Google-újraazonosítása kell („Tovább” → igazolás) – utána mentés, majd #6.
+- **PhoneBench v1:** kétügynökös protokoll (`ugyek/telefon-benchmark/eredmenyek/v1-protokoll-ketugynokos.md`); ChatGPT T03 tiszta futás PASS.
+  Maradék 9 feladat otthon (Wi-Fi + ADB). T01 perdöntő mérés: kikapcsolt képernyő, elavult szívverés.
+- **Telefon:** mobilneten S Bridge (`telefon …`, Shizuku `parancs`) működik; ADB/CDP csak Wi-Fi-n (port minden váltáskor új).
+- **Teendő totinak:** Claude OAuth-token cseréje; Google-újraazonosítás a Studióban; ChatGPT connector Refresh.
 
 ## ⏭️ HOL TARTUNK (2026-11-28 22:30 CET) – platformok, telefonos böngészés
 - **Holnap innen (toti kérése):** Fiverr gig 1 befejezése (GYIK, galériakép `ugyek/platform-strategia/eredmenyek/portfolio/gig1-galeria.png`,
