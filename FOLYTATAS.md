@@ -2,11 +2,29 @@
 
 # Folytatás – hol tartunk
 
-_Utolsó frissítés: 2026-11-28 22:30 CET (Claude Code)_
+_Utolsó frissítés: 2026-12-02 22:00 CET (Claude Code)_
 
 > **A teljes rendszer leírása: `docs/RENDSZER.md`.** **Új munkamenet:** a `CLAUDE.md` automatikusan betöltődik. Utána: `ugy lista`, majd a kért ügy
 > (`ugy allapot <ügy>`, `ugy folytat <ügy>`). Rendszerellenőrzés: `systemctl status project-s-rc`,
 > `scripts/gpt-kapcsolat.sh status`.
+
+## ⏭️ HOL TARTUNK (2026-12-02 22:00 CET) – üzenetsor, plugin, bevétel
+- **Központi üzenetsor F0+F1 él** (`044e1752`): 9 új ChatGPT-eszköz (`queue_overview`, `inbox_*`), parancs `uzenet`; két független átnézés
+  (DeepSeek + Copilot) accept. ChatGPT postaládájában próbafeladat: `u20261202-204943-853fb9da` – toti személyesen teszteli a csetből
+  (előtte connector-Refresh + új cset). **Következő: F2** (szabálytáblás útválasztás, kézbesítés psx-be, költségkeret) – csak az F0–F1 élő
+  tesztje után; F3 panel/értesítés; F4 ChatGPT-aktiválás külön vizsgálat. Terv: `ugyek/kozponti-uzenetsor/`.
+- **Döntések (toti + ChatGPT):** munkamegosztás marad (ChatGPT irányít/átnéz – a cset ingyenes, maximálisan kihasználjuk; Claude összetett
+  fejlesztés; DeepSeek rutin + független ellenőrzés; Codex tartalék ≤ 20% heti keret); OpenAI API 0 USD; archiválás 180 nap; kritikus csak jóváhagyással.
+- **Git-sérülés helyreállítva** (15:09-es szabálytalan újraindulás): adatvesztés nincs, `core.fsync=committed`. `ugyek/git-helyreallitas-20261202/`.
+  Nyitott: a 15:09–16:41 között befejezett feladatok hook-commitjai meghiúsulhattak (a fájlok megvannak); az újraindulás oka ismeretlen.
+- **Fiverr:** gig A átdolgozva (videó T&S átnézés alatt), gig B új leírása él (12-02 07:30 UTC) → **72 óráig ne módosítsuk**. Mérés 12-02 reggel:
+  A 1 megjelenés, B/C 0. Következő mérés 12:00 és 20:00 UTC (ChatGPT kérése). Gig A csomagnevei régiek (gépről kell).
+- **YouTube Odd Tomorrow:** 5 Short kint (#1 153 néző, 33%); **#6 kész, feltöltésre vár** (`ugyek/video-csatorna/eredmenyek/odd-tomorrow-06-*`).
+  Csatornaprofil-linkek (Fiverr) a Studióban beírva, de a mentéshez toti Google-újraazonosítása kell („Tovább” → igazolás) – utána mentés, majd #6.
+- **PhoneBench v1:** kétügynökös protokoll (`ugyek/telefon-benchmark/eredmenyek/v1-protokoll-ketugynokos.md`); ChatGPT T03 tiszta futás PASS.
+  Maradék 9 feladat otthon (Wi-Fi + ADB). T01 perdöntő mérés: kikapcsolt képernyő, elavult szívverés.
+- **Telefon:** mobilneten S Bridge (`telefon …`, Shizuku `parancs`) működik; ADB/CDP csak Wi-Fi-n (port minden váltáskor új).
+- **Teendő totinak:** Claude OAuth-token cseréje; Google-újraazonosítás a Studióban; ChatGPT connector Refresh.
 
 ## ⏭️ HOL TARTUNK (2026-11-28 22:30 CET) – platformok, telefonos böngészés
 - **Holnap innen (toti kérése):** Fiverr gig 1 befejezése (GYIK, galériakép `ugyek/platform-strategia/eredmenyek/portfolio/gig1-galeria.png`,
