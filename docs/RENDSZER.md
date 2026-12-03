@@ -21,7 +21,7 @@ Alapelvek:
 5. **Kicsi, összerakható részek** a meglévő eszközökre építve; nincs párhuzamos infrastruktúra.
 
 ## 2. Hardver és hálózat
-- Gép: `toti-server` (HP DL380 Gen9, Ubuntu 24.04, 72 mag, 125 GB RAM), felhasználó `sagent` (jelszó nélküli sudo; a
+- Gép: `toti-server` (HP DL380 Gen9, Ubuntu 24.04, 72 mag, 125 GB RAM; GPU: Tesla M60 = 2 × 8 GB, NVIDIA 580-as meghajtóval 2026-12-03 óta – számítási réteg még nincs, lásd `ugyek/s-pilot/eredmenyek/gpu-uzembe-helyezes.md`), felhasználó `sagent` (jelszó nélküli sudo; a
   végrehajtók NEM kapnak sudót). LAN `<helyi-ip>`.
 - Elérés: **Tailscale** (`<tailnet-ip>`, `<tailnet-gép>`) – csak a saját tailnetből.
   - Panel: `https://<tailnet-gép>:8443` (tailnet-only, Tailscale-identitással; Androidon telepíthető PWA).
@@ -302,10 +302,6 @@ Alapelvek:
   `FONOK_ZAR=1`); kódváltozás: teszt + commit + más gyártó átnézése + ellenőrzött élesítés. `docs/SZUPER-VEGREHAJTO.md`.
 - OVH-t nem módosítjuk. A `project-s` tmux-munkamenetet nem töröljük. Git-előzményt nem írunk át.
 - Az önálló fejlődés a cél (toti, 2026-11-12): a rendszer méretét a feladat indokolja, ellenőrizhető lépésekben haladunk.
-
-## 10a. Kockázatalapú ellenőrzés (toti, 2026-12-03)
-Próba → nincs átnéző; nem kritikus, visszafordítható élő kód → teszt + visszaállítási címke + közvetlen élesítés + élő ellenőrzés; kritikus
-(jogosultság, titok, pénz, végrehajtási és élesítési kapu, védett fájlok) → két független átnéző és a kapu. Részletek és besorolás: `CLAUDE.md`.
 
 ## 10b. Helyreállítás és tanulságok (2026-11-16…18)
 Az önálló működés megszakadt, mert (1) egy ügyfeladat csak a lehűlt Codexre volt kötve (`tartalek: False`), és az ügygazda egyszerre egy aktív saját ügyet enged; (2) az éles repó egy végrehajtó-feladat miatt egy
