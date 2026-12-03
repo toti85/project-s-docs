@@ -303,6 +303,10 @@ Alapelvek:
 - OVH-t nem módosítjuk. A `project-s` tmux-munkamenetet nem töröljük. Git-előzményt nem írunk át.
 - Az önálló fejlődés a cél (toti, 2026-11-12): a rendszer méretét a feladat indokolja, ellenőrizhető lépésekben haladunk.
 
+## 10a. Kockázatalapú ellenőrzés (toti, 2026-12-03)
+Próba → nincs átnéző; nem kritikus, visszafordítható élő kód → teszt + visszaállítási címke + közvetlen élesítés + élő ellenőrzés; kritikus
+(jogosultság, titok, pénz, végrehajtási és élesítési kapu, védett fájlok) → két független átnéző és a kapu. Részletek és besorolás: `CLAUDE.md`.
+
 ## 10b. Helyreállítás és tanulságok (2026-11-16…18)
 Az önálló működés megszakadt, mert (1) egy ügyfeladat csak a lehűlt Codexre volt kötve (`tartalek: False`), és az ügygazda egyszerre egy aktív saját ügyet enged; (2) az éles repó egy végrehajtó-feladat miatt egy
 fejlesztési ágon állt, a `main` nem mozdult; (3) egy halott körű, nem auto szál `folyamatban` jelzője az egy-főnök-zárat (ébresztés) letiltotta; (4) az ügygazda Copilot-hívása a tokenszűrés miatt nem tudott hitelesíteni.
