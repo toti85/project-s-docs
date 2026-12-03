@@ -21,7 +21,7 @@ Alapelvek:
 5. **Kicsi, összerakható részek** a meglévő eszközökre építve; nincs párhuzamos infrastruktúra.
 
 ## 2. Hardver és hálózat
-- Gép: `toti-server` (HP DL380 Gen9, Ubuntu 24.04, 72 mag, 125 GB RAM; GPU: Tesla M60 = 2 × 8 GB, NVIDIA 580-as meghajtóval 2026-12-03 óta – számítási réteg még nincs, lásd `ugyek/s-pilot/eredmenyek/gpu-uzembe-helyezes.md`), felhasználó `sagent` (jelszó nélküli sudo; a
+- Gép: `toti-server` (HP DL380 Gen9, Ubuntu 24.04, 72 mag, 125 GB RAM; GPU: Tesla M60 = 2 × 8 GB, NVIDIA 580-as meghajtóval 2026-12-03 óta – számítási réteg még nincs, lásd `ugyek/s-pilot/eredmenyek/gpu-uzembe-helyezes.md`). Lemez: 1,5 TB NVMe, LVM – gyökér 950 GB (2026-12-03-án +700 GB), `/srv/media` 100 GB, a VG-ben 437 GB tartalék, felhasználó `sagent` (jelszó nélküli sudo; a
   végrehajtók NEM kapnak sudót). LAN `<helyi-ip>`.
 - Elérés: **Tailscale** (`<tailnet-ip>`, `<tailnet-gép>`) – csak a saját tailnetből.
   - Panel: `https://<tailnet-gép>:8443` (tailnet-only, Tailscale-identitással; Androidon telepíthető PWA).
