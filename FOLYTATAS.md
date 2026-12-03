@@ -8,6 +8,16 @@ _Utolsó frissítés: 2026-12-03 21:00 CET (Claude Code)_
 > (`ugy allapot <ügy>`, `ugy folytat <ügy>`). Rendszerellenőrzés: `systemctl status project-s-rc`,
 > `scripts/gpt-kapcsolat.sh status`.
 
+## ⏭️ HOL TARTUNK (2026-12-03 22:10 UTC) – este
+- **Élesedett ma:** `dev_*` D1 (gyors út), séma-diagnosztika (`mcp_keres` az audit.log-ban), ügygazda-akadályjelzés, Claude-auth átadás + `claude-token`,
+  kockázatalapú szabály a `CLAUDE.md`-ben. **Kapunál:** NEAR leálló-kör (elfogadva, futó feladatokra vár), műszaki felhatalmazás (`CLAUDE.md`), `dev_*` D2.
+- **ChatGPT:** 21:36 UTC óta 42 eszközt lát, az `inbox_*` és `dev_*` él; F1 élő teszt mindkét irányban sikeres → **F2 indítható**. Műszaki döntések a soron át egyeztetve.
+- **Lemez:** gyökér 950 GB (686 GB szabad). 224 régi dev-klón archiválva: `~/archivum/dev-klonok-20261203/`.
+- **GPU:** Tesla M60 (2×8 GB) 580-as meghajtóval él; CUDA 12.9 fordító fent; mérés delegálva (`s-pilot`, t20261203-220010-957911). Állapot: `ugyek/s-pilot/eredmenyek/gpu-uzembe-helyezes.md`.
+- **Fut (delegálva):** GPU-mérés, S Dialogue CC-nézet (`kozponti-uzenetsor`, klón `core-s-dialogue`), F0 piackutatás 2–4. szegmens még indítandó.
+- **Következő saját munka:** D3 (`dev_exec/dev_test` zárban), D4 (`dev_review`), F2, Pilot-mag (szándék: Qwen3-4B; kockázat az eszközön, 4. osztály: bizonytalan → visszakérdezés).
+- **toti:** `claude setup-token` → `claude-token beallit`; NEAR-feltételek; Tile Scout párosítás.
+
 ## ⏭️ ÚJ SZAKASZ (2026-12-03, toti): S Core · S Factory · S Pilot – terv: `docs/SZAKASZ-2026-12.md`
 - Három párhuzamos irány, külön dev-klónokban (`core-*`, `factory-*`, `pilot-*`), a meglévő psx-szel és élesítési kapuval. Vezető: Claude Code (Fable);
   rutin: DeepSeek; tervezés/ellenőrzés: ChatGPT (üzenetsorban átnézési kérés a tervre).
