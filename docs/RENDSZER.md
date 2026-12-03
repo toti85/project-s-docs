@@ -3,8 +3,7 @@
 # Projekt S – a teljes rendszer leírása (AI-olvasónak is)
 
 _Dokumentáció frissítése: 2026-11-14 (szuper-végrehajtó: hurok, eszközjegyzék, alügynökök, modellválasztás); 2026-11-25 (éjszakai
-élesítések: független gépi elfogadás, Claude-zár, ürítési ablak, képességtár, tudásbázis, kutatólabor, árnyék-útválasztás); 2026-12-02 (ChatGPT-plugin
-38 eszköz, központi üzenetsor F0+F1, Git-helyreállítás és core.fsync, telefon 4G-n, szállítási kapu, videócsatorna, PhoneBench, szereposztás). Repó: `github.com/toti85/project-s-workshop` (privát). Ez a dokumentum önmagában érthető; a
+élesítések: független gépi elfogadás, Claude-zár, ürítési ablak, képességtár, tudásbázis, kutatólabor, árnyék-útválasztás). Repó: `github.com/toti85/project-s-workshop` (privát). Ez a dokumentum önmagában érthető; a
 részletek a hivatkozott fájlokban vannak. A mért, napi frissülő állapot: `docs/KEPESSEGEK.md`._
 
 ## 1. Mi ez, és kinek készült
@@ -162,9 +161,6 @@ Alapelvek:
 - **S Bridge 3.0** (`scripts/sbridge_szerver.py`, app: `~/project-s-android/s-bridge-3`): a telefon hídja – képernyőkép, UI-fa,
   koppintás/húzás/szöveg, appindítás, értesítések, fájlátvitel; olvasó és vezérlő parancs csak jóváhagyással
   (`sbridge jovahagy`, vagy a Control Center Telefon nézete). Leírás: [S-BRIDGE.md](S-BRIDGE.md).
-  Parancs: `~/bin/telefon` (`allapot [--friss]`, `kep`, `fa`, `koppint`, `ir`, `huz`, `app` – előtér-ellenőrzéssel, `zar`/`zar-fel`,
-  `parancs` – Shizuku-shell). **Mobilneten (4G) is működik** (Tailscale); az ADB (vezeték nélküli hibakeresés, Chrome-CDP) csak Wi-Fi-n,
-  mert az Android Wi-Fi-váltáskor kikapcsolja és új portot ad. Telefonos munka ezért elsősorban S Bridge-en.
 - **Panel** (`mcp/panel.py`, `project-s-panel.service`): feladatlista, beküldés (végrehajtó-választás), feladat-részlet
   (összefoglaló formázva, jelentésfájl-linkek, futás alatt készült fájlok, gépi ellenőrzés, **újraellenőrzés** gomb,
   elfogadás/elutasítás/leállítás), ügyek (állapot, fájlok dokumentumnézetben, „Folytatás” természetes nyelvű céllal,
@@ -175,20 +171,8 @@ Alapelvek:
   Ismeri a rendszert (útmutató + FOLYTATAS + KEPESSEGEK + ügylista + ügyirat), utánanéz, és toti kérésére/rábólintására
   műveletet hajt végre (`ps-chat inditas|leallit|root-ker|root-jovahagy`) a megbízható feldolgozón át. Root csak toti
   saját, mentett „jóváhagyom” üzenetére. Ha a beszélgetésben kód változik, automatikusan indul a teljes tesztcsomag + egy másik gyártó kódátnézése. Tárolás csak a szerveren (`~/.local/state/project-s/beszelgetesek/`).
-- **MCP** (`mcp/server.py`, eszközlista: `mcp/README.md`): ChatGPT „Project-S Web” plugin, **38 eszköz** (verzió a `capabilities`-ben):
-  psx-feladatok (`task_*`), munkatér, ügyek (`ugy_*`), eredményfájlok és kép/videó-előnézet (`artifact_*`), ügynök-üzenet
-  (`agent_send/poll` → Claude/Codex/Főnök), S-Browser (`browser`), telefon (`phone`, csak aktív átadás alatt, `zar`/`zar-fel`),
-  és a **központi üzenetsor** (`queue_overview`, `inbox_*`). 2026-12-02 óta a ChatGPT-appban (telefonon) is működik.
-  Új eszköz után a ChatGPT-ben: Beállítások → Plugins → Project-S Web → Refresh, majd új cset bekapcsolt pluginnal.
-- **Központi üzenetsor** (`executor/uzenetsor.py`, parancs: `uzenet`, MCP: `inbox_*`; terv és jelentés: `ugyek/kozponti-uzenetsor/`):
-  tartós feladat-/üzenetsor a szereplők (claude, chatgpt, fonok, deepseek, codex, toti, ugygazda) között – egyedi azonosító, prioritás
-  (0–3), válasz, állapotgép (`uj → kiosztva → folyamatban → valaszolt/elutasitva/emberre_var → lezart`, + `visszavonva`, `halott`).
-  Semmi sem törlődik (180 nap után archív tábla). Átvétel egyedi lease-szel (lejárt/idegen lease-szel nem írható eredmény), költséges
-  indítás atomi zárral + determinisztikus kulccsal (egyszer fut), hash-láncolt eseménynapló, WAL + `synchronous=FULL`, napi konzisztens
-  pillanatkép a mentésben. Hurok-/költségvédelem: mélység ≤ 8, szál ≤ 60, ≤ 3 kísérlet, feladónként ≤ 30 nyitott / ≤ 60 óránként /
-  ≤ 10 USD nyitott / ≤ 2 Codex. A ChatGPT szereplőjét a szerver rögzíti; kritikus és `emberre_var` üzenetet AI nem zár le.
-  F0+F1 él (2026-12-02); **F2** (útválasztás szabálytáblával + kézbesítés psx-be + költségkeret) és F3 (panel, értesítés) hátravan;
-  F4 (ChatGPT automatikus aktiválása) külön vizsgálat – az üzenetsor maga nem indít ChatGPT-munkamenetet.
+- **MCP** (`mcp/server.py`, `mcp/README.md`): ChatGPT „Project S” plugin – `task_submit/list/status/log/result/cancel/decide`,
+  `workspace_read/write`; ugyanazon a psx-állományon. ChatGPT-ben csak PC-n használható (mobilon platformkorlát).
 - **SSH-parancsok:** `ugy`, `psx`, `ata`, `rendszerlepes`, `kepessegek`, `codex-belepes`, `drive-belepes`, `smb-belepes`.
 
 ## 8. Mellékrendszerek
@@ -309,12 +293,6 @@ fejlesztési ágon állt, a `main` nem mozdult; (3) egy halott körű, nem auto 
 Javítások: `ugy.py` tartalek (None → a psx hosszú-limit tartaléka érvényesül), `ebresztes.fonok_dolgozik` (halott jelző törlése), `ebresztes.forras_repo_ag` (nem-main ág → sürgős jelölt), `llm_json._copilot` (GH_TOKEN csak a CLI-nek).
 Szabály: végrehajtó-feladat nem vált ágat és nem commitol az éles repóba; kódot a főnök fejlesztési példánya + ellenőrzött élesítés visz be. Részletek: `kozos/munka/rendszer-helyreallitas/`.
 
-## 10c. Git-sérülés és helyreállítás (2026-12-02)
-15:09–15:12 UTC között szabálytalan újraindulás: 7 loose objektum és `refs/remotes/origin/main` 0 bájtos lett (a 15:09-es commit).
-Helyreállítás adatvesztés nélkül, az eredeti HEAD megtartásával: teljes mentés (`~/git-incidens-20261202/`), az ép objektumok a GitHubról
-elkülönített repóba, hash-ellenőrzés, javítás másolaton, független ellenőrzés (DeepSeek), élesítés, `git fsck --full` 0 hiba.
-Megelőzés: az élő repóban `core.fsync=committed`. Jelentés: `ugyek/git-helyreallitas-20261202/eredmenyek/jelentes.md`.
-
 ## 11. Nyitott pontok
 - Hálózati proxy domain-engedélylistával a saját ciklusnak. Ügyenkénti eseménynapló és helyi visszaállítási próba elkészült
   (`docs/UGYGAZDA.md`).
@@ -358,28 +336,8 @@ A `fonok_auto` minden kör promptjába beteszi a hátralévő lépéseket; az é
 - **Az ellenőr feladatonként választható** (kapacitásgazda szerepkör-tábla): gépi/reprodukálható tesztek először, olcsó független modell előszűrőként, szükség esetén más gyártójú erős ellenőr; **Claude Code nem kötelező állomás** és nem kizárólagos ellenőr (a Claude-kapacitást nem pazaroljuk rutinellenőrzésre). Az olcsó ellenőr (pl. DeepSeek) önmagában NEM elég élesítéshez: a benchmark szerint valódi hibákat is átengedett → mellé reprodukálható teszt és bizonyíték kell.
 - Szabály változatlan: kódváltozás = teszt + független átnézés (más gyártó) + ellenőrzött élesítés; a független átnézés `| HIBA |` találata megállítja az élesítést (a főnök javítja, új átnézés).
 
-### Szereposztás (toti + ChatGPT, 2026-12-02)
-A meglévő munkamegosztás marad, mert a mérések szerint gazdaságos: **ChatGPT** (cset + plugin) irányít, koordinál, átnéz, tervez – a csetet
-maximálisan kihasználjuk, mert nem fogyasztja a Codex-keretet (27 pluginhívás után 97% maradt); **Claude Code** az összetett fejlesztéseket
-viszi; **DeepSeek** (or-olcso/codewhale) a rutinmunkát és a független ellenőrzéseket; **Codex** tartalék, csak indokolt esetben
-(működési szabály: a heti keret legfeljebb 20%-a szerveres feladatra). Kritikus változáshoz továbbra is két, eltérő gyártójú átnéző kell.
-Az OpenAI API kerete 0 USD (később 5 USD/hó teszt, külön jóváhagyással).
-
 ## Üzletszerzés (kiemelt cél: első fizetett megbízás – toti, 2026-11-26)
 `scripts/uzletszerzes.py` – a lehetőségek nyilvántartása (hash-láncolt eseménynapló, `~/.local/state/project-s/uzletszerzes/`):
 talalt → ertekelt → ajanlat_kesz (toti jóváhagyására vár) → bekuldve → elnyert → teljesites → atadva → kifizetve (+ elvetve / elveszett /
 visszalepett). A beadás, az elnyerés és a kifizetés tényét toti rögzíti; a kifizetéshez összeg és igazolás kell. A napi számok
 (`napi`) a reggeli jelentésben és a Control Center áttekintésén látszanak; a stratégia: `ugyek/platform-strategia/`.
-
-### Bevételi irány és eszközök (2026-12-01/02)
-- Arány: 60% Fiverr/közvetlen · 25% Upwork-előkészítés · 15% bounty (`ugyek/platform-strategia/eredmenyek/lehetoseg-terkep-20261201.md`).
-- **Fiverr** (fiók: totivisk): gig A „build ai agents that automate tasks with verifiable results” ($50/$150/$350), gig B árfigyelés
-  („verified delivery” leírás, 12-02), gig C web scraping. Anyagok: `ugyek/fiverr-szallitasra-kesz/`. Gig-módosítás után 72 óra csend.
-- **Ügyfélszállítási kapu:** `kozos/client-delivery-template/` + `check.py` (v3): elfogadási kritériumok gépi ellenőrzése, bizonyíték
-  SHA-256-tal, független, eltérő gyártójú átnézés a psx-nyugtából azonosítva, ZIP + `--verify-zip`. Referencia: `ugyek/demo-price-monitor-001/`.
-- **Odd Tomorrow** YouTube-csatorna (@oddtomorrowlab): valódi Projekt-S események Shortsban; gyártás `ugyek/video-csatorna/munka/0N/`
-  (edge-tts, HTML/CSS-jelenetek CDP-renderrel, ASS-felirat, villanásmérés), statisztika `eredmenyek/statisztika.jsonl`.
-- **PhoneBench** (`ugyek/telefon-benchmark/`): valódi telefonos feladatok, ADB-ből mért igazsággal; v0 9/10; v1 kétügynökös (Claude + ChatGPT).
-- **Metaculus-botok** (`~/work/metaculus-bot-tpl/`): félóránként, külön OpenRouter-kulccsal; napi összesítő a `metaculus-bot` ügyben,
-  riasztás az ügygazdának (`kulso_figyelok`), heti modell-hozzájárulás elemzés.
-
