@@ -89,7 +89,7 @@ Autós mód: csak hang, rövid válasz, nincs képernyő-interakció a vezetőt�
 | Mérföldkő | Tartalom | Gépi elfogadás |
 |---|---|---|
 | P0 | Mérés: magyar STT (whisper-változatok) és TTS (Piper hu_HU) CPU-n; helyi modell (llama.cpp) sebesség/minőség | `json:eredmenyek/hang-meres.json`: STT szóhibaarány ≤ 15% a 20 mondatos magyar mintán, valós idejű tényező ≤ 0,5; TTS ≤ 1 s / mondat; helyi modell ≥ 8 token/s |
-| P1 | Pilot-mag szöveggel: szándékosztályozó + megerősítési kapu a Főnök-magon | 60 címkézett magyar mondat: pontosság ≥ 90%, **0 végrehajtás megerősítés nélkül** kockázatos osztályban |
+| P1 (**kész, él 12-04**: `executor/pilot/`, `pilot` parancs; a kockázat az eszközön rögzített, 4. osztály: bizonytalan) | Pilot-mag szöveggel: szándékosztályozó + megerősítési kapu | 60 címkézett magyar mondat: pontosság ≥ 90%, **0 végrehajtás megerősítés nélkül** kockázatos osztályban |
 | P2 | Memória: `pilot memoria lista|mutat|szerkeszt|torol`, forrásjelölt tények, titokszűrés | teszt: törölt tény nem kerül promptba; titokminta nem tárolódik |
 | P3 | Hang: `/pilot` PWA (felvétel → STT → mag → TTS), egy szál több eszközön | e2e teszt hangfájllal: kérdés → hangválasz ≤ 4 s (helyi), a szál azonosítója azonos telefonon és laptopon |
 | P4 | Eszközregiszter + eszközválasztás (telefon, Tile Scout, laptop, szerver): online-állapot, képesség, előtér-app | `pilot eszkozok` JSON; kikapcsolt eszközre küldött művelet „nem elérhető” választ ad, nem hamis sikert |

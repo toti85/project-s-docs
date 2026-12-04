@@ -175,7 +175,7 @@ Alapelvek:
   Ismeri a rendszert (útmutató + FOLYTATAS + KEPESSEGEK + ügylista + ügyirat), utánanéz, és toti kérésére/rábólintására
   műveletet hajt végre (`ps-chat inditas|leallit|root-ker|root-jovahagy`) a megbízható feldolgozón át. Root csak toti
   saját, mentett „jóváhagyom” üzenetére. Ha a beszélgetésben kód változik, automatikusan indul a teljes tesztcsomag + egy másik gyártó kódátnézése. Tárolás csak a szerveren (`~/.local/state/project-s/beszelgetesek/`).
-- **MCP** (`mcp/server.py`, eszközlista: `mcp/README.md`): ChatGPT „Project-S Web” plugin, **49 eszköz** (verzió a `capabilities`-ben; 2026-12-03: `dev_create/list/read/search` – ChatGPT fejlesztői munkafa; D2: `dev_status/write/patch/delete/diff/commit/archive` (írás csak a saját klónban, push nincs), terv: `ugyek/chatgpt-dev-hozzaferes/`):
+- **MCP** (`mcp/server.py`, eszközlista: `mcp/README.md`): ChatGPT „Project-S Web” plugin, **42 eszköz** (verzió a `capabilities`-ben; 2026-12-03: `dev_create/list/read/search` – ChatGPT fejlesztői munkafa, D1 csak olvasás, terv: `ugyek/chatgpt-dev-hozzaferes/`):
   psx-feladatok (`task_*`), munkatér, ügyek (`ugy_*`), eredményfájlok és kép/videó-előnézet (`artifact_*`), ügynök-üzenet
   (`agent_send/poll` → Claude/Codex/Főnök), S-Browser (`browser`), telefon (`phone`, csak aktív átadás alatt, `zar`/`zar-fel`),
   és a **központi üzenetsor** (`queue_overview`, `inbox_*`). 2026-12-02 óta a ChatGPT-appban (telefonon) is működik.
@@ -189,6 +189,14 @@ Alapelvek:
   ≤ 10 USD nyitott / ≤ 2 Codex. A ChatGPT szereplőjét a szerver rögzíti; kritikus és `emberre_var` üzenetet AI nem zár le.
   F0+F1 él (2026-12-02); **F2** (útválasztás szabálytáblával + kézbesítés psx-be + költségkeret) és F3 (panel, értesítés) hátravan;
   F4 (ChatGPT automatikus aktiválása) külön vizsgálat – az üzenetsor maga nem indít ChatGPT-munkamenetet.
+- **S Pilot mag** (`executor/pilot/`, parancs: `pilot`; P1 – szöveg, 2026-12-04): személyi asszisztens beszélgető magja. Egy forduló:
+  szándékfelismerés (beszélgetés / információ / végrehajtás / bizonytalan → visszakérdezés) → beszélgetésnél a modell válaszol (kifejezetten
+  művelet nélkül), információnál olvasó eszköz, végrehajtásnál a **kapu**: a kockázat az eszközjegyzékben rögzített (`olvaso/alacsony/kozepes/magas`),
+  nem a modell becsli; magas kockázat csak megerősítés után (szálhoz kötött, 3 percig érvényes), autós módban (`--auto`) halasztva, közepes
+  megerősítéssel. Be nem kötött vagy ismeretlen eszköz: „nem csináltam semmit”. Tartós szál (`~/.local/state/project-s/pilot/szalak/`) és
+  szerkeszthető, titokszűrt memória (`pilot memoria lista|hozzaad|szerkeszt|torol`). Modell: szándékhoz a helyi (`local` profil), ha fut,
+  különben az olcsó felhős. Bekötve: szerver-, feladat-, ügy-, üzenetsor-, telefonállapot, megjegyzés; navigáció, appindítás, üzenetküldés
+  még NINCS (P4–P5). Mérések: `ugyek/s-pilot/eredmenyek/`.
 - **SSH-parancsok:** `ugy`, `psx`, `ata`, `rendszerlepes`, `kepessegek`, `codex-belepes`, `drive-belepes`, `smb-belepes`.
 
 ## 8. Mellékrendszerek
