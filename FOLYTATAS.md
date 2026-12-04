@@ -22,6 +22,11 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
   (megfelel a P0-küszöbnek; CPU-n 6 s volt), 15 perc tartós terhelés: 75 °C, csúcs 78 °C, fojtás nincs; Gemma-12B egy GPU-n 12,4 token/s.
   → a szerveres magyar hangfelismerés megvalósítható (P3). **Üzenetsor F2** megírva (`core-uzenetsor-f2`, 8316d4be: szabálytáblás útválasztás,
   kézbesítő psx-be, napi keret) – átnézésen; a **D3** harmadik változata (93fec3b3) szintén.
+- **12:40 UTC:** **S Pilot hang él** (`pilot hang be.wav --ki ki.wav`): whisper.cpp GPU-n (`project-s-whisper.service`, 1. GPU) → mag → Piper; teljes forduló
+  4,5–12 s (a felhős válaszmodell a lassú rész), kliens/mikrofon még nincs. **Kapu-holtpont:** D3 (`core-dev-d3`, 24b59ea0) és F2 (`core-uzenetsor-f2`,
+  d15abd7f) kész és zöld, de nincs működő második átnéző (CodeWhale-kulcs 50 USD-s kerete elfogyott → GLM kiesett; DeepSeek flash nem bírja a nagy diffet) –
+  **toti döntésére vár** (kulcskeret emelése / ChatGPT mint 2. átnéző / várakozás); újabb kört addig nem indítunk. **AgentPulse 0.2** (ChatGPT 5 P0 pontja)
+  a Claude-végrehajtónál: t20261204-121801-fff69c.
 - **Control Center:** S Dialogue él (`/cc` → „Beszélgetések (AI)”) – toti itt látja a ChatGPT–Fable párbeszédet; mobilon még nem néztük meg.
 - **Rendszer:** Claude-végrehajtó él (token beállítva – cserélni érdemes, képen látszott); NEAR leálló-kör, auth-átadás, műszaki felhatalmazás, kockázatalapú
   szabály élesítve. Lemez: gyökér 950 GB. Mentés 12-04: 498 MB (ok: beágyazott munkaklón az ügyben – archívumba téve; 12-05-én ellenőrizni).
