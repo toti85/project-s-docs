@@ -175,7 +175,7 @@ Alapelvek:
   Ismeri a rendszert (útmutató + FOLYTATAS + KEPESSEGEK + ügylista + ügyirat), utánanéz, és toti kérésére/rábólintására
   műveletet hajt végre (`ps-chat inditas|leallit|root-ker|root-jovahagy`) a megbízható feldolgozón át. Root csak toti
   saját, mentett „jóváhagyom” üzenetére. Ha a beszélgetésben kód változik, automatikusan indul a teljes tesztcsomag + egy másik gyártó kódátnézése. Tárolás csak a szerveren (`~/.local/state/project-s/beszelgetesek/`).
-- **MCP** (`mcp/server.py`, eszközlista: `mcp/README.md`): ChatGPT „Project-S Web” plugin, **49 eszköz** (verzió a `capabilities`-ben; 2026-12-03: `dev_create/list/read/search` – ChatGPT fejlesztői munkafa; D2: `dev_status/write/patch/delete/diff/commit/archive` (írás csak a saját klónban, push nincs), terv: `ugyek/chatgpt-dev-hozzaferes/`):
+- **MCP** (`mcp/server.py`, eszközlista: `mcp/README.md`): ChatGPT „Project-S Web” plugin, **51 eszköz** (verzió a `capabilities`-ben; 2026-12-03: `dev_create/list/read/search` – ChatGPT fejlesztői munkafa; D2: `dev_status/write/patch/delete/diff/commit/archive` (írás csak a saját klónban, push nincs), terv: `ugyek/chatgpt-dev-hozzaferes/`):
   psx-feladatok (`task_*`), munkatér, ügyek (`ugy_*`), eredményfájlok és kép/videó-előnézet (`artifact_*`), ügynök-üzenet
   (`agent_send/poll` → Claude/Codex/Főnök), S-Browser (`browser`), telefon (`phone`, csak aktív átadás alatt, `zar`/`zar-fel`),
   és a **központi üzenetsor** (`queue_overview`, `inbox_*`). 2026-12-02 óta a ChatGPT-appban (telefonon) is működik.
@@ -187,10 +187,7 @@ Alapelvek:
   indítás atomi zárral + determinisztikus kulccsal (egyszer fut), hash-láncolt eseménynapló, WAL + `synchronous=FULL`, napi konzisztens
   pillanatkép a mentésben. Hurok-/költségvédelem: mélység ≤ 8, szál ≤ 60, ≤ 3 kísérlet, feladónként ≤ 30 nyitott / ≤ 60 óránként /
   ≤ 10 USD nyitott / ≤ 2 Codex. A ChatGPT szereplőjét a szerver rögzíti; kritikus és `emberre_var` üzenetet AI nem zár le.
-  F0+F1 él (2026-12-02; ChatGPT élő teszt: 12-03). **F2** (2026-12-04, `executor/uzenet_kezbesito.py`, szabálytábla: `executor/uzenet_utvalasztas.json`,
-  időzítő: `project-s-uzenet-kezbesito.timer` 3 percenként): az `auto` üzeneteket szabálytábla osztja ki (kritikus/döntést igénylő → toti), a `deepseek`/`codex`
-  címzettű üzenetből psx-próbafeladat lesz (címzettenként egy aktív, napi 2 USD keret indítás előtti foglalással, legfeljebb egyszeri indítás),
-  az eredmény válaszüzenet. A `claude` (aktív munkamenet) és a `chatgpt` üzenetei nem kézbesülnek automatikusan. F3 részben él (S Dialogue nézet);
+  F0+F1 él (2026-12-02); **F2** (útválasztás szabálytáblával + kézbesítés psx-be + költségkeret) és F3 (panel, értesítés) hátravan;
   F4 (ChatGPT automatikus aktiválása) külön vizsgálat – az üzenetsor maga nem indít ChatGPT-munkamenetet.
 - **S Pilot mag** (`executor/pilot/`, parancs: `pilot`; P1 – szöveg, 2026-12-04): személyi asszisztens beszélgető magja. Egy forduló:
   szándékfelismerés (beszélgetés / információ / végrehajtás / bizonytalan → visszakérdezés) → beszélgetésnél a modell válaszol (kifejezetten
