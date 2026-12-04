@@ -187,13 +187,7 @@ Alapelvek:
   indítás atomi zárral + determinisztikus kulccsal (egyszer fut), hash-láncolt eseménynapló, WAL + `synchronous=FULL`, napi konzisztens
   pillanatkép a mentésben. Hurok-/költségvédelem: mélység ≤ 8, szál ≤ 60, ≤ 3 kísérlet, feladónként ≤ 30 nyitott / ≤ 60 óránként /
   ≤ 10 USD nyitott / ≤ 2 Codex. A ChatGPT szereplőjét a szerver rögzíti; kritikus és `emberre_var` üzenetet AI nem zár le.
-  F0+F1 él (2026-12-02). **F2-A – útválasztás** (`executor/uzenet_utvalaszto.py` + `uzenet_utvalasztas.json`, időzítő-unit:
-  `install/systemd-user/project-s-uzenet-utvalaszto.timer` – az élesítés NEM telepíti, bekapcsolása külön lépés): az `auto` címzettű
-  üzenetekhez szabálytábla rendel címzettet (az első illeszkedő szabály dönt: kritikus/döntést igénylő/értesítés → toti, átnézés →
-  chatgpt, minden más → fonok; AI-feladó a sajátját nem kapja vissza, emberi feladó tétele nála marad). Végrehajtót NEM indít, pénzt
-  NEM költ, saját állapota nincs. Külön fizetős indító nem épül (toti + ChatGPT, 2026-12-04): az a Főnök/psx meglévő feladata – a
-  Főnök bekötése a neki címzett üzenetekre külön, kapuzott lépés (ma a `fonok` postaládát még semmi nem olvassa). F3 (panel,
-  értesítés) hátravan;
+  F0+F1 él (2026-12-02); **F2** (útválasztás szabálytáblával + kézbesítés psx-be + költségkeret) és F3 (panel, értesítés) hátravan;
   F4 (ChatGPT automatikus aktiválása) külön vizsgálat – az üzenetsor maga nem indít ChatGPT-munkamenetet.
 - **S Pilot mag** (`executor/pilot/`, parancs: `pilot`; P1 – szöveg, 2026-12-04): személyi asszisztens beszélgető magja. Egy forduló:
   szándékfelismerés (beszélgetés / információ / végrehajtás / bizonytalan → visszakérdezés) → beszélgetésnél a modell válaszol (kifejezetten
