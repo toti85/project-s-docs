@@ -18,6 +18,10 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 - **S Factory:** F0 (16 jelölt) → F1 (két független rangsor, döntés: `f1-dontes.md`) → **F3: AgentPulse MVP kész** (`ugyek/s-factory/munka/agentpulse`:
   52 teszt, selftest, demo zöld; a Claude-végrehajtó építette a specifikációmból). Következő: saját használat (pl. napi mentés figyelése), riasztási
   csatornák, MCP-szerver; közzététel/ár/licenc toti döntése.
+- **07:35 UTC kiegészítés:** GPU-mérés 2 kész (`ugyek/s-pilot/eredmenyek/gpu-meres-2.md`): **Whisper large-v3-turbo GPU-n 1,1 s/mondat, szóhiba 15%**
+  (megfelel a P0-küszöbnek; CPU-n 6 s volt), 15 perc tartós terhelés: 75 °C, csúcs 78 °C, fojtás nincs; Gemma-12B egy GPU-n 12,4 token/s.
+  → a szerveres magyar hangfelismerés megvalósítható (P3). **Üzenetsor F2** megírva (`core-uzenetsor-f2`, 8316d4be: szabálytáblás útválasztás,
+  kézbesítő psx-be, napi keret) – átnézésen; a **D3** harmadik változata (93fec3b3) szintén.
 - **Control Center:** S Dialogue él (`/cc` → „Beszélgetések (AI)”) – toti itt látja a ChatGPT–Fable párbeszédet; mobilon még nem néztük meg.
 - **Rendszer:** Claude-végrehajtó él (token beállítva – cserélni érdemes, képen látszott); NEAR leálló-kör, auth-átadás, műszaki felhatalmazás, kockázatalapú
   szabály élesítve. Lemez: gyökér 950 GB. Mentés 12-04: 498 MB (ok: beágyazott munkaklón az ügyben – archívumba téve; 12-05-én ellenőrizni).

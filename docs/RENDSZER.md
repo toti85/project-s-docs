@@ -187,10 +187,7 @@ Alapelvek:
   indítás atomi zárral + determinisztikus kulccsal (egyszer fut), hash-láncolt eseménynapló, WAL + `synchronous=FULL`, napi konzisztens
   pillanatkép a mentésben. Hurok-/költségvédelem: mélység ≤ 8, szál ≤ 60, ≤ 3 kísérlet, feladónként ≤ 30 nyitott / ≤ 60 óránként /
   ≤ 10 USD nyitott / ≤ 2 Codex. A ChatGPT szereplőjét a szerver rögzíti; kritikus és `emberre_var` üzenetet AI nem zár le.
-  F0+F1 él (2026-12-02; ChatGPT élő teszt: 12-03). **F2** (2026-12-04, `executor/uzenet_kezbesito.py`, szabálytábla: `executor/uzenet_utvalasztas.json`,
-  időzítő: `project-s-uzenet-kezbesito.timer` 3 percenként): az `auto` üzeneteket szabálytábla osztja ki (kritikus/döntést igénylő → toti), a `deepseek`/`codex`
-  címzettű üzenetből psx-próbafeladat lesz (címzettenként egy aktív, napi 2 USD keret indítás előtti foglalással, legfeljebb egyszeri indítás),
-  az eredmény válaszüzenet. A `claude` (aktív munkamenet) és a `chatgpt` üzenetei nem kézbesülnek automatikusan. F3 részben él (S Dialogue nézet);
+  F0+F1 él (2026-12-02); **F2** (útválasztás szabálytáblával + kézbesítés psx-be + költségkeret) és F3 (panel, értesítés) hátravan;
   F4 (ChatGPT automatikus aktiválása) külön vizsgálat – az üzenetsor maga nem indít ChatGPT-munkamenetet.
 - **S Pilot mag** (`executor/pilot/`, parancs: `pilot`; P1 – szöveg, 2026-12-04): személyi asszisztens beszélgető magja. Egy forduló:
   szándékfelismerés (beszélgetés / információ / végrehajtás / bizonytalan → visszakérdezés) → beszélgetésnél a modell válaszol (kifejezetten
