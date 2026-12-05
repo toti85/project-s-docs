@@ -114,10 +114,6 @@ lehűlés vége, 7 napos használat/limit/kész/költség, és a `waiting_model`
 - Felhasználói szintű llama.cpp (CPU, b12398 kiadás, `~/.local/opt/llamacpp/`), modellek `~/.local/share/project-s/modellek/`;
   szolgáltatás: `project-s-llama.service` (user, `install/systemd-user/`), csak `127.0.0.1:11434` – ez a psx `local` végpontja
   (a `modellek.json` `local` profilja, név: `qwen3-4b-instruct`). Sudo, GPU-meghajtó, hálózati változás nem kellett.
-- **2026-12-04: GPU-s háttér.** A szolgáltatás a `scripts/llama-indit.sh`-t indítja: ha az NVIDIA-meghajtó és a CUDA-s llama.cpp
-  (`~/.local/opt/llamacpp/llama-b12398-cuda`, forrásból fordítva a Tesla M60-ra) elérhető, GPU-n fut (`-ngl 99`, 3 párhuzamos hely, 24k kontextus – ~5,5 GB a 8 GB-ból),
-  különben a korábbi CPU-s módban; kényszerítés: `PS_LLAMA_MOD=cpu|gpu`. Mérés GPU-n: Qwen3-4B 31 token/s (CPU: ~12,5), szándékfelismerés
-  mediánja 1,2 s; négy párhuzamos kérés ~60 token/s. Részletek: `ugyek/s-pilot/eredmenyek/gpu-meres.md`.
 - Mérés (Xeon E5-2699 v3, 72 szál, `llama-bench`, pp512/tg64):
   | modell | szál | előfeldolgozás tok/s | generálás tok/s |
   |---|---|---|---|
