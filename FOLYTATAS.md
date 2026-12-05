@@ -7,7 +7,6 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 > **A teljes rendszer leírása: `docs/RENDSZER.md`.** **Új munkamenet:** a `CLAUDE.md` automatikusan betöltődik. Utána: `ugy lista`, majd a kért ügy
 > (`ugy allapot <ügy>`, `ugy folytat <ügy>`). Rendszerellenőrzés: `systemctl status project-s-rc`,
 > `scripts/gpt-kapcsolat.sh status`.
-> **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f).
 
 ## ⏭️ HOL TARTUNK (2026-12-04 07:20 UTC) – éjszakai önálló munka után
 - **ChatGPT közvetlen fejlesztő (`dev_*`):** D1 és **D2 él** (49 eszköz: create/list/read/search + status/write/patch/delete/diff/commit/archive; a ChatGPT
