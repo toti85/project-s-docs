@@ -345,6 +345,25 @@ AI-asszisztens, ügy `s-pilot`): terv, mérföldkövek, gépi elfogadás, ütkö
 Hogyan dolgozott együtt a két AI egy éjszakán át (telefonos CDP-híd + plugin), ki kezdeményezett, mi maradt meg, mi használható újra,
 és mi hiányzik (a ChatGPT nem ébreszthető a szerverről): [AI-EGYUTTMUKODES.md](AI-EGYUTTMUKODES.md).
 
+## 10f. Történeti döntések és szerepek (visszanyerve 2026-12-04)
+Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; részletek, idézetek és források:
+[`ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md`](../ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md)
+(korabeli állapot, a commitazonosítók nincsenek ellenőrizve).
+- **Elv:** „ne építs párhuzamos rendszert, a meglévőt bővítsd” – 11-03 23:12 („ne… nagy keretrendszert”), 11-04 (psx-, ügynök-megrendelés),
+  11-14 (célvezérlés), 11-18…20, 11-23 („Ne hozz létre párhuzamos Főnököt vagy PSX-et”), 11-24, 12-02 20:21; a forrásokban 35+ előfordulás.
+  A 11-12-i döntés („az önálló fejlődés a cél”) ezt nem oldotta fel: új komponens csak érdemi hiányra.
+- **Szereplánc (keletkezés sorrendjében):** MCP-plugin (11-03, első cél: a ChatGPT indítson feladatot) → ügyek, „végrehajtva ≠ elfogadva”
+  (11-04) → psx, Claude-független végrehajtó (11-04) → panel (mobilon a plugin nem ment) → ügygazda (11-12 09:31) → Főnök (11-12 18:49) →
+  szuperplugin ChatGPT ⇄ Főnök (11-19/20) → kétátnézős kapu, kérelemrendszer (11-23) → központi üzenetsor (12-02).
+- **A Főnök eredeti célja** (toti, 11-12): „olyan főnök kell mint most Claude code… a panelbe, ahol ki tudom választani hozzá a modellt” –
+  Claude Code panelbe épített, választható modellű megfelelője, oka a Claude-limit. Később önálló célrendszer (11-14), szerepkör több erős
+  modellel (11-18), operatív vezető (11-23), üzenetsorban csak bizonytalan útválasztás (12-02).
+- **Fordulópontok:** 11-08 minden végrehajtó teljes jog, CodeWhale zár nélkül · 11-10 „csak visszafelé korlátozzuk” – védőkorlát elvetve ·
+  11-13 automatikus élesítés, védett fájl tartós felhatalmazása · 11-14 a Főnök hívásplafon nélkül · 11-16…23 háromszori helyreállítás ·
+  11-24 maraton, toti a ChatGPT és Claude Code „kézi futára” · 11-28 próba mód · 11-29 infra-szünet, első fizetett megbízás a cél ·
+  12-01 ügygazda-fék („leszállított munka”) · 12-01/02 ChatGPT egyenrangú társ, plugin P0/P1 · 12-02 üzenetsor-terv.
+- **2026-12-04:** az F2 saját jóváhagyása visszavonva; döntés: F2-A csak útválasztás, fizetős indító nem épül, Főnök-híd külön.
+
 ## 11. Nyitott pontok
 - Hálózati proxy domain-engedélylistával a saját ciklusnak. Ügyenkénti eseménynapló és helyi visszaállítási próba elkészült
   (`docs/UGYGAZDA.md`).
