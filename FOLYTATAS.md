@@ -2,11 +2,38 @@
 
 # Folytatás – hol tartunk
 
-_Utolsó frissítés: 2026-12-03 21:00 CET (Claude Code)_
+_Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 
 > **A teljes rendszer leírása: `docs/RENDSZER.md`.** **Új munkamenet:** a `CLAUDE.md` automatikusan betöltődik. Utána: `ugy lista`, majd a kért ügy
 > (`ugy allapot <ügy>`, `ugy folytat <ügy>`). Rendszerellenőrzés: `systemctl status project-s-rc`,
 > `scripts/gpt-kapcsolat.sh status`.
+
+## ⏭️ HOL TARTUNK (2026-12-04 07:20 UTC) – éjszakai önálló munka után
+- **ChatGPT közvetlen fejlesztő (`dev_*`):** D1 és **D2 él** (49 eszköz: create/list/read/search + status/write/patch/delete/diff/commit/archive; a ChatGPT
+  élőben használta). **D3** (`dev_exec`, `dev_test` – bubblewrap, hálózat/titok nélkül, `.git` csak olvasható, a valódi tesztcsomag a homokozóban zöld)
+  átnézésen (`core-dev-d3`, 216ea72d); **D4** (`dev_review` → meglévő kapu) megírva (`core-dev-d4`), a D3 után küldendő (rebase kell).
+- **S Pilot:** **mag P1 él** (`pilot "…"`, `pilot cseveg`, `pilot memoria …`, `--auto`): szándék → beszélgetés | olvasó eszköz | kapu; kockázat az
+  eszközön; megerősítés; tartós szál; memória. **Helyi modell GPU-n él** (`project-s-llama.service` → `scripts/llama-indit.sh`, Qwen3-4B, 31 token/s) –
+  a szándékfelismerés már helyben fut. Hiányzik: hang (P3), eszközregiszter + navigáció/app (P4–P5). Whisper/tartós hő/12B mérés fut: t20261204-065023-46cae9.
+- **S Factory:** F0 (16 jelölt) → F1 (két független rangsor, döntés: `f1-dontes.md`) → **F3: AgentPulse MVP kész** (`ugyek/s-factory/munka/agentpulse`:
+  52 teszt, selftest, demo zöld; a Claude-végrehajtó építette a specifikációmból). Következő: saját használat (pl. napi mentés figyelése), riasztási
+  csatornák, MCP-szerver; közzététel/ár/licenc toti döntése.
+- **07:35 UTC kiegészítés:** GPU-mérés 2 kész (`ugyek/s-pilot/eredmenyek/gpu-meres-2.md`): **Whisper large-v3-turbo GPU-n 1,1 s/mondat, szóhiba 15%**
+  (megfelel a P0-küszöbnek; CPU-n 6 s volt), 15 perc tartós terhelés: 75 °C, csúcs 78 °C, fojtás nincs; Gemma-12B egy GPU-n 12,4 token/s.
+  → a szerveres magyar hangfelismerés megvalósítható (P3). **Üzenetsor F2** megírva (`core-uzenetsor-f2`, 8316d4be: szabálytáblás útválasztás,
+  kézbesítő psx-be, napi keret) – átnézésen; a **D3** harmadik változata (93fec3b3) szintén.
+- **12:40 UTC:** **S Pilot hang él** (`pilot hang be.wav --ki ki.wav`): whisper.cpp GPU-n (`project-s-whisper.service`, 1. GPU) → mag → Piper; teljes forduló
+  4,5–12 s (a felhős válaszmodell a lassú rész), kliens/mikrofon még nincs. **Kapu-holtpont:** D3 (`core-dev-d3`, 24b59ea0) és F2 (`core-uzenetsor-f2`,
+  d15abd7f) kész és zöld, de nincs működő második átnéző (CodeWhale-kulcs 50 USD-s kerete elfogyott → GLM kiesett; DeepSeek flash nem bírja a nagy diffet) –
+  **toti döntésére vár** (kulcskeret emelése / ChatGPT mint 2. átnéző / várakozás); újabb kört addig nem indítunk. **AgentPulse 0.2** (ChatGPT 5 P0 pontja)
+  a Claude-végrehajtónál: t20261204-121801-fff69c.
+- **Control Center:** S Dialogue él (`/cc` → „Beszélgetések (AI)”) – toti itt látja a ChatGPT–Fable párbeszédet; mobilon még nem néztük meg.
+- **Rendszer:** Claude-végrehajtó él (token beállítva – cserélni érdemes, képen látszott); NEAR leálló-kör, auth-átadás, műszaki felhatalmazás, kockázatalapú
+  szabály élesítve. Lemez: gyökér 950 GB. Mentés 12-04: 498 MB (ok: beágyazott munkaklón az ügyben – archívumba téve; 12-05-én ellenőrizni).
+- **Költség:** OpenRouter-egyenleg ~7,5 USD (12 óra alatt 6,76 USD ment el, főleg átnézési körökre) – építés a Claude-végrehajtóval, kevesebb átnézési kör.
+- **Tanulság:** a DeepSeek flash a többlépéses feladatokon rendre kifut a 60 fordulóból → kutatás/építés a Claude-végrehajtóra; a GLM és a Codex
+  átnézései valós hibákat fogtak (titokellenőr-megkerülés ékezetes fájlnévvel, SCRUB env, archiválási zár) – a kritikus kapu megéri.
+- **toti:** új Claude-token (a mostani képen látszott); NEAR-feltételek; Tile Scout párosítás; AgentPulse közzétételi döntések; a `pilot` kipróbálása.
 
 ## ⏭️ HOL TARTUNK (2026-12-03 22:10 UTC) – este
 - **Élesedett ma:** `dev_*` D1 (gyors út), séma-diagnosztika (`mcp_keres` az audit.log-ban), ügygazda-akadályjelzés, Claude-auth átadás + `claude-token`,
