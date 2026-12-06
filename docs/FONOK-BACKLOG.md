@@ -352,17 +352,3 @@ A fejlesztések élesítése külön feltételekhez kötött; az akadályozott t
   egységéből, és a külső írási eszközök (S-Browser beküldés, e-mail, S Bridge írás) tiltása próba módban.
 - **Stratégia (toti):** a modellenkénti lehűlés után az infrastruktúra-bővítés szünetel; a Főnök kapacitása az S-Browserrel támogatott
   valódi bevételszerzésre megy (Fiverr-gigek, Upwork-ajánlatok, bounty).
-
-## Történeti háttér (visszanyerve 2026-12-04)
-- **Előzmény (11-08):** a panel Beszélgetés-oldala (`executor/beszelgetes.py`), mert toti a Claude-limit alatt nem tudott kivel egyeztetni.
-- **Megrendelés (toti, 11-12 18:49):** „olyan főnök kell mint most Claude code ami innen mindent megépített… a panelbe, ahol ki tudom
-  választani hozzá a modellt is” – választható modellű (Claude/Codex/Copilot/OpenRouter) főügynök, tartós munkaállapottal, automatikus
-  helyettesítéssel limitnél, külön, más gyártójú ellenőrrel; „a meglévő panel és végrehajtórendszer bővítése”. Oka a Claude-limit.
-- **Követelmény (11-12/13):** Claude Code kerete nélkül is végigvigye a fejlesztés → teszt → átnézés → commit → élesítés láncot.
-- **Változás:** 11-13 éjjel ez a teendőlista indult („amíg alszom…”) · 11-14 hívásplafon nélkül, teljes hozzáférés; teendőlistából állandó
-  célrendszer, az ügygazda aktiválja · 11-18 szerepkör, amelyet több erős modell tölthet be · 11-23 „szerveroldali operatív vezető”, de a
-  jogosultsági reformot Claude Code kapta · 11-24 eredeti cél újrafogalmazva: önálló modellválasztás és tanulás, céltól az ellenőrzött
-  eredményig ember nélkül · 11-29 üzletszerzés, Claude Code utólag ellenőriz · 12-01 „Claude már vezeti a munkát” · 12-02 az üzenetsorban
-  csak a bizonytalan útválasztási esetekben dönt.
-- Bizonytalan: az eredeti modellfelfedezési Főnök-feladat szövegét 11-24-én sem találták meg.
-- Részletek és források: `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (12-06: ChatGPT-oldali kiegészítéssel) (2.1 szakasz).
