@@ -346,6 +346,12 @@ AI-asszisztens, ügy `s-pilot`): terv, mérföldkövek, gépi elfogadás, ütkö
 Hogyan dolgozott együtt a két AI egy éjszakán át (telefonos CDP-híd + plugin), ki kezdeményezett, mi maradt meg, mi használható újra,
 és mi hiányzik (a ChatGPT nem ébreszthető a szerverről): [AI-EGYUTTMUKODES.md](AI-EGYUTTMUKODES.md).
 
+## 10g. Független átnézők és saját jóváhagyás (2026-12-06)
+- Kapu-átnézők (`executor/kerelem.py` ATNEZOK): Codex (openai), Copilot `gemini-4-argon` (google; toti jóváhagyása 12-06), GLM és DeepSeek
+  OpenRouteren, ingyenes tartalékok. A Copilot-modell gyártója `psx.copilot_gyarto` (gpt/o* → openai, gemini → google, grok → xai,
+  kimi → moonshot, claude/üres → anthropic, ismeretlen → fail-closed). A szerző minden futott lépésének gyártója kizárva (pótlásnál is).
+- toti (12-06): saját mérlegelésű jóváhagyás engedélyezve; próba mód a nem élő munkára; a ChatGPT élesedés után maga is átnézi.
+
 ## 10f. Történeti döntések és szerepek (visszanyerve 2026-12-04)
 Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; részletek, idézetek és források:
 [`ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md`](../ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md)

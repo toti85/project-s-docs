@@ -9,6 +9,17 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 > `scripts/gpt-kapcsolat.sh status`.
 > **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
 
+## ⏭️ HOL TARTUNK (2026-12-06 18:40 UTC)
+- **D3 él** (`dev_exec`, `dev_test`; élesítés 439fbe96, MCP újraindítva 18:29; élő próba: dev_exec hálózat nélkül /work-ben, dev_test teljes
+  csomag zöld, archiválás rendben). 27 átnézési kör után saját jóváhagyással (toti 12-06 engedélye); 3 nyitott lelet:
+  `ugyek/chatgpt-dev-hozzaferes/eredmenyek/d3-sajat-jovahagyas-20261206.md`. **Következő: D4** (`dev_review`) rebase + kapu.
+- **Kapubővítés él** (4ba594a0): Copilot `gemini-4-argon` (google) független átnéző; Claude-szerzőhöz a pár **Codex + Copilot Gemini**
+  (OpenRouter-kredit nélkül is). A Copilot-modell gyártója egy helyen (`psx.copilot_gyarto`; ismeretlen → fail-closed); a kapu
+  átnézője nem válthat szolgáltatót (`tartalek: false`). Nyitott lelet: MCP `review_request` a teljes szerzői gyártóhalmazt adja át.
+- **Saját jóváhagyás** (toti 12-06): „A saját jóváhagyást engedélyezem, végig. És a próba módot is használd… Később a ChatGPT maga
+  átnézi, ha már élesedik.” Két átnéző továbbra is fut; szűk leletnél jóváhagyás + rögzítés; titok/pénz érdemi leletnél javítás.
+- **Főnök** újra dolgozik (szálcsere 136eb1a9, 12-06 05:18 óta). **Copilot** (40 USD-s előfizetés) próbákra és átnézésre használva.
+
 ## ⏭️ HOL TARTUNK (2026-12-05 07:55 UTC)
 - **Irányváltás (toti + ChatGPT, 12-04 este):** a Főnök arra való, amit az F2 fizetős indítója újraépített volna → **F2-A (csak útválasztás) él**
   (c1911cad; `project-s-uzenet-utvalaszto.timer` 3 percenként; auto: kritikus/döntés/értesítés → toti, átnézés → chatgpt, minden más → fonok;
