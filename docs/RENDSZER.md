@@ -175,7 +175,7 @@ Alapelvek:
   Ismeri a rendszert (útmutató + FOLYTATAS + KEPESSEGEK + ügylista + ügyirat), utánanéz, és toti kérésére/rábólintására
   műveletet hajt végre (`ps-chat inditas|leallit|root-ker|root-jovahagy`) a megbízható feldolgozón át. Root csak toti
   saját, mentett „jóváhagyom” üzenetére. Ha a beszélgetésben kód változik, automatikusan indul a teljes tesztcsomag + egy másik gyártó kódátnézése. Tárolás csak a szerveren (`~/.local/state/project-s/beszelgetesek/`).
-- **MCP** (`mcp/server.py`, eszközlista: `mcp/README.md`): ChatGPT „Project-S Web” plugin, **51 eszköz** (verzió a `capabilities`-ben; 2026-12-03: `dev_create/list/read/search` – ChatGPT fejlesztői munkafa; D2: `dev_status/write/patch/delete/diff/commit/archive` (írás csak a saját klónban, push nincs), terv: `ugyek/chatgpt-dev-hozzaferes/`):
+- **MCP** (`mcp/server.py`, eszközlista: `mcp/README.md`): ChatGPT „Project-S Web” plugin, **49 eszköz** (verzió a `capabilities`-ben; 2026-12-03: `dev_create/list/read/search` – ChatGPT fejlesztői munkafa; D2: `dev_status/write/patch/delete/diff/commit/archive` (írás csak a saját klónban, push nincs), terv: `ugyek/chatgpt-dev-hozzaferes/`):
   psx-feladatok (`task_*`), munkatér, ügyek (`ugy_*`), eredményfájlok és kép/videó-előnézet (`artifact_*`), ügynök-üzenet
   (`agent_send/poll` → Claude/Codex/Főnök), S-Browser (`browser`), telefon (`phone`, csak aktív átadás alatt, `zar`/`zar-fel`),
   és a **központi üzenetsor** (`queue_overview`, `inbox_*`). 2026-12-02 óta a ChatGPT-appban (telefonon) is működik.
@@ -187,7 +187,14 @@ Alapelvek:
   indítás atomi zárral + determinisztikus kulccsal (egyszer fut), hash-láncolt eseménynapló, WAL + `synchronous=FULL`, napi konzisztens
   pillanatkép a mentésben. Hurok-/költségvédelem: mélység ≤ 8, szál ≤ 60, ≤ 3 kísérlet, feladónként ≤ 30 nyitott / ≤ 60 óránként /
   ≤ 10 USD nyitott / ≤ 2 Codex. A ChatGPT szereplőjét a szerver rögzíti; kritikus és `emberre_var` üzenetet AI nem zár le.
-  F0+F1 él (2026-12-02); **F2** (útválasztás szabálytáblával + kézbesítés psx-be + költségkeret) és F3 (panel, értesítés) hátravan;
+  F0+F1 él (2026-12-02). **F2-A – útválasztás** (`executor/uzenet_utvalaszto.py` + `uzenet_utvalasztas.json`, időzítő-unit:
+  `project-s-uzenet-utvalaszto.timer`, 3 percenként – **él 2026-12-05 07:35 UTC óta**, élesítés: c1911cad, élő próba: auto→fonok és
+  auto(átnézés)→chatgpt rendben): az `auto` címzettű
+  üzenetekhez szabálytábla rendel címzettet (az első illeszkedő szabály dönt: kritikus/döntést igénylő/értesítés → toti, átnézés →
+  chatgpt, minden más → fonok; AI-feladó a sajátját nem kapja vissza, emberi feladó tétele nála marad). Végrehajtót NEM indít, pénzt
+  NEM költ, saját állapota nincs. Külön fizetős indító nem épül (toti + ChatGPT, 2026-12-04): az a Főnök/psx meglévő feladata – a
+  Főnök bekötése a neki címzett üzenetekre külön, kapuzott lépés (ma a `fonok` postaládát még semmi nem olvassa). F3 (panel,
+  értesítés) hátravan;
   F4 (ChatGPT automatikus aktiválása) külön vizsgálat – az üzenetsor maga nem indít ChatGPT-munkamenetet.
 - **S Pilot mag** (`executor/pilot/`, parancs: `pilot`; P1 – szöveg, 2026-12-04): személyi asszisztens beszélgető magja. Egy forduló:
   szándékfelismerés (beszélgetés / információ / végrehajtás / bizonytalan → visszakérdezés) → beszélgetésnél a modell válaszol (kifejezetten
@@ -197,6 +204,10 @@ Alapelvek:
   szerkeszthető, titokszűrt memória (`pilot memoria lista|hozzaad|szerkeszt|torol`). Modell: szándékhoz a helyi (`local` profil), ha fut,
   különben az olcsó felhős. Bekötve: szerver-, feladat-, ügy-, üzenetsor-, telefonállapot, megjegyzés; navigáció, appindítás, üzenetküldés
   még NINCS (P4–P5). Mérések: `ugyek/s-pilot/eredmenyek/`.
+  **Hang (P3 alapja, 2026-12-04, `executor/pilot/hang.py`):** `pilot hang be.wav --ki valasz.wav` – felismerés (whisper.cpp large-v3-turbo GPU-n,
+  `project-s-whisper.service`, 127.0.0.1:11436, 1. GPU) → mag → felolvasás (Piper `hu_HU-anna-medium`, `~/.local/opt/piper-venv`,
+  hangok: `~/.local/share/project-s/hangok`). Élő mérés: felismerés ~1,2 s, felolvasás ~1 s, a mag 2–10 s (a felhős válaszmodell a lassú rész);
+  teljes forduló 4,5–12 s. Kliens (PWA, mikrofon) még nincs.
 - **SSH-parancsok:** `ugy`, `psx`, `ata`, `rendszerlepes`, `kepessegek`, `codex-belepes`, `drive-belepes`, `smb-belepes`.
 
 ## 8. Mellékrendszerek
@@ -334,6 +345,25 @@ AI-asszisztens, ügy `s-pilot`): terv, mérföldkövek, gépi elfogadás, ütkö
 ## 10e. Claude ↔ ChatGPT együttműködés (2026-12-01/02)
 Hogyan dolgozott együtt a két AI egy éjszakán át (telefonos CDP-híd + plugin), ki kezdeményezett, mi maradt meg, mi használható újra,
 és mi hiányzik (a ChatGPT nem ébreszthető a szerverről): [AI-EGYUTTMUKODES.md](AI-EGYUTTMUKODES.md).
+
+## 10f. Történeti döntések és szerepek (visszanyerve 2026-12-04)
+Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; részletek, idézetek és források:
+[`ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md`](../ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md)
+(korabeli állapot, a commitazonosítók nincsenek ellenőrizve).
+- **Elv:** „ne építs párhuzamos rendszert, a meglévőt bővítsd” – 11-03 23:12 („ne… nagy keretrendszert”), 11-04 (psx-, ügynök-megrendelés),
+  11-14 (célvezérlés), 11-18…20, 11-23 („Ne hozz létre párhuzamos Főnököt vagy PSX-et”), 11-24, 12-02 20:21; a forrásokban 35+ előfordulás.
+  A 11-12-i döntés („az önálló fejlődés a cél”) ezt nem oldotta fel: új komponens csak érdemi hiányra.
+- **Szereplánc (keletkezés sorrendjében):** MCP-plugin (11-03, első cél: a ChatGPT indítson feladatot) → ügyek, „végrehajtva ≠ elfogadva”
+  (11-04) → psx, Claude-független végrehajtó (11-04) → panel (mobilon a plugin nem ment) → ügygazda (11-12 09:31) → Főnök (11-12 18:49) →
+  szuperplugin ChatGPT ⇄ Főnök (11-19/20) → kétátnézős kapu, kérelemrendszer (11-23) → központi üzenetsor (12-02).
+- **A Főnök eredeti célja** (toti, 11-12): „olyan főnök kell mint most Claude code… a panelbe, ahol ki tudom választani hozzá a modellt” –
+  Claude Code panelbe épített, választható modellű megfelelője, oka a Claude-limit. Később önálló célrendszer (11-14), szerepkör több erős
+  modellel (11-18), operatív vezető (11-23), üzenetsorban csak bizonytalan útválasztás (12-02).
+- **Fordulópontok:** 11-08 minden végrehajtó teljes jog, CodeWhale zár nélkül · 11-10 „csak visszafelé korlátozzuk” – védőkorlát elvetve ·
+  11-13 automatikus élesítés, védett fájl tartós felhatalmazása · 11-14 a Főnök hívásplafon nélkül · 11-16…23 háromszori helyreállítás ·
+  11-24 maraton, toti a ChatGPT és Claude Code „kézi futára” · 11-28 próba mód · 11-29 infra-szünet, első fizetett megbízás a cél ·
+  12-01 ügygazda-fék („leszállított munka”) · 12-01/02 ChatGPT egyenrangú társ, plugin P0/P1 · 12-02 üzenetsor-terv.
+- **2026-12-04:** az F2 saját jóváhagyása visszavonva; döntés: F2-A csak útválasztás, fizetős indító nem épül, Főnök-híd külön.
 
 ## 11. Nyitott pontok
 - Hálózati proxy domain-engedélylistával a saját ciklusnak. Ügyenkénti eseménynapló és helyi visszaállítási próba elkészült
