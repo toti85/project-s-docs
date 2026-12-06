@@ -53,7 +53,6 @@ Két csatorna volt, időben egymás után és részben párhuzamosan.
   óránként; reggeli mérés 07:15-re) – ezek az átiratban felhasználói üzenetként jelennek meg, de Claude saját ütemezései.
 - **[MÉRT]** A központi üzenetsorból (F1, 12-02 este óta él) a ChatGPT azóta **egyetlen `inbox_*` hívást sem tett** (audit: 0) – a két
   neki címzett üzenet `kiosztva` állapotban áll. A sor működik, de a ChatGPT-oldali séma nem frissült, és nincs, ami felébressze.
-  _Megjegyzés (2026-12-04): az audit.log szerint 64 `inbox_list` és 36 `inbox_send` hívás volt – a fenti megállapítás az akkori állapot._
 
 ## 4. Hogyan maradt meg a kontextus
 | Oldal | Mechanizmus | Korlát |
@@ -129,7 +128,6 @@ sablont); a Send JS-kattintásra nem megy; a connector-Refresh csak előtérben,
    kontextus a ChatGPT-fiókban ragad.
 3. **A híd segédszkriptje nincs a repóban** (`/tmp`-ben volt). Ha a hidat újra használjuk, a 7. pont mintájából kell `scripts/`-be tenni, teszttel.
 4. **Séma-frissítés:** a ChatGPT a 12-03-i ellenőrzéskor is csak a régi 29 eszközt hívta; az `inbox_*` használata igazolatlan.
-   _(2026-12-04: az audit.log szerint 64 `inbox_list` és 36 `inbox_send` hívás volt – a fenti megállapítás az akkori állapot.)_
 5. **Egy hosszú cset = egy hibapont:** a ChatGPT kontextusa egy beszélgetésben él; új cset után a szerveroldali állapotból kell felépíteni
    (ehhez kell egy rövid, mindig friss „helyzetkép” fájl – ma a `FOLYTATAS.md` tölti be).
 
@@ -149,16 +147,3 @@ sablont); a Send JS-kattintásra nem megy; a connector-Refresh csak előtérben,
 | 02:17–05:14 | óránkénti átadás-hosszabbítás (`send_later`) |
 | 06:09–06:55 | reggeli mérés, eredmény elküldve a ChatGPT-nek, válasz kiolvasva |
 | 07:30 | gig B publikálva – toti jóváhagyásával |
-
-## 10. Előzmény: a ChatGPT szerepének alakulása (visszanyerve 2026-12-04)
-- **11-03 → 11-11 – tanácsadó, szerverkapcsolat nélkül:** a „GPT projekt” dokumentumokból dolgozott, a hosszú utasítások szerzője volt;
-  **toti volt a kézi futár** (bemásolta Claude Code-nak, és visszavitte a jelentést). A rendszer első célja mégis a ChatGPT → szerver
-  feladatindítás volt (MCP, 11-03), de a plugin mobilon nem működött (11-04) → panel.
-- **11-18 → 11-20 – pluginos szereplő:** szerverjelentést ad a pluginból; szuperplugin (`fonok_send`/`fonok_poll`), közvetlen csatorna a
-  Főnökhöz. Claude Code felé 11-24-én még mindig csak totin át ért el („Innen nem tudom átadni az utasítást…”).
-- **11-23 / 11-24:** „stratégiai irányítás és a tulajdonossal való kommunikáció” / „stratégiai irányítás és ellenőrzés”.
-- **11-30:** Super Plugin-os „stratégiai elemző és koordinátor” (a Codex a végrehajtó).
-- **12-01 23:16 – egyenrangú társ:** toti: „Ne vedd konkrét utasításnak GPT ajánlását, hanem közösen hozzátok ki a legjobbat.”
-  12-02: a cset ingyenes kapacitás; 19:25 toti: „Nem biztos hogy kell nekünk új szereposztás.” 12-03: egyenrangú műszaki fejlesztőtárs (CLAUDE.md).
-- Megfigyelés: a kézi futár szerep a telefonos hídon (12-01/02) is megmaradt, csak Claude vette át totitól; a szerveroldali megoldás a
-  központi üzenetsor. Források: `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (2.5 szakasz).
