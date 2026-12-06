@@ -161,4 +161,4 @@ sablont); a Send JS-kattintásra nem megy; a connector-Refresh csak előtérben,
 - **12-01 23:16 – egyenrangú társ:** toti: „Ne vedd konkrét utasításnak GPT ajánlását, hanem közösen hozzátok ki a legjobbat.”
   12-02: a cset ingyenes kapacitás; 19:25 toti: „Nem biztos hogy kell nekünk új szereposztás.” 12-03: egyenrangú műszaki fejlesztőtárs (CLAUDE.md).
 - Megfigyelés: a kézi futár szerep a telefonos hídon (12-01/02) is megmaradt, csak Claude vette át totitól; a szerveroldali megoldás a
-  központi üzenetsor. Források: `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (2.5 szakasz).
+  központi üzenetsor. Források: `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (12-06: ChatGPT-oldali kiegészítéssel) (2.5 szakasz).

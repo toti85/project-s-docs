@@ -7,7 +7,7 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 > **A teljes rendszer leírása: `docs/RENDSZER.md`.** **Új munkamenet:** a `CLAUDE.md` automatikusan betöltődik. Utána: `ugy lista`, majd a kért ügy
 > (`ugy allapot <ügy>`, `ugy folytat <ügy>`). Rendszerellenőrzés: `systemctl status project-s-rc`,
 > `scripts/gpt-kapcsolat.sh status`.
-> **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f).
+> **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
 
 ## ⏭️ HOL TARTUNK (2026-12-05 07:55 UTC)
 - **Irányváltás (toti + ChatGPT, 12-04 este):** a Főnök arra való, amit az F2 fizetős indítója újraépített volna → **F2-A (csak útválasztás) él**
