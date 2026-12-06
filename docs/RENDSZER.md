@@ -349,8 +349,7 @@ Hogyan dolgozott együtt a két AI egy éjszakán át (telefonos CDP-híd + plug
 ## 10f. Történeti döntések és szerepek (visszanyerve 2026-12-04)
 Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; részletek, idézetek és források:
 [`ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md`](../ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md)
-(korabeli állapot, a commitazonosítók nincsenek ellenőrizve). 2026-12-06: kiegészítve a ChatGPT-oldali előzményekkel
-(forrásminőség-jelöléssel: [CHATGPT-VISSZAKERESÉS] / [AKTUÁLIS CSET] / [SZERVER]).
+(korabeli állapot, a commitazonosítók nincsenek ellenőrizve).
 - **Elv:** „ne építs párhuzamos rendszert, a meglévőt bővítsd” – 11-03 23:12 („ne… nagy keretrendszert”), 11-04 (psx-, ügynök-megrendelés),
   11-14 (célvezérlés), 11-18…20, 11-23 („Ne hozz létre párhuzamos Főnököt vagy PSX-et”), 11-24, 12-02 20:21; a forrásokban 35+ előfordulás.
   A 11-12-i döntés („az önálló fejlődés a cél”) ezt nem oldotta fel: új komponens csak érdemi hiányra.

@@ -365,4 +365,4 @@ A fejlesztések élesítése külön feltételekhez kötött; az akadályozott t
   eredményig ember nélkül · 11-29 üzletszerzés, Claude Code utólag ellenőriz · 12-01 „Claude már vezeti a munkát” · 12-02 az üzenetsorban
   csak a bizonytalan útválasztási esetekben dönt.
 - Bizonytalan: az eredeti modellfelfedezési Főnök-feladat szövegét 11-24-én sem találták meg.
-- Részletek és források: `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (12-06: ChatGPT-oldali kiegészítéssel) (2.1 szakasz).
+- Részletek és források: `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (2.1 szakasz).
