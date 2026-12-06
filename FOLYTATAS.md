@@ -9,6 +9,15 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 > `scripts/gpt-kapcsolat.sh status`.
 > **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
 
+## ⏭️ HOL TARTUNK (2026-12-06 20:40 UTC)
+- **D4 él** (`dev_review`, 52 MCP-eszköz; élesítés 23cfc741, MCP újraindítva 20:31): a ChatGPT a saját munkafája commitját (tiszta munkafa,
+  saját commit, erre a commitra zöld dev_test) a meglévő kétátnézős kapuba küldheti; munkafa- és kvótazár alatt, napi ≤ 4 commit,
+  a kapu átnézési feladatain tilos a task_decide. Átnézők: Copilot Gemini + DeepSeek (pótlás). Élő próba: előfeltételek rendben.
+  **A ChatGPT dev_* képessége így teljes: D1–D4.**
+- **Tesztcsomag gyorsítva** (3182e4a2): 296 s → ~125 s (a kapu ellenőrzési korlátja 300 s – emiatt bukott egy átnézés).
+- **Codex heti korlát: 2026-12-10 09:12 UTC-ig nem elérhető** → kritikus átnézés addig Copilot Gemini + GLM/DeepSeek (OpenRouter).
+- Nyitott követő javítások: D3 (3 lelet), kapu (MCP review_request szerzői gyártóhalmaz) – lásd a saját jóváhagyási jegyzőkönyveket.
+
 ## ⏭️ HOL TARTUNK (2026-12-06 18:40 UTC)
 - **D3 él** (`dev_exec`, `dev_test`; élesítés 439fbe96, MCP újraindítva 18:29; élő próba: dev_exec hálózat nélkül /work-ben, dev_test teljes
   csomag zöld, archiválás rendben). 27 átnézési kör után saját jóváhagyással (toti 12-06 engedélye); 3 nyitott lelet:
