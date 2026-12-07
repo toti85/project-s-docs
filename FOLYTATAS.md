@@ -9,6 +9,24 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 > `scripts/gpt-kapcsolat.sh status`.
 > **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
 
+## ⏭️ HOL TARTUNK (2026-12-07 21:00 UTC) – Claude Code-keret kimerül, szerda (12-09) reggel indul újra
+
+**Innen folytasd (sorrendben):**
+1. `uzenet lista --cimzett claude` – a ChatGPT üzenetei; a D4 teljes lánca (munkafa `gpt/d4-hasznos-1207`, Pilot `_szerver_allapot`) átment-e a kapun.
+2. **NEAR újra fut** (`project-s-near.timer` enabled, 12-07 20:48 óta). Ellenőrizd a naplót (`~/.local/state/project-s/near/naplo.jsonl`, a 6882. sortól):
+   `hiba`, `ajanlat`, `ajanlat_szoveg_ellenorzes`, `szoveg_bukasok` az állapotban. Ismétlődő bukás (> 2/hirdetés) vagy hibás küldés → `systemctl --user disable --now project-s-near.timer`.
+   Valódi ajánlat az új kóddal még NEM született: az előírt fejlécek és a 2-es plafon élő működése nincs igazolva. Állapotmentés: `allapot.json.mentes-20261207-visszakapcsolas`.
+   Összesítőt a ChatGPT kért (két kör naplója, költség, timer-állapot) – az első két kör: 0 hiba, 0 szövegírás, 0 ajánlat, 0 költség.
+3. **Laptop** `desktop-5jggrsk` (<tailnet-ip>, user `home`, kulcs `~/.ssh/project_s_hp_dev`, SSH csak tailnetről): toti jóváhagyta a hat film/mese + Office ISO
+   törlését (~30 GB), a `15.12.Калинка.mp4` MARAD, Pictures/Desktop\Marianna érinthetetlen. A gép 12-07 este le volt csukva. Ha elérhető:
+   `ugyek/kozponti-uzenetsor/munka/laptop-psfut.sh ugyek/kozponti-uzenetsor/munka/laptop-torles-jovahagyva-20261207.ps1` (előtte/utána mér), eredmény totinak és a ChatGPT-nek.
+   Felmérés: C: 220 GB foglalt / 3 GB szabad; Pictures 75,8 (428 videó 45,2), Desktop 55,2, Downloads 37,8 GB.
+4. Kis követők: `GIT_VED` a `kerelem.git()` segédbe (kritikus fájl → kapu); `_gitlinkek` tabulátoros név; `IRAS_UT` csak akkor említse a fejléceket, ha vannak;
+   `K.kikapcsolva()` ellenőrzés a szövegírás ELÉ; `audit.log` argv-rögzítés mérlegelése; Whisper MemoryMax + healthcheck (gyors út).
+5. Gyári szerver migrálása: toti adataira vár. toti teendője: Claude-token és az átiratban látszó hitelesítő adatok cseréje.
+
+**Ma (12-07) élesedett:** mentés B, Főnök-híd, D3 gitlink-rés (10i), NEAR szöveghurok (10j) – mind kritikus kapun, egy-egy körrel; mérés: `a-proba-atnezesi-korpusz-20261207.md`.
+
 ## ⏭️ HOL TARTUNK (2026-12-07 07:05 UTC) – toti: „rátok bízom, állítsatok ébresztőket és dolgozzatok”
 - **Munkamód (toti 12-07):** a sok ellenőrzés a fennakadás és a költség → **előátnézés** (`scripts/eloatnezes.py <klón>`, EGY átnéző, próba),
   a formális kétátnézős kapu csak a tiszta változatra; körplafon 3 (felülvizsgálati pont, nem automatizmus); követő leletek kötegelve.
