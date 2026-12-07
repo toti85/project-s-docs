@@ -346,6 +346,16 @@ AI-asszisztens, ügy `s-pilot`): terv, mérföldkövek, gépi elfogadás, ütkö
 Hogyan dolgozott együtt a két AI egy éjszakán át (telefonos CDP-híd + plugin), ki kezdeményezett, mi maradt meg, mi használható újra,
 és mi hiányzik (a ChatGPT nem ébreszthető a szerverről): [AI-EGYUTTMUKODES.md](AI-EGYUTTMUKODES.md).
 
+## 10i. dev_*: gazdaoldali Git-hívások altár-bejárás nélkül (2026-12-07)
+
+A `dev_exec` homokozójában futó program beágyazott Git-tárat hozhat létre (követett gitlink útvonalán is) saját konfigurációval
+(`core.fsmonitor`, szűrők). A gazdán futó `git status` az altárban ezt a szerver jogával futtatná. Ezért az `mcp/dev.py` minden
+munkafa-hívása a `GIT_VED` konfigurációval megy, a status/diff `--ignore-submodules=all` jelzőt kap, a `dev_commit` gitlinket nem módosít
+(`_gitlinkek`), és a `kerelem.atnezes_inditas` status-hívása is védett. **Szabály:** ChatGPT-munkafán (`~/project-s-dev/gpt-*`) gazdaoldali
+`git status`-t csak altár-bejárás nélkül szabad futtatni. Regresszió: `test_gitlink_alatti_beagyazott_tar_konfiguracioja_nem_fut_a_gazdan`,
+`test_atnezes_inditas_nem_futtat_beagyazott_tar_konfiguraciot` (mindkettő pozitív kontrollal). Ismert korlát: az `audit.log` a `dev_exec`
+bemenetének csak a lenyomatát őrzi.
+
 ## 10h. Mentés: a feladat-munkafák `kozos/` másolatai (B változat, 2026-12-07)
 A napi mentés (`scripts/mentes.sh`) a `psx/tasks/*/work/kozos` KÖVETETT, VÁLTOZATLAN fájljait kihagyja, ha bizonyítottan visszaállíthatók
 (lezárt feladat, a HEAD az `origin/main` őse vagy a mentésbe tett bundle fedi, tiszta fa); helyettük manifest (sha256, mód, symlink-cél)

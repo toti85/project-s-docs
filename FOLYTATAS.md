@@ -23,6 +23,12 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
   10:02-es mentés **270,9 MB** (előtte 342–363 MB), 583 feladat / 51 547 fájl kihagyva manifesttel + bundle-lel; `mentes-allapot`:
   meret_ok, proba_rendben, **sikeres_nap: true**. Visszaállítás: `scripts/mentes_kozos.py visszaallit` (RENDSZER 10h). Nyitott: a Drive-
   feltöltés 403 kvótahibája (régi `mentes-drive-kvotahiba` ügy).
+- **D3 gitlink-rés lezárva** (élesítés 12-07 16:00, 88bae492 / 9ec546d4; kritikus kapu egy körben): a `dev_exec` követett gitlink útvonalán
+  létrehozott beágyazott tár `core.fsmonitor` parancsát a gazdán futó `git status` a homokozón KÍVÜL futtatta (Codex-lelet, D3 19. kör,
+  nyitva maradt; a korpuszmérés hozta elő, élő kódon reprodukálva). Javítás: `mcp/dev.py` `GIT_VED` + `--ignore-submodules=all`, a commit nem
+  érint gitlinket, `kerelem.py` status védve. Élőben igazolva (a reprodukció már nem fut). Audit: a gpt-* munkafákban és az archívumban nincs
+  beágyazott tár; az `audit.log` csak bemenet-lenyomatot őriz (korlát). Mérés: `ugyek/kozponti-uzenetsor/eredmenyek/a-proba-atnezesi-korpusz-20261207.md`.
+  Főnök-híd utóellenőrzés: Codex-limit alatt a Főnök MCP-köre DeepSeeken eszközhívás-plafonba fut – szűk megbízást kell adni neki.
 - **Főnök-híd él** (élesítés 12:32, 51558990; előátnézés tiszta, a formális kapu egy körben): a `fonok_auto` 10 perces köre a központi sor
   `fonok`-tételeit a meglévő MCP-csatornába teszi, a válasz visszaíródik. **Élő, végponttól végpontig igazolva:** 12:40-kor átvette a két
   régi tételt, 13:00-ra az egyik `valaszolt` (érdemi, helyes válasz az üres-ügy hurokról), a másik folyamatban. Figyelés:
