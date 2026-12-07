@@ -23,6 +23,11 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
   10:02-es mentés **270,9 MB** (előtte 342–363 MB), 583 feladat / 51 547 fájl kihagyva manifesttel + bundle-lel; `mentes-allapot`:
   meret_ok, proba_rendben, **sikeres_nap: true**. Visszaállítás: `scripts/mentes_kozos.py visszaallit` (RENDSZER 10h). Nyitott: a Drive-
   feltöltés 403 kvótahibája (régi `mentes-drive-kvotahiba` ügy).
+- **NEAR ajánlatszöveg-hurok javítva** (élesítés 12-07 17:37 és 18:02; 5bcbafee + 26c013c7; kritikus kapu, mindkét kör első átnézésre):
+  ok: 30 „lobster-ai” hirdetés GitHub-felhasználónevet + csillagozást és kötött fejléceket kért, a besorolás vállalhatónak ítélte, a bíráló
+  mindet elutasította, a bukás nem rögzült (185 kísérlet egy hirdetésre). Javítás: fiókművelet-előszűrő modell nélkül (tárolt besorolásra is),
+  változatlan leírásra max. 2 szövegkísérlet 6 óra szünettel, előírt fejlécek az írónak + gépi ellenőrzés. Élő állapot másolatán igazolva
+  (30/30 „nem”, 0 szövegírás, 0 értesítés). **A `project-s-near.timer` még ÁLL** – visszakapcsolás a ChatGPT-vel egyeztetve.
 - **D3 gitlink-rés lezárva** (élesítés 12-07 16:00, 88bae492 / 9ec546d4; kritikus kapu egy körben): a `dev_exec` követett gitlink útvonalán
   létrehozott beágyazott tár `core.fsmonitor` parancsát a gazdán futó `git status` a homokozón KÍVÜL futtatta (Codex-lelet, D3 19. kör,
   nyitva maradt; a korpuszmérés hozta elő, élő kódon reprodukálva). Javítás: `mcp/dev.py` `GIT_VED` + `--ignore-submodules=all`, a commit nem

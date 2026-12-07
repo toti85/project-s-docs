@@ -356,6 +356,16 @@ munkafa-hívása a `GIT_VED` konfigurációval megy, a status/diff `--ignore-sub
 `test_atnezes_inditas_nem_futtat_beagyazott_tar_konfiguraciot` (mindkettő pozitív kontrollal). Ismert korlát: az `audit.log` a `dev_exec`
 bemenetének csak a lenyomatát őrzi.
 
+## 10j. NEAR-munkás: ajánlatszöveg-hurok elleni védelem (2026-12-07)
+
+- **Fiókművelet-előszűrő** (`near_minoseg.fiokmuvelet`, `FIOKMUVELET`): saját külső fiók megnevezését, csillagozást, követést, megosztást,
+  csatlakozást kérő hirdetés modellhívás nélkül `kulso_cselekves` / `nem`; a tárolt, korábban „vállalható” besorolást is felülbírálja
+  (`ajanlat_tesz`), értesítés nélkül.
+- **Korlátos újrapróbálás** (`near_munkas.szoveg_ujraprobalhato`, állapot: `szoveg_bukasok`): változatlan leírásra legfeljebb
+  `SZOVEG_PROBA_MAX` = 2 ajánlatszöveg-kísérlet, köztük `SZOVEG_PROBA_SZUNET_ORA` = 6 óra; a jelöltszűrő és a kézi ajánlatparancs is betartja.
+- **Előírt ajánlatformátum** (`kotelezo_fejlecek`): a vevő által az ajánlatban megkövetelt szakaszfejléceket az író megkapja, a gépi
+  ellenőrzés a bíráló előtt számon kéri (hiányzó fejléc, rossz kezdés).
+
 ## 10h. Mentés: a feladat-munkafák `kozos/` másolatai (B változat, 2026-12-07)
 A napi mentés (`scripts/mentes.sh`) a `psx/tasks/*/work/kozos` KÖVETETT, VÁLTOZATLAN fájljait kihagyja, ha bizonyítottan visszaállíthatók
 (lezárt feladat, a HEAD az `origin/main` őse vagy a mentésbe tett bundle fedi, tiszta fa); helyettük manifest (sha256, mód, symlink-cél)
