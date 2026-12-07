@@ -351,11 +351,6 @@ Hogyan dolgozott együtt a két AI egy éjszakán át (telefonos CDP-híd + plug
   OpenRouteren, ingyenes tartalékok. A Copilot-modell gyártója `psx.copilot_gyarto` (gpt/o* → openai, gemini → google, grok → xai,
   kimi → moonshot, claude/üres → anthropic, ismeretlen → fail-closed). A szerző minden futott lépésének gyártója kizárva (pótlásnál is).
 - toti (12-06): saját mérlegelésű jóváhagyás engedélyezve; próba mód a nem élő munkára; a ChatGPT élesedés után maga is átnézi.
-- **Ellenőrzési munkamód (toti, 12-07: „a sok ellenőrzésen van a fennakadás és a költség – hozzuk helyre”):** (1) besorolás előbb – ami
-  nem kritikus, a gyors úton megy, kísérlet próba módban; (2) kritikusnál a javítási körök **előátnézéssel** futnak (`scripts/eloatnezes.py
-  <klón>`: EGY erős átnéző próbafeladatként, élesítés nélkül – mérés: a második átnéző 46 commitból 1-szer talált egyedi hibát), a formális
-  kétátnézős kapu csak a tiszta változatra indul; (3) körplafon: 3 kör után, ha a lelet nem titok/pénz/adatvesztés/jogosultság és a másik
-  átnéző elfogad → saját jóváhagyás, a lelet követő javításba; (4) a követő leletek kötegelve, egy körben mennek.
 
 ## 10f. Történeti döntések és szerepek (visszanyerve 2026-12-04)
 Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; részletek, idézetek és források:
