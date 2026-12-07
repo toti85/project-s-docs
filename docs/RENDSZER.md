@@ -193,7 +193,7 @@ Alapelvek:
   üzenetekhez szabálytábla rendel címzettet (az első illeszkedő szabály dönt: kritikus/döntést igénylő/értesítés → toti, átnézés →
   chatgpt, minden más → fonok; AI-feladó a sajátját nem kapja vissza, emberi feladó tétele nála marad). Végrehajtót NEM indít, pénzt
   NEM költ, saját állapota nincs. Külön fizetős indító nem épül (toti + ChatGPT, 2026-12-04): az a Főnök/psx meglévő feladata – a
-  Főnök bekötése a neki címzett üzenetekre külön, kapuzott lépés (ma a `fonok` postaládát még semmi nem olvassa). F3 (panel,
+  Főnök bekötése a neki címzett üzenetekre külön, kapuzott lépés – **Főnök-híd, 2026-12-07** (`executor/fonok_hid.py`, a `fonok_auto` minden körének elején): a `fonok` címzettű, nem kritikus feladat/kérdés/átnézés üzenet a meglévő MCP-csatornába kerül, a Főnök válasza visszaíródik a sorba (idempotens; hosszú üzenet/csonkolt válasz → `emberre_var`, nem hamis siker). F3 (panel,
   értesítés) hátravan;
   F4 (ChatGPT automatikus aktiválása) külön vizsgálat – az üzenetsor maga nem indít ChatGPT-munkamenetet.
 - **S Pilot mag** (`executor/pilot/`, parancs: `pilot`; P1 – szöveg, 2026-12-04): személyi asszisztens beszélgető magja. Egy forduló:
