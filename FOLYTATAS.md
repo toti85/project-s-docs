@@ -9,6 +9,23 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 > `scripts/gpt-kapcsolat.sh status`.
 > **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
 
+## ⏭️ HOL TARTUNK (2026-12-07 07:05 UTC) – toti: „rátok bízom, állítsatok ébresztőket és dolgozzatok”
+- **Munkamód (toti 12-07):** a sok ellenőrzés a fennakadás és a költség → **előátnézés** (`scripts/eloatnezes.py <klón>`, EGY átnéző, próba),
+  a formális kétátnézős kapu csak a tiszta változatra; körplafon 3 (felülvizsgálati pont, nem automatizmus); követő leletek kötegelve.
+  Nagy, összefüggő projekt Claude Code-é, nem a Főnöké (a Főnök többnapos próbái után „elvész a kontextus”).
+- **Munkamegosztás a ChatGPT-vel (elfogadva, u20261207-065039-efe3b681):** Claude Code: Core-javítások + gyári szerver felmérése;
+  ChatGPT: D4 valódi éles lánc, NEAR-szövegellenőr offline diagnózisa, a korpuszmérés módszertani kritikája. Kontextus forrása: ez a fájl + ügyek.
+- **Üres-ügy hurok megszűnt** (élesítés 06:17, 480a2074): 06:25-kor az ügygazda `kezdemenyezes_nincs_javaslat` eseményt írt, új helyőrző ügy 0.
+- **NEAR-időzítő leállítva** (12-07; 150/150 ajánlatszöveget a saját ellenőrünk dobott vissza). Visszakapcsolás csak igazolt ok + teszt után:
+  `systemctl --user enable --now project-s-near.timer`.
+- **Követő javítások kötege** (`~/project-s-dev/koveto-koteg`, 75b33129) a formális kapun (előátnézés tiszta: t20261207-062139-59965c).
+- **Sorrend:** mentés B (prototípus: `ugyek/mentes-1204-meretnovekedes-tagok/munka/mentes-b/`, kritikus) → Főnök-híd (prototípus:
+  `ugyek/kozponti-uzenetsor/munka/fonok-hid/`, kritikus) → gyári szerver: csak olvasó felmérés, amint toti megadja az adatokat
+  (mi fut rajta, elérés, hová költözik) – éles gyári géphez azonosított hatáskör és átállási ablak nélkül nem nyúlunk.
+- **Stratégia:** `ugyek/kozponti-uzenetsor/eredmenyek/` – architekturális felülvizsgálat (Opus), Fable-felülvizsgálat (a második átnéző
+  46 commitból 1-szer talált egyedi hibát – a ChatGPT szerint torzított minta, az „A próba” deduplikálva mérje újra), ötletek.
+- **Kapacitás:** Codex 12-10 09:12 UTC-ig limitben; OpenRouter ~5 USD; Copilot előfizetés (Gemini-átnéző).
+
 ## ⏭️ HOL TARTUNK (2026-12-06 20:40 UTC)
 - **D4 él** (`dev_review`, 52 MCP-eszköz; élesítés 23cfc741, MCP újraindítva 20:31): a ChatGPT a saját munkafája commitját (tiszta munkafa,
   saját commit, erre a commitra zöld dev_test) a meglévő kétátnézős kapuba küldheti; munkafa- és kvótazár alatt, napi ≤ 4 commit,
