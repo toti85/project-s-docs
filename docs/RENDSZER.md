@@ -346,6 +346,13 @@ AI-asszisztens, ügy `s-pilot`): terv, mérföldkövek, gépi elfogadás, ütkö
 Hogyan dolgozott együtt a két AI egy éjszakán át (telefonos CDP-híd + plugin), ki kezdeményezett, mi maradt meg, mi használható újra,
 és mi hiányzik (a ChatGPT nem ébreszthető a szerverről): [AI-EGYUTTMUKODES.md](AI-EGYUTTMUKODES.md).
 
+## 10h. Mentés: a feladat-munkafák `kozos/` másolatai (B változat, 2026-12-07)
+A napi mentés (`scripts/mentes.sh`) a `psx/tasks/*/work/kozos` KÖVETETT, VÁLTOZATLAN fájljait kihagyja, ha bizonyítottan visszaállíthatók
+(lezárt feladat, a HEAD az `origin/main` őse vagy a mentésbe tett bundle fedi, tiszta fa); helyettük manifest (sha256, mód, symlink-cél)
+és bundle kerül a mentésbe (`.local/state/project-s/mentes-kozos/`). Bármi kétség → teljes mentés. Visszaállítás:
+`scripts/mentes_kozos.py visszaallit <kibontott mentés> <a main klónja>`. Mérés: 362,8 → 270,7 MB; 51 211 fájl pótolva, 0 hiba
+(`ugyek/mentes-1204-meretnovekedes-tagok/eredmenyek/mentes-b-eles-proba-20261207.md`). Kikapcsolás: `MENTES_B_KI=1`.
+
 ## 10g. Független átnézők és saját jóváhagyás (2026-12-06)
 - Kapu-átnézők (`executor/kerelem.py` ATNEZOK): Codex (openai), Copilot `gemini-4-argon` (google; toti jóváhagyása 12-06), GLM és DeepSeek
   OpenRouteren, ingyenes tartalékok. A Copilot-modell gyártója `psx.copilot_gyarto` (gpt/o* → openai, gemini → google, grok → xai,
