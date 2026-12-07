@@ -19,9 +19,15 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 - **NEAR-időzítő leállítva** (12-07; 150/150 ajánlatszöveget a saját ellenőrünk dobott vissza). Visszakapcsolás csak igazolt ok + teszt után:
   `systemctl --user enable --now project-s-near.timer`.
 - **Követő javítások kötege** (`~/project-s-dev/koveto-koteg`, 75b33129) a formális kapun (előátnézés tiszta: t20261207-062139-59965c).
-- **Sorrend:** mentés B (prototípus: `ugyek/mentes-1204-meretnovekedes-tagok/munka/mentes-b/`, kritikus) → Főnök-híd (prototípus:
-  `ugyek/kozponti-uzenetsor/munka/fonok-hid/`, kritikus) → gyári szerver: csak olvasó felmérés, amint toti megadja az adatokat
-  (mi fut rajta, elérés, hová költözik) – éles gyári géphez azonosított hatáskör és átállási ablak nélkül nem nyúlunk.
+- **Mentés B él** (élesítés 09:27, e0b00406; előátnézés 2 valódi leletet fogott, a formális kapu egy körben elfogadta): az élő
+  10:02-es mentés **270,9 MB** (előtte 342–363 MB), 583 feladat / 51 547 fájl kihagyva manifesttel + bundle-lel; `mentes-allapot`:
+  meret_ok, proba_rendben, **sikeres_nap: true**. Visszaállítás: `scripts/mentes_kozos.py visszaallit` (RENDSZER 10h). Nyitott: a Drive-
+  feltöltés 403 kvótahibája (régi `mentes-drive-kvotahiba` ügy).
+- **Követő köteg él** (07:12, 75b33129). **Következő:** Főnök-híd (prototípus: `ugyek/kozponti-uzenetsor/munka/fonok-hid/`, kritikus) →
+  NEAR-javítás a ChatGPT diagnózisa után (az időzítő áll) → „A próba” (átnézési korpusz, deduplikálva).
+- **Otthoni laptop** `desktop-5jggrsk` (<tailnet-ip>, Windows; ChatGPT-megbízás u20261207-084956-69126431): távoli elérés nincs (csak
+  SMB nyitott); toti megkapta az OpenSSH-bekapcsoló PowerShell-lépéseket (kulcs: `~/.ssh/project_s_hp_dev`). Utána: csak olvasó felmérés,
+  film/mese törlése útvonal- és méretlista után. **Gyári szerver:** toti adataira vár (mi fut rajta, elérés, hová költözik).
 - **Stratégia:** `ugyek/kozponti-uzenetsor/eredmenyek/` – architekturális felülvizsgálat (Opus), Fable-felülvizsgálat (a második átnéző
   46 commitból 1-szer talált egyedi hibát – a ChatGPT szerint torzított minta, az „A próba” deduplikálva mérje újra), ötletek.
 - **Kapacitás:** Codex 12-10 09:12 UTC-ig limitben; OpenRouter ~5 USD; Copilot előfizetés (Gemini-átnéző).
