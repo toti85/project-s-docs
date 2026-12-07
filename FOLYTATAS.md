@@ -23,7 +23,11 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
   10:02-es mentés **270,9 MB** (előtte 342–363 MB), 583 feladat / 51 547 fájl kihagyva manifesttel + bundle-lel; `mentes-allapot`:
   meret_ok, proba_rendben, **sikeres_nap: true**. Visszaállítás: `scripts/mentes_kozos.py visszaallit` (RENDSZER 10h). Nyitott: a Drive-
   feltöltés 403 kvótahibája (régi `mentes-drive-kvotahiba` ügy).
-- **Követő köteg él** (07:12, 75b33129). **Következő:** Főnök-híd (prototípus: `ugyek/kozponti-uzenetsor/munka/fonok-hid/`, kritikus) →
+- **Főnök-híd él** (élesítés 12:32, 51558990; előátnézés tiszta, a formális kapu egy körben): a `fonok_auto` 10 perces köre a központi sor
+  `fonok`-tételeit a meglévő MCP-csatornába teszi, a válasz visszaíródik. **Élő, végponttól végpontig igazolva:** 12:40-kor átvette a két
+  régi tételt, 13:00-ra az egyik `valaszolt` (érdemi, helyes válasz az üres-ügy hurokról), a másik folyamatban. Figyelés:
+  `journalctl --user -u project-s-fonok.service | grep híd`, `uzenet lista --cimzett fonok`.
+- **Követő köteg él** (07:12, 75b33129). **Következő:**
   NEAR-javítás a ChatGPT diagnózisa után (az időzítő áll) → „A próba” (átnézési korpusz, deduplikálva).
 - **Otthoni laptop** `desktop-5jggrsk` (<tailnet-ip>, Windows; ChatGPT-megbízás u20261207-084956-69126431): távoli elérés nincs (csak
   SMB nyitott); toti megkapta az OpenSSH-bekapcsoló PowerShell-lépéseket (kulcs: `~/.ssh/project_s_hp_dev`). Utána: csak olvasó felmérés,
