@@ -11,6 +11,13 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 
 ## ⏭️ HOL TARTUNK (2026-12-07 21:00 UTC) – Claude Code-keret kimerül, szerda (12-09) reggel indul újra
 
+**S Pilot F1–F2 él** (12-08 22:47, 7f954d8a, kritikus kapu egy körben): személyenkénti adatelrendezés kompatibilitási tartalékkal, bővített
+memóriarekord, migrációs eszköz (élő migráció NEM futott). F3–F6 Opusszal készül a `~/project-s-dev/pilot-f3f6` klónban; állapottábla:
+`ugyek/s-pilot/eredmenyek/pilot-kozos-mag-dontesi-jegyzet-20261208.md` 11. pont.
+
+**Hívásrögzítő él** (12-08 22:05, 9688740b): minden hívás ADB voice-call rögzítése a szerverre, 60 nap; 466-próbával igazolva.
+Nyitva: toti valódi hívásán a saját hang; adb-port automatikus felderítése wifi-váltás után. Visszaállítás: elozo-kozvetlen-hivasrogzito-20261208.
+
 **Állapot 12-08 06:30 UTC:** a ChatGPT teljes D4-lánca átment (6f7a59ce, élesítve 03:11 – Pilot `_szerver_allapot`); NEAR 40 kör a
 visszakapcsolás óta: 0 hiba, 0 szövegírás, 0 új ajánlat, 2 fiókműveletes hirdetés kiszűrve; mai mentés 260 MB; a laptop nem elérhető (törlés vár).
 

@@ -346,6 +346,14 @@ AI-asszisztens, ügy `s-pilot`): terv, mérföldkövek, gépi elfogadás, ütkö
 Hogyan dolgozott együtt a két AI egy éjszakán át (telefonos CDP-híd + plugin), ki kezdeményezett, mi maradt meg, mi használható újra,
 és mi hiányzik (a ChatGPT nem ébreszthető a szerverről): [AI-EGYUTTMUKODES.md](AI-EGYUTTMUKODES.md).
 
+## 10k. Hívásrögzítő (2026-12-08)
+
+Szerveroldali daemon (`scripts/hivasrogzito.py`, `project-s-hivasrogzito.service`): minden telefonhívást rögzít ADB-n át
+(scrcpy `--audio-source=voice-call`), a felvétel a szerverre kerül (`~/.local/state/project-s/hivasok/<év-hó>/`, 0700,
+repóba NEM), 60 napnál régebbit töröl. Rögzítési bemondás nincs (saját célú visszahallgatás, toti). NEM S Bridge-app funkció
+(annak nincs forrása a szerveren). Korlát: ADB-kapcsolat kell; a vezeték nélküli port wifi-váltáskor változik. Tesztek:
+`scripts/test_hivasrogzito.py`.
+
 ## 10i. dev_*: gazdaoldali Git-hívások altár-bejárás nélkül (2026-12-07)
 
 A `dev_exec` homokozójában futó program beágyazott Git-tárat hozhat létre (követett gitlink útvonalán is) saját konfigurációval
