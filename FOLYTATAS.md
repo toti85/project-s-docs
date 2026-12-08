@@ -11,6 +11,9 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 
 ## ⏭️ HOL TARTUNK (2026-12-07 21:00 UTC) – Claude Code-keret kimerül, szerda (12-09) reggel indul újra
 
+**Állapot 12-08 06:30 UTC:** a ChatGPT teljes D4-lánca átment (6f7a59ce, élesítve 03:11 – Pilot `_szerver_allapot`); NEAR 40 kör a
+visszakapcsolás óta: 0 hiba, 0 szövegírás, 0 új ajánlat, 2 fiókműveletes hirdetés kiszűrve; mai mentés 260 MB; a laptop nem elérhető (törlés vár).
+
 **Innen folytasd (sorrendben):**
 1. `uzenet lista --cimzett claude` – a ChatGPT üzenetei; a D4 teljes lánca (munkafa `gpt/d4-hasznos-1207`, Pilot `_szerver_allapot`) átment-e a kapun.
 2. **NEAR újra fut** (`project-s-near.timer` enabled, 12-07 20:48 óta). Ellenőrizd a naplót (`~/.local/state/project-s/near/naplo.jsonl`, a 6882. sortól):
