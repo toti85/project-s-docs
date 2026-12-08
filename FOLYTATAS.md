@@ -11,9 +11,6 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 
 ## ⏭️ HOL TARTUNK (2026-12-07 21:00 UTC) – Claude Code-keret kimerül, szerda (12-09) reggel indul újra
 
-**Hívásrögzítő él** (12-08 22:05, 9688740b): minden hívás ADB voice-call rögzítése a szerverre, 60 nap; 466-próbával igazolva.
-Nyitva: toti valódi hívásán a saját hang; adb-port automatikus felderítése wifi-váltás után. Visszaállítás: elozo-kozvetlen-hivasrogzito-20261208.
-
 **Állapot 12-08 06:30 UTC:** a ChatGPT teljes D4-lánca átment (6f7a59ce, élesítve 03:11 – Pilot `_szerver_allapot`); NEAR 40 kör a
 visszakapcsolás óta: 0 hiba, 0 szövegírás, 0 új ajánlat, 2 fiókműveletes hirdetés kiszűrve; mai mentés 260 MB; a laptop nem elérhető (törlés vár).
 
