@@ -11,6 +11,12 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 
 ## ⏭️ HOL TARTUNK (2026-12-07 21:00 UTC) – Claude Code-keret kimerül, szerda (12-09) reggel indul újra
 
+**S Pilot 12-09:** követő köteg él (63b1e6ab, 05:37, kapu DeepSeek+GLM, HIBA nélkül: audit-hiba utáni 500 → 200, kerelem_id
+ismétlésvédelem [memóriában, újraindításkor elvész], emlékeztető-retry plafon 10, UI-verseny). toti ELSŐ valódi használata (05:07):
+a „Jegyezd meg: …” beszélgetésnek sorolódott (qwen3-4b), a válasz hamisan „Jegyeztem”-et mondott → javítva 2bb3e008 (nem kritikus,
+közvetlen; címke elozo-kozvetlen-pilot-szandek-20261209): determinisztikus „jegyezd meg” útválasztás + őszinteség-őr; élő próbával
+igazolva; toti el nem mentett jegyzetét pótoltam forrásjelöléssel. Élő migráció még NEM futott (toti adata a régi elrendezésben).
+
 **S Pilot F3–F6 ÉL** (12-09 00:56, 8ca9748e; kritikus kapu, DeepSeek + GLM; a Gemini nagy diffre háromszor sem írt jelentést,
 kihagyva). Eszközkulcs, panel-végpont (/pilot/*), emlékeztető (timer telepítve), telefonos oldal. Két átnézési kör valódi leleteit
 javítottam (tény/emlékeztető szétválasztás; keep-alive desync; lassú-küldés 408; hosszú szál friss tail; néma értesítéshiba naplózása).

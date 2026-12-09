@@ -354,6 +354,17 @@ repóba NEM), 60 napnál régebbit töröl. Rögzítési bemondás nincs (saját
 (annak nincs forrása a szerveren). Korlát: ADB-kapcsolat kell; a vezeték nélküli port wifi-váltáskor változik. Tesztek:
 `scripts/test_hivasrogzito.py`.
 
+## 10l. S Pilot (2026-12-08/09)
+
+Személyes asszisztens a meglévő Projekt-S-re építve (`executor/pilot/`, panel `/pilot/*`, telefonos oldal `mcp/static/pilot.html`,
+URL a tailneten: `https://<tailnet-gép>:8443/pilot/`). Személyenkénti adat (`pilot/szemelyek/<személy>/`, a toti
+régi elrendezése migrációig kompatibilisen olvasott), eszközkulcs (`pilot eszkoz uj|lista|visszavon`, csak lenyomat tárolva),
+eszköztárak szerveroldali ellenőrzéssel (`szemelyes`, `rendszer-olvaso`; `rendszer-iro` üres), kétlépéses megerősítés egyszeri,
+lejáró jeggyel, emlékeztető (`project-s-pilot-emlekezteto.timer` → S Bridge-értesítés), `kerelem_id` ismétlésvédelem.
+Szándék: a helyi qwen3-4b gyenge a parancsfelismerésben → a mondat elején álló „jegyezd meg/jegyezd fel/ne felejtsd el” determinisztikusan
+a `jegyezd_meg` eszközre megy; eszköz nélküli válasz nem állíthat végrehajtást (`_oszinte`). A „beszélgetés” címke biztonsági kapu marad.
+Terv és állapot: `ugyek/s-pilot/eredmenyek/pilot-kozos-mag-dontesi-jegyzet-20261208.md`.
+
 ## 10i. dev_*: gazdaoldali Git-hívások altár-bejárás nélkül (2026-12-07)
 
 A `dev_exec` homokozójában futó program beágyazott Git-tárat hozhat létre (követett gitlink útvonalán is) saját konfigurációval
