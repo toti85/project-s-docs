@@ -11,6 +11,13 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 
 ## ⏭️ HOL TARTUNK (2026-12-07 21:00 UTC) – Claude Code-keret kimerül, szerda (12-09) reggel indul újra
 
+**S Pilot F3–F6 ÉL** (12-09 00:56, 8ca9748e; kritikus kapu, DeepSeek + GLM; a Gemini nagy diffre háromszor sem írt jelentést,
+kihagyva). Eszközkulcs, panel-végpont (/pilot/*), emlékeztető (timer telepítve), telefonos oldal. Két átnézési kör valódi leleteit
+javítottam (tény/emlékeztető szétválasztás; keep-alive desync; lassú-küldés 408; hosszú szál friss tail; néma értesítéshiba naplózása).
+Élő igazolás: GET /pilot/en kulccsal 200. toti telefonjához kiadott kulcs (lenyomat e6cc9d9c) – URL: https://<tailnet-gép>:8443/pilot/.
+**Hátra:** toti telefonos végponttól végpontig próbája (beszélgetés, jegyzet, emlékeztető-értesítés); élő adatmigráció külön (mentés+próba+kapu);
+a kapu alap átnézőpárjának Gemini→GLM kérdése (ChatGPT-vel). Klón: ~/project-s-dev/pilot-f3f6.
+
 **S Pilot F1–F2 él** (12-08 22:47, 7f954d8a, kritikus kapu egy körben): személyenkénti adatelrendezés kompatibilitási tartalékkal, bővített
 memóriarekord, migrációs eszköz (élő migráció NEM futott). F3–F6 Opusszal készül a `~/project-s-dev/pilot-f3f6` klónban; állapottábla:
 `ugyek/s-pilot/eredmenyek/pilot-kozos-mag-dontesi-jegyzet-20261208.md` 11. pont.
