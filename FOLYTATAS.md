@@ -11,6 +11,12 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 
 ## ⏭️ HOL TARTUNK (2026-12-07 21:00 UTC) – Claude Code-keret kimerül, szerda (12-09) reggel indul újra
 
+**Hívásrögzítő automatikus visszakapcsolás él** (12-09 21:05, 9600ea20; kapu Copilot GPT + Gemini, mert az OpenRouter elfogyott és a
+Codex lehűlésen): szűk S Bridge-kivétel (`~/.config/project-s/sbridge-allando.json`, 2 pontos parancs, toti döntése), élő S Bridge-szerver
+frissítve (`~/.local/opt/sbridge/`, mentés .mentes-20261209). ÉLES PRÓBA: 21:06 kiesés → 21:11:09 S Bridge-en át port 45567 → 21:11:14
+helyreállt. A Shizukut 12-09 este kézzel újra kellett indítani (nem futott). Appba épített rögzítés: kész (s-bridge-hivas 5aab2f1, szerver
+hivas-app-szerver), kapura és telefonos próbára vár. Laptop: Tailscale felügyelet nélküli mód, gyorsítás, rendszerezési terv (toti 6 kérdése).
+
 **Pilot szándék-megerősítés él** (12-09 ~19:00, fcc4e31a, nem kritikus, közvetlen; címke elozo-kozvetlen-pilot-szandek2-20261209;
 előátnézés 1 lelete – szűk zárban nem kihagyó hangteszt – javítva): szándék a felhős deepseek-v4-flash-re (alacsony gondolkodás, 8 s
 időkorlát, utána gyors ismétlés, végső tartalék a helyi qwen), tagadás-őr, szűkített „jegyezd meg”, titokszűrő jelszó/PIN-utalásra,
