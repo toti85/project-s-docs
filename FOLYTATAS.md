@@ -11,6 +11,12 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 
 ## ⏭️ HOL TARTUNK (2026-12-07 21:00 UTC) – Claude Code-keret kimerül, szerda (12-09) reggel indul újra
 
+**Pilot szándék-megerősítés él** (12-09 ~19:00, fcc4e31a, nem kritikus, közvetlen; címke elozo-kozvetlen-pilot-szandek2-20261209;
+előátnézés 1 lelete – szűk zárban nem kihagyó hangteszt – javítva): szándék a felhős deepseek-v4-flash-re (alacsony gondolkodás, 8 s
+időkorlát, utána gyors ismétlés, végső tartalék a helyi qwen), tagadás-őr, szűkített „jegyezd meg”, titokszűrő jelszó/PIN-utalásra,
+kérdőmondat-őr. Mérés: 56% → 96–98%, téves írás 0, törlés-megerősítés mind, p95 6,7 s. Élő próba 4/4 helyes.
+Nyitott: összetett mondat tagadással → az egész elmarad; a szálnapló a titokra utaló mondatot tárolja; „emlékeztetnél…?” megerősítést kér.
+
 **Követő köteg él** (12-09 17:33, e64a44f4; kapu DeepSeek+GLM): kerelem.git() GIT_VED minden hívásban; NEAR kikapcsolva-ellenőrzés a
 szövegírás előtt; IRAS_UT fejléclista feltételes; Pilot „jegyezd meg” modellhívás nélkül (élőben 0,01 s); Whisper MemoryHigh 3G/Max 4G +
 15 perces healthcheck (telepítve, első futás sikeres). Szándékmérés: qwen3-4b 56% → szándék a felhősre megy (köv. lépés, újraméréssel).

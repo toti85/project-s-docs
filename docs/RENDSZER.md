@@ -364,6 +364,10 @@ lejáró jeggyel, emlékeztető (`project-s-pilot-emlekezteto.timer` → S Bridg
 Szándék: a helyi qwen3-4b gyenge a parancsfelismerésben → a mondat elején álló „jegyezd meg/jegyezd fel/ne felejtsd el” determinisztikusan
 a `jegyezd_meg` eszközre megy; eszköz nélküli válasz nem állíthat végrehajtást (`_oszinte`). A „beszélgetés” címke biztonsági kapu marad.
 Terv és állapot: `ugyek/s-pilot/eredmenyek/pilot-kozos-mag-dontesi-jegyzet-20261208.md`.
+Szándék (12-09 este): a `szandek` szint a felhős `olcso` profilra megy (alacsony gondolkodás, 2000 token, 8 s után gondolkodás nélküli
+ismétlés, végső tartalék a helyi qwen3-4b – az önmagában 56%-os volt); determinisztikus őrök a modell UTÁN: tagadás → író eszköz nem fut,
+kérdőmondatból javasolt írás csak megerősítéssel, szűkített „jegyezd meg” (csak `:`/`–`/`,`/„hogy” után); a memória jelszó/PIN-utalást nem
+tárol. Mérés: `ugyek/s-pilot/eredmenyek/szandek-meres-20261209.md`, `szandek-megerosites-20261209.md`.
 Hang (12-09): `POST /pilot/hang?szal=…[&hangos=0]` nyers hangtörzzsel (webm/ogg/mp4/wav, ≤ 2 MB) → `hang.atalakit` (ffmpeg,
 `-protocol_whitelist file`) → Whisper → ugyanaz a `Pilot.fordulo` → Piper; a bemenet a felismerés után törlődik; `GET /pilot/hang/<id>`
 csak a saját kulccsal, egyszer, 1 óráig. Mért: ~6,5 s/forduló (ebből a szándékmodell ~4 s).
