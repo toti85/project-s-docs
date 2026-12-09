@@ -11,6 +11,10 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 
 ## ⏭️ HOL TARTUNK (2026-12-07 21:00 UTC) – Claude Code-keret kimerül, szerda (12-09) reggel indul újra
 
+**Pilot hangválasz MŰKÖDIK toti telefonján** (12-09 ~21:50): a fő ok a Chrome webhely-szintű Hang-engedélye volt (kikapcsolva; toti
+bekapcsolta). Közben élesítve: AudioContext-feloldás koppintáskor (0125015f), mikrofon szűrők nélkül – ne kapcsoljon hívás módba (01e72d5f).
+Kapun: hangos válasz gépelt üzenetre is (pilot-szoveg-hang, 1c4397d1).
+
 **Hívásrögzítő automatikus visszakapcsolás él** (12-09 21:05, 9600ea20; kapu Copilot GPT + Gemini, mert az OpenRouter elfogyott és a
 Codex lehűlésen): szűk S Bridge-kivétel (`~/.config/project-s/sbridge-allando.json`, 2 pontos parancs, toti döntése), élő S Bridge-szerver
 frissítve (`~/.local/opt/sbridge/`, mentés .mentes-20261209). ÉLES PRÓBA: 21:06 kiesés → 21:11:09 S Bridge-en át port 45567 → 21:11:14
