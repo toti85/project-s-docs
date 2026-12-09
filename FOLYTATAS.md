@@ -11,6 +11,11 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 
 ## ⏭️ HOL TARTUNK (2026-12-07 21:00 UTC) – Claude Code-keret kimerül, szerda (12-09) reggel indul újra
 
+**S Pilot HANG él** (12-09 12:22, 115dcd61; kapu DeepSeek+GLM, 2. kör HIBA nélkül): POST /pilot/hang (webm/ogg/mp4/wav, ≤2 MB,
+ffmpeg csak helyi fájl → Whisper → ugyanaz a Pilot-forduló → Piper), GET /pilot/hang/<id> (saját kulcs, egyszer, 1 óra), mikrofon +
+„Hangos válasz” kapcsoló a telefonos oldalon. Élő próba (generált magyar beszéd): 200, 6,5 s (felismerés 1,5 / Pilot 4,0 / felolvasás 1,0),
+jegyzet mentve, hangválasz letölthető. Következő: a „jegyezd meg” szabály a szándékmodell ELŐTT fusson (−4 s); toti valódi mikrofonos próbája.
+
 **S Pilot 12-09:** követő köteg él (63b1e6ab, 05:37, kapu DeepSeek+GLM, HIBA nélkül: audit-hiba utáni 500 → 200, kerelem_id
 ismétlésvédelem [memóriában, újraindításkor elvész], emlékeztető-retry plafon 10, UI-verseny). toti ELSŐ valódi használata (05:07):
 a „Jegyezd meg: …” beszélgetésnek sorolódott (qwen3-4b), a válasz hamisan „Jegyeztem”-et mondott → javítva 2bb3e008 (nem kritikus,
