@@ -11,6 +11,11 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 
 ## ⏭️ HOL TARTUNK (2026-12-07 21:00 UTC) – Claude Code-keret kimerül, szerda (12-09) reggel indul újra
 
+**Pilot alaphibák javítva, él** (12-09 ~23:25, 8348d6a1, nem kritikus, közvetlen; címke elozo-kozvetlen-pilot-alaphibak-20261209): „hogy áll a
+projekt” → áttekintő helyzetjelentés; visszakérdezés utáni válasz az eredeti kéréssel együtt értelmezve; nincs fölösleges visszakérdezés;
+időpontos jegyzetnél „Szóljak is előtte?”; önazonosság. Élő kódon toti valódi mondataival igazolva. Gyár: router TL-WR940N (belépés nem megy –
+toti jelszava/kijelentkezése kell), régi szerver WinRM nyitva (kliens: ~/.local/opt/winrm-venv; jelszóbekérő: `gyar-belepes regi-szerver`).
+
 **Gyári/műszaki feladatok térképe: `docs/GYAR.md`** (toti 12-09: rendszergazda a gyárban – inverterek, kamerák, LAN, régi szerver, GPS,
 weboldal; minden terület külön ügy: gyar-energia, gyar-kamerak, gyar-halozat, gyari-szerver-migracio, gyar-gps-flotta, shayanwaters).
 Új munkamenet a gyári témákhoz INNEN induljon. Stratégia: `ugyek/kozponti-uzenetsor/eredmenyek/fable-kreativ-irany-20261209.md`.
