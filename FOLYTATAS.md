@@ -11,6 +11,10 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 
 ## ⏭️ HOL TARTUNK (2026-12-07 21:00 UTC) – Claude Code-keret kimerül, szerda (12-09) reggel indul újra
 
+**Gyári/műszaki feladatok térképe: `docs/GYAR.md`** (toti 12-09: rendszergazda a gyárban – inverterek, kamerák, LAN, régi szerver, GPS,
+weboldal; minden terület külön ügy: gyar-energia, gyar-kamerak, gyar-halozat, gyari-szerver-migracio, gyar-gps-flotta, shayanwaters).
+Új munkamenet a gyári témákhoz INNEN induljon. Stratégia: `ugyek/kozponti-uzenetsor/eredmenyek/fable-kreativ-irany-20261209.md`.
+
 **Pilot hangválasz MŰKÖDIK toti telefonján** (12-09 ~21:50): a fő ok a Chrome webhely-szintű Hang-engedélye volt (kikapcsolva; toti
 bekapcsolta). Közben élesítve: AudioContext-feloldás koppintáskor (0125015f), mikrofon szűrők nélkül – ne kapcsoljon hívás módba (01e72d5f).
 Kapun: hangos válasz gépelt üzenetre is (pilot-szoveg-hang, 1c4397d1).
