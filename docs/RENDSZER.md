@@ -354,20 +354,6 @@ repóba NEM), 60 napnál régebbit töröl. Rögzítési bemondás nincs (saját
 (annak nincs forrása a szerveren). Korlát: ADB-kapcsolat kell; a vezeték nélküli port wifi-váltáskor változik. Tesztek:
 `scripts/test_hivasrogzito.py`.
 
-**Újracsatlakozás és kiesés-értesítés (2026-12-09, kritikus – kétátnézős kapu):** a daemon minden körben az aktuális adb-eszközt
-használja (a <tailnet-ip>-hoz tartozót, ha több van; korábban az induláskori címnél ragadt). Kiesésnél: (1) `adb connect` az utolsó
-ismert címre (30 mp-enként); (2) ha az S Bridge **tartós, szűk kivétele** él, legfeljebb 5 percenként az appon át (Shizuku)
-`settings put global adb_wifi_enabled 1`, majd `cat /proc/net/tcp6 /proc/net/tcp` – a szerver a LISTEN (st=0A), uid 2000 sorokból
-veszi a portot (Android 13-on a `service.adb.tls.port` üres, mérve), és `adb connect`-tel próbálja; (3) 10 perc után kiesésenként
-egyszer `ertesites` a telefonra (Shizuku-hibánál a szöveg kéri a Shizuku indítását is), helyreálláskor napló + „helyreállt” értesítés.
-A kivétel (`scripts/sbridge_szerver.py`, `allando_*`): csak ha a `~/.config/project-s/sbridge-allando.json` létezik, érvényes, a
-futó felhasználóé és más nem írhatja (`{"eszkoz": "<név>", "parancsok": [...], "orankent_max": 12}`); csak `rendszer_parancs`,
-csak bájtra pontosan egyező, metakarakter nélküli parancs, csak a megnevezett eszköznek, óránként ≤ `orankent_max` (rögzítéskor és
-kiadáskor is ellenőrizve), naplózva (`allando_feladat`, `allando_kiadva`, `allando_elutasitva`, `allando_plafon`); a
-`jovahagyasok`/`_enged` út változatlan, a `allando` jóváhagyás-név nem adható ki. Olvasó CLI: `sbridge_szerver.py allando lista`.
-Korlát: a vezeték nélküli hibakeresés csak Wi-Fi-n működik – mobilneten sem a visszakapcsolás, sem a rögzítés nem lehetséges;
-az S Bridge-út csak futó Shizukuval megy.
-
 ## 10l. S Pilot (2026-12-08/09)
 
 Személyes asszisztens a meglévő Projekt-S-re építve (`executor/pilot/`, panel `/pilot/*`, telefonos oldal `mcp/static/pilot.html`,
