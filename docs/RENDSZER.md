@@ -2,9 +2,7 @@
 
 # Projekt S – a teljes rendszer leírása (AI-olvasónak is)
 
-_Dokumentáció frissítése: 2026-11-14 (szuper-végrehajtó: hurok, eszközjegyzék, alügynökök, modellválasztás); 2026-11-25 (éjszakai
-élesítések: független gépi elfogadás, Claude-zár, ürítési ablak, képességtár, tudásbázis, kutatólabor, árnyék-útválasztás); 2026-12-02 (ChatGPT-plugin
-38 eszköz, központi üzenetsor F0+F1, Git-helyreállítás és core.fsync, telefon 4G-n, szállítási kapu, videócsatorna, PhoneBench, szereposztás). Repó: `github.com/toti85/project-s-workshop` (privát). Ez a dokumentum önmagában érthető; a
+_Dokumentáció frissítése: 2026-11-14 (szuper-végrehajtó: hurok, eszközjegyzék, alügynökök, modellválasztás). Repó: `github.com/toti85/project-s-workshop` (privát). Ez a dokumentum önmagában érthető; a
 részletek a hivatkozott fájlokban vannak. A mért, napi frissülő állapot: `docs/KEPESSEGEK.md`._
 
 ## 1. Mi ez, és kinek készült
@@ -21,7 +19,7 @@ Alapelvek:
 5. **Kicsi, összerakható részek** a meglévő eszközökre építve; nincs párhuzamos infrastruktúra.
 
 ## 2. Hardver és hálózat
-- Gép: `toti-server` (HP DL380 Gen9, Ubuntu 24.04, 72 mag, 125 GB RAM; GPU: Tesla M60 = 2 × 8 GB, NVIDIA 580-as meghajtóval 2026-12-03 óta – számítási réteg még nincs, lásd `ugyek/s-pilot/eredmenyek/gpu-uzembe-helyezes.md`). Lemez: 1,5 TB NVMe, LVM – gyökér 950 GB (2026-12-03-án +700 GB), `/srv/media` 100 GB, a VG-ben 437 GB tartalék, felhasználó `sagent` (jelszó nélküli sudo; a
+- Gép: `toti-server` (HP DL380 Gen9, Ubuntu 24.04, 72 mag, 125 GB RAM), felhasználó `sagent` (jelszó nélküli sudo; a
   végrehajtók NEM kapnak sudót). LAN `<helyi-ip>`.
 - Elérés: **Tailscale** (`<tailnet-ip>`, `<tailnet-gép>`) – csak a saját tailnetből.
   - Panel: `https://<tailnet-gép>:8443` (tailnet-only, Tailscale-identitással; Androidon telepíthető PWA).
@@ -70,7 +68,7 @@ Alapelvek:
 - **Modellválasztás (`tipus`):** `kod` → codex, claude, copilot, or-olcso · `kutatas` → claude, codex · `tomeg` → or-olcso,
   or-free; kifejezett `providers` felülírja. Automatikus `max_cost_usd` csak az `or-olcso`-ra; az előfizetésesek névleges keretet kapnak.
 - **Napló:** feladatonként append-only, hash-láncolt `events.jsonl` (`~/.local/state/project-s/psx/tasks/<id>/`); az
-  állapot ebből számolt. Felügyelő: `project-s-executor.service` (alap max 3 párhuzamos; élőben 6 – drop-in: `91-maraton-parhuzamossag.conf`), kísérletenként külön systemd-unit.
+  állapot ebből számolt. Felügyelő: `project-s-executor.service` (max 3 párhuzamos), kísérletenként külön systemd-unit.
 - **Életciklus:** `queued → running → verifying → accepted | needs_acceptance | rejected`; közben `waiting_model`
   (limit/nincs modell → magától folytatja), `waiting_human`, `failed`, `cancelled`. Lépésenkénti ellenőrzőpont;
   megszakítás után onnan folytat; limitnél munkacsomaggal átad a következő megadott szolgáltatónak.
@@ -79,7 +77,7 @@ Alapelvek:
   |---|---|---|---|
   | `or-olcso` | saját ügynöki ciklus (`executor/agent.py`) DeepSeek V4 Flash-sel az OpenRouteren, árplafonnal | OpenRouter, feladatonkénti USD-keret | Landlock |
   | `or-free` | ugyanez, csak ingyenes modellekkel | 0 | Landlock |
-  | `claude` | Claude Code headless (`claude -p`) | toti Claude Pro kerete (közös a beszélgetéseivel) | Landlock (2026-11-24; `PSX_CLAUDE_ZAR=0` kikapcsolja) |
+  | `claude` | Claude Code headless (`claude -p`) | toti Claude Pro kerete (közös a beszélgetéseivel) | saját engedélykezelés |
   | `codex` | OpenAI Codex CLI (`codex exec`) | toti ChatGPT-előfizetése | Landlock (a teljes folyamat) |
   | `copilot` | GitHub Copilot CLI | Copilot-kredit | Landlock |
   | `codewhale` | CodeWhale (DeepSeek), `exec --auto` | OpenRouter, keret NEM érvényesül | **nincs** (toti döntése) |
@@ -93,78 +91,21 @@ Alapelvek:
   `check` esetén hurokkal, `tipus` szerinti modellel), `allapot`, `begyujt` → összesítő `~/.local/state/project-s/alugynokok/<csoport>.md`.
 - **Jog („teljes” az alapértelmezés):** írás/futtatás bárhol a gépen, KIVÉVE `zar.TELJES_KIVETEL` (kulcsok `~/.config`,
   `~/.ssh`, fiókadatok `~/.codex` `~/.claude*` `~/.copilot`, ATA-adat, mentések, psx-napló/bizonyíték); sudo nincs.
-  A zárolt végrehajtó a PSX-állapotot nem látja: a `psx` ilyenkor **77-es kóddal, „NEM OLVASHATÓ”** üzenettel áll le – ez nem
-  azt jelenti, hogy a feladat nem létezik; a `vedett-ellenor` ugyanígy 77 (a szabályt a kapu zár nélkül futtatja). A ChatGPT→Főnök
-  csatorna szűk zárja a `psx/tasks`-ot csak olvassa (2026-11-23).
-- **Képességalapú jogok (toti, 2026-11-23; `executor/kerelem.py`, leírás: `docs/VEGREHAJTO.md` 15.):** a zárolt végrehajtó
-  OLVASHATJA a PSX-feladatokat és az élesítési naplót (bizonyíték, nem módosítható), és a saját feladatának `kerelmek/`
-  postafiókján át KÉRHET: al-feladatot (`psx submit` – csak `agent` lépés, deklaratív elfogadás, keret, mélység ≤ 3) és
-  független átnézést + élesítést (`psx kerelem atnezes <git-mappa>` – két, a szerzőtől és egymástól eltérő gyártójú átnéző;
-  a kapu mindkettő elfogadását megköveteli: `elesites.tarsak`). A kéréseket a zár nélküli psx-felügyelő ellenőrzi; a kérőt a
-  mappa helye azonosítja. MCP: `review_request` ugyanezt indítja egy befejezett, munkafás feladat commitjára.
-- **Független ellenőr lépés (`fuggetlen_tol`, 2026-11-24):** egy `agent` lépés `fuggetlen_tol: [lépés-id…]` mezővel a megnevezett
-  szerzői lépések ellenőre. A láncából `fuggetlen_szures` kiveszi a szerzővel azonos TÉNYLEGES gyártójú végrehajtókat
-  (`valodi_gyarto`: Copilot alapból anthropic, `gpt-*` modellel openai; CodeWhale kifejezett modellnél az azonosító előtagja, pl.
-  `z-ai`, `qwen`). Indulás előtt a psx `ellenorzes_kezdet` eseményt ír a hash-láncolt naplóba (lépés, kísérlet, a munka
-  ujjlenyomata `acceptance.munka_ujjlenyomat` – git-mappánál HEAD + status + diff –, a szerzők szolgáltatója), és a szerző végső
-  szövegét a célba fűzi (`szerzo_osszegzes`, nem fájlba; az „ítélet” szó kitakarva). Az ítéletet az `itelet:` szabály értékeli (6.).
-- **Claude a zárban (2026-11-24):** a `ClaudeAdapter` a `claude_zar`-ral a `zar.py` alatt futtatja a `claude -p`-t (teljes jognál
-  `--teljes`; idegen tartalomnál/szűk jognál csak munkakönyvtár, `~/.claude`, ideiglenes mappa írható), `CLAUDE_CONFIG_DIR=~/.claude`;
-  kikapcsolás `PSX_CLAUDE_ZAR=0`. Így Claude-szerzőnél sem írható a psx-napló/bizonyíték. A kimenetben a „sign-in ends between …”
-  figyelmeztetést a `claude_belepes_figyel` rögzíti (`~/.local/state/project-s/claude-belepes.json`) és naponta egyszer push-t küld
-  (`claude auth login` – toti teendője).
-- **Ürítési ablak (`uritesi_ablak`, 2026-11-24):** ha élesítésre vár egy elfogadott, `elesites` kérést hordozó feladat (és az
-  `elesites.jsonl`-ben még nincs `elesitve`/`auto_vegleges_hiba`/`vedett_jovahagyas_kell` rá), a felügyelő 0. kísérletű (új)
-  feladatot nem indít – az elfogadástól legfeljebb `PSX_URITES_PERC` (alap 20) percig; a folytatások mennek. `0` = ki.
-- **Ügygazda-ébresztés (`ugygazda_ebresztes`):** `attempt_ended`/`cancelled`/`human_decision`/`failed` eseménykor
-  `systemctl --user start --no-block project-s-ugygazda.service` (ha fut, nem indul újra); legfeljebb 60 s-enként
-  (`PSX_EBRESZTES_MIN_S`) és óránként 30-szor (`PSX_EBRESZTES_MAX_ORA`, `0` = ki); állapot: `<PSX_HOME>/ebresztes.json`.
-- **Tapasztalati útválasztás – ÁRNYÉKMÓD (`_tapasztalati_valasztas`, `kapacitas.tapasztalati_sorrend`):** minden ügynöki lépésnél
-  `valasztas_tapasztalat` esemény (eredeti / javasolt sorrend, csoport). Mód: `~/.local/state/project-s/psx/valasztas.json` `mod`
-  mezője – `arnyek` (alap, ha nincs fájl: csak naplóz), `ab` (a feladatok felénél alkalmazza), `be`, `ki`. Javaslat csak ≥ 10 eldöntött
-  eset és ≥ 0,10 elfogadásiarány-előny mellett; `kodatnezes`/`ellenor` szerepnél nincs (ott a benchmark dönt); kifejezett `providers`
-  sosem módosul. Hibát a `valasztas-hibak.jsonl` gyűjt. Automatikus visszaállás: `modell_kutatas.visszaallit_ellenor` (napi
-  `ciklus`) `mod=ki`-t ír, ha az A/B-mérés (`valasztas_hatas`, csoportonként ≥ 10 lezárt feladat) „ROMLIK” vagy 24 órán belül ≥ 3
-  rendszerhiba volt; napló: `valasztas-naplo.jsonl`.
-- **Képességtár a promptban:** az ügynöki prompt a célhoz illő ≤ 3 tesztelt képességet ajánlja (`_kepesseg_szoveg` →
-  `kepesseg.keres`), futtatási paranccsal; az eszközjegyzékben `kepesseg` eszköz (lista | keres | mutat). Lásd 8.
 - **Root-lépés:** `rendszerlepes ker "<parancs>" --miert "…"` → panel `/r` (vagy beszélgetésben toti „jóváhagyom”
   üzenete) → `sudo` futtatás 15 perc korláttal, sha256-egyezéssel; hiteles napló `~/.local/state/project-s/rendszerlepes/`.
 
 ## 6. Elfogadási kapu és bizonyítékréteg (`executor/acceptance.py`, `executor/web.py`)
-- Szabályok: `letezik:`, `min-meret:`, `tartalmaz:`, `nem-tartalmaz:`, `json:`, `parancs:`, **`idezetek:<fájl>[:min]`**, **`itelet:<lépés>`**, `ember`.
+- Szabályok: `letezik:`, `min-meret:`, `tartalmaz:`, `nem-tartalmaz:`, `json:`, `parancs:`, **`idezetek:<fájl>[:min]`**, `ember`.
 - `idezetek:` a jelentés `[[idézet: "…" | URL]]` jelöléseit **függetlenül** ellenőrzi: a végrehajtó eredeti pillanatképe
   és egy friss letöltés is; ítélet `igazolt` / `hamis` (az oldal megvolt, a szöveg nincs benne) / `ellenőrizhetetlen`
   (emberi döntés). Csak a szöveg jelenlétét igazolja – azt, hogy az idézet alátámasztja-e az állítást, külön kell nézni.
 - **Független ellenőr lépés:** egy másik gyártó modellje (kutatásnál: Claude kutat, Codex ellenőriz) cáfolni próbálja a jelentést (IGAZOLT/CÁFOLT/ELLENŐRIZHETETLEN
   táblázat); cáfolt állítás → hiányos. Ez külön vélemény, nem bizonyíték.
-- **`itelet:<lépés>` – független ellenőrrel történő gépi elfogadás (2026-11-24):** a `fuggetlen_tol` lépés VÉGSŐ VÁLASZA számít
-  (`ellenor_valasz`: a feladatmappa `attempts/*/agent-<lépés>-<szolg>.txt` fájlja, csak a `step_done` napló-lenyomatával
-  (sha256[:16]) egyezően; a munkakönyvtár szándékosan nem). `fuggetlen_lepes`: a spec szerint valóban független, és a tényleges
-  gyártó egyik szerzőével sem egyezik. `hitelesseg_hiba`: ép hash-lánc, van `ellenorzes_kezdet` + `step_done` erre a lépésre, a
-  MOSTANI munka-ujjlenyomat egyezik az ellenőrzéskorival. Döntés: az ítélet csak a válasz ELSŐ nem üres sora lehet
-  (`ITÉLET: ELFOGADHATÓ | NEM ELFOGADHATÓ | BIZONYTALAN`), ellentmondó ítéletsor nélkül; ELFOGADHATÓ `| HIBA |` sor nélkül →
-  teljesül (gépi elfogadás); NEM ELFOGADHATÓ vagy HIBA-sor → nem teljesül; bizonytalan / hiányzó / nem igazolható → `ember`.
-- **MCP `task_submit` (2026-11-24, `mcp/server.py` `fuggetlen_ellenorzes`):** ha az elfogadás üres vagy csak `ember`, és
-  `emberi_dontes=false` (alap), a spec kap egy `ellenor` lépést (`fuggetlen_tol: ["munka"]`, lánc: codewhale, copilot, codex, claude,
-  or-olcso, tartalék nélkül, ≤ 30 perc) és az elfogadás `["itelet:ellenor"]` lesz. Valódi emberi döntéshez: `emberi_dontes=true`.
 - Eddigi valós találatok: DeepSeek forrás-hamis idézetei (kivonatot tulajdonított egy 403-as oldalnak), ellenőr-modell
   „összerakott” idézetei, Claude önbevallott „15 ellenőrzött idézete” (valójában 0) – mindet a gépi kapu fogta meg.
 - Ítélet: minden gépi szabály teljesül + nincs `ember` → `accepted`; van `ember` → `needs_acceptance`; bármi bukik → `rejected`/hiányos.
 
 ## 7. Felületek
-- **Control Center 2.0** (`/cc`, `mcp/cc*.py`, `mcp/static/cc/`): a panel új, élő felülete – áttekintés, kapcsolati térkép,
-  modellek/költség, élesítés/mentés, napló, S Bridge, terminál, fájlok; a `/` ide nyílik, a klasszikus panel: `/regi`.
-  Leírás: [CONTROL-CENTER.md](CONTROL-CENTER.md).
-- **S-Browser** (`scripts/sbrowser.py`, `project-s-sbrowser.service`, 127.0.0.1:8861): valódi böngésző az ügynököknek – megnyitás,
-  kattintás, űrlap, olvasás, le-/feltöltés, tartós profil; jelszó / kártya / fizetés emberi átvétel a Control Center Böngésző
-  nézetéből; helyi és belső cím tiltva. Parancs: `sbrowser`. Leírás: [S-BROWSER.md](S-BROWSER.md).
-- **S Bridge 3.0** (`scripts/sbridge_szerver.py`, app: `~/project-s-android/s-bridge-3`): a telefon hídja – képernyőkép, UI-fa,
-  koppintás/húzás/szöveg, appindítás, értesítések, fájlátvitel; olvasó és vezérlő parancs csak jóváhagyással
-  (`sbridge jovahagy`, vagy a Control Center Telefon nézete). Leírás: [S-BRIDGE.md](S-BRIDGE.md).
-  Parancs: `~/bin/telefon` (`allapot [--friss]`, `kep`, `fa`, `koppint`, `ir`, `huz`, `app` – előtér-ellenőrzéssel, `zar`/`zar-fel`,
-  `parancs` – Shizuku-shell). **Mobilneten (4G) is működik** (Tailscale); az ADB (vezeték nélküli hibakeresés, Chrome-CDP) csak Wi-Fi-n,
-  mert az Android Wi-Fi-váltáskor kikapcsolja és új portot ad. Telefonos munka ezért elsősorban S Bridge-en.
 - **Panel** (`mcp/panel.py`, `project-s-panel.service`): feladatlista, beküldés (végrehajtó-választás), feladat-részlet
   (összefoglaló formázva, jelentésfájl-linkek, futás alatt készült fájlok, gépi ellenőrzés, **újraellenőrzés** gomb,
   elfogadás/elutasítás/leállítás), ügyek (állapot, fájlok dokumentumnézetben, „Folytatás” természetes nyelvű céllal,
@@ -175,39 +116,8 @@ Alapelvek:
   Ismeri a rendszert (útmutató + FOLYTATAS + KEPESSEGEK + ügylista + ügyirat), utánanéz, és toti kérésére/rábólintására
   műveletet hajt végre (`ps-chat inditas|leallit|root-ker|root-jovahagy`) a megbízható feldolgozón át. Root csak toti
   saját, mentett „jóváhagyom” üzenetére. Ha a beszélgetésben kód változik, automatikusan indul a teljes tesztcsomag + egy másik gyártó kódátnézése. Tárolás csak a szerveren (`~/.local/state/project-s/beszelgetesek/`).
-- **MCP** (`mcp/server.py`, eszközlista: `mcp/README.md`): ChatGPT „Project-S Web” plugin, **52 eszköz** (verzió a `capabilities`-ben; 2026-12-03: `dev_create/list/read/search` – ChatGPT fejlesztői munkafa; D2: `dev_status/write/patch/delete/diff/commit/archive` (írás csak a saját klónban, push nincs), terv: `ugyek/chatgpt-dev-hozzaferes/`):
-  psx-feladatok (`task_*`), munkatér, ügyek (`ugy_*`), eredményfájlok és kép/videó-előnézet (`artifact_*`), ügynök-üzenet
-  (`agent_send/poll` → Claude/Codex/Főnök), S-Browser (`browser`), telefon (`phone`, csak aktív átadás alatt, `zar`/`zar-fel`),
-  és a **központi üzenetsor** (`queue_overview`, `inbox_*`). 2026-12-02 óta a ChatGPT-appban (telefonon) is működik.
-  Új eszköz után a ChatGPT-ben: Beállítások → Plugins → Project-S Web → Refresh, majd új cset bekapcsolt pluginnal.
-- **Központi üzenetsor** (`executor/uzenetsor.py`, parancs: `uzenet`, MCP: `inbox_*`; terv és jelentés: `ugyek/kozponti-uzenetsor/`):
-  tartós feladat-/üzenetsor a szereplők (claude, chatgpt, fonok, deepseek, codex, toti, ugygazda) között – egyedi azonosító, prioritás
-  (0–3), válasz, állapotgép (`uj → kiosztva → folyamatban → valaszolt/elutasitva/emberre_var → lezart`, + `visszavonva`, `halott`).
-  Semmi sem törlődik (180 nap után archív tábla). Átvétel egyedi lease-szel (lejárt/idegen lease-szel nem írható eredmény), költséges
-  indítás atomi zárral + determinisztikus kulccsal (egyszer fut), hash-láncolt eseménynapló, WAL + `synchronous=FULL`, napi konzisztens
-  pillanatkép a mentésben. Hurok-/költségvédelem: mélység ≤ 8, szál ≤ 60, ≤ 3 kísérlet, feladónként ≤ 30 nyitott / ≤ 60 óránként /
-  ≤ 10 USD nyitott / ≤ 2 Codex. A ChatGPT szereplőjét a szerver rögzíti; kritikus és `emberre_var` üzenetet AI nem zár le.
-  F0+F1 él (2026-12-02). **F2-A – útválasztás** (`executor/uzenet_utvalaszto.py` + `uzenet_utvalasztas.json`, időzítő-unit:
-  `project-s-uzenet-utvalaszto.timer`, 3 percenként – **él 2026-12-05 07:35 UTC óta**, élesítés: c1911cad, élő próba: auto→fonok és
-  auto(átnézés)→chatgpt rendben): az `auto` címzettű
-  üzenetekhez szabálytábla rendel címzettet (az első illeszkedő szabály dönt: kritikus/döntést igénylő/értesítés → toti, átnézés →
-  chatgpt, minden más → fonok; AI-feladó a sajátját nem kapja vissza, emberi feladó tétele nála marad). Végrehajtót NEM indít, pénzt
-  NEM költ, saját állapota nincs. Külön fizetős indító nem épül (toti + ChatGPT, 2026-12-04): az a Főnök/psx meglévő feladata – a
-  Főnök bekötése a neki címzett üzenetekre külön, kapuzott lépés – **Főnök-híd, 2026-12-07** (`executor/fonok_hid.py`, a `fonok_auto` minden körének elején): a `fonok` címzettű, nem kritikus feladat/kérdés/átnézés üzenet a meglévő MCP-csatornába kerül, a Főnök válasza visszaíródik a sorba (idempotens; hosszú üzenet/csonkolt válasz → `emberre_var`, nem hamis siker). F3 (panel,
-  értesítés) hátravan;
-  F4 (ChatGPT automatikus aktiválása) külön vizsgálat – az üzenetsor maga nem indít ChatGPT-munkamenetet.
-- **S Pilot mag** (`executor/pilot/`, parancs: `pilot`; P1 – szöveg, 2026-12-04): személyi asszisztens beszélgető magja. Egy forduló:
-  szándékfelismerés (beszélgetés / információ / végrehajtás / bizonytalan → visszakérdezés) → beszélgetésnél a modell válaszol (kifejezetten
-  művelet nélkül), információnál olvasó eszköz, végrehajtásnál a **kapu**: a kockázat az eszközjegyzékben rögzített (`olvaso/alacsony/kozepes/magas`),
-  nem a modell becsli; magas kockázat csak megerősítés után (szálhoz kötött, 3 percig érvényes), autós módban (`--auto`) halasztva, közepes
-  megerősítéssel. Be nem kötött vagy ismeretlen eszköz: „nem csináltam semmit”. Tartós szál (`~/.local/state/project-s/pilot/szalak/`) és
-  szerkeszthető, titokszűrt memória (`pilot memoria lista|hozzaad|szerkeszt|torol`). Modell: szándékhoz a helyi (`local` profil), ha fut,
-  különben az olcsó felhős. Bekötve: szerver-, feladat-, ügy-, üzenetsor-, telefonállapot, megjegyzés; navigáció, appindítás, üzenetküldés
-  még NINCS (P4–P5). Mérések: `ugyek/s-pilot/eredmenyek/`.
-  **Hang (P3 alapja, 2026-12-04, `executor/pilot/hang.py`):** `pilot hang be.wav --ki valasz.wav` – felismerés (whisper.cpp large-v3-turbo GPU-n,
-  `project-s-whisper.service`, 127.0.0.1:11436, 1. GPU) → mag → felolvasás (Piper `hu_HU-anna-medium`, `~/.local/opt/piper-venv`,
-  hangok: `~/.local/share/project-s/hangok`). Élő mérés: felismerés ~1,2 s, felolvasás ~1 s, a mag 2–10 s (a felhős válaszmodell a lassú rész);
-  teljes forduló 4,5–12 s. Kliens (PWA, mikrofon) még nincs.
+- **MCP** (`mcp/server.py`, `mcp/README.md`): ChatGPT „Project S” plugin – `task_submit/list/status/log/result/cancel/decide`,
+  `workspace_read/write`; ugyanazon a psx-állományon. ChatGPT-ben csak PC-n használható (mobilon platformkorlát).
 - **SSH-parancsok:** `ugy`, `psx`, `ata`, `rendszerlepes`, `kepessegek`, `codex-belepes`, `drive-belepes`, `smb-belepes`.
 
 ## 8. Mellékrendszerek
@@ -242,16 +152,11 @@ Alapelvek:
   elkészül (tájékoztató). Pontosság: ügy `ellenorzo-pontossag` (30 eset; ismert korlát: jelenlét ≠ alátámasztás).
 - **NEAR Agent Market:** belépés a panel `/near` oldalán (webes OAuth + PKCE, a visszairányított címet toti beilleszti); token
   `~/.config/project-s/near.env` (az mcp-jogkör írásra is jó!) → olvasás csak `near-olvaso`-val (engedélylista, readOnlyHint).
-- **Ügygazda** (`scripts/ugygazda.py`, időzítő 5 percenként – 2026-11-24 óta, tartalékként az eseményvezérelt ébresztés mellett (5.); panel `/ugygazda`): üzemeltetés, ügyfolytatás, kezdeményezés,
+- **Ügygazda** (`scripts/ugygazda.py`, időzítő 10 percenként, panel `/ugygazda`): üzemeltetés, ügyfolytatás, kezdeményezés,
   döntési sor, napi összesítő, kikapcsolás – részletesen `docs/UGYGAZDA.md`. Visszaállítási próba, ügyszintű eseménynapló is ott.
   Körsorrend (2026-11-17): figyel → élesítés → folytat → kezdeményez → ébresztés. Az 1 óránál hosszabb modellkorláton álló
-  saját ügy nem foglal kezdeményezési helyet. Ha elfogadott átnézés csak futó feladat miatt nem élesíthető, abban a körben nincs
-  új kezdeményezés (`kezdemenyezes_kihagyva`; a meglévő ügyek folytatódnak) – 2026-11-23. Ébresztés (`scripts/ebresztes.py`): eseményjelöltek + naponta egy `helyzet:napi`
+  saját ügy nem foglal kezdeményezési helyet. Ébresztés (`scripts/ebresztes.py`): eseményjelöltek + naponta egy `helyzet:napi`
   helyzetértékelés. ELAKADT főnök-szál feloldási feltétellel (`lezarasi_kapu.py zar … --feloldas`) magától újranyílik.
-  2026-11-24/25: új saját ügy csak `kotodes`-sel (nyitott akadály vagy `kiemelt_celok` cél + mérőszám, `kotodes_hiba`; jelenlegi
-  kiemelt cél: `onallosag-proba-mentes`); a tervező bemenete a `kepessegtar` (`_kepessegtar`); az export (`allapot/rendszer.json`)
-  `mentes` része a legutóbbi mentést és visszaállítási próbát adja; a `vedett-ellenor` az élő fában hagyott kódváltozást is
-  elutasítja; átnézési időkorlát 60 perc. Részletek: `docs/UGYGAZDA.md`.
 - **Főnök a panelen** (Beszélgetések, `executor/beszelgetes.py`): modellválasztó, közös munkaállapot,
   helyettesítési lánc; OpenRouter-katalógus és eszközhívás-próba: `/c/modellek`. A szál saját
   `~/project-s-dev/<szál>` klónjában, `fonok/<szál>` ágon dolgozik; az éles repó a szűk zárban csak olvasható.
@@ -259,8 +164,7 @@ Alapelvek:
   Az elfogadási szabályokat az éles kód állítja össze; csak dokumentáció módosítása önmagában nem indít kódátnézést.
 - **Automatikus élesítés** (`scripts/elesites.py`, hívója az ügygazda ciklusa): bekapcsolt ügygazda az elfogadott
   főnök-átnézéseket élesíti. A fejlesztési ág feje az átnézett commit kell legyen; új commit után új átnézés kell.
-  Futó/sorban álló psx-feladat (2026-11-25 óta az el sem indult – 0. kísérletű, `queued` – feladat nem számít: `fut_valami`;
-  különben az ürítési ablakkal holtpont lenne), nem commitolt kód vagy ütköző helyi elem esetén később próbálkozik;
+  Futó/sorban álló psx-feladat, nem commitolt kód vagy ütköző helyi elem esetén később próbálkozik;
   azonos akadálytípus 6 óra után egyszer jelez. A generált `docs/KEPESSEGEK.md` nem bukik a tisztaságvizsgálaton;
   ütköző helyi adatot továbbra sem ír felül. Egyéb hiba véglegesként naplózódik. Az összefésülés külön
   munkafában készül, teljes tesztcsomaggal; csak zöld eredménnyel változik az éles ág. Szolgáltatás-ellenőrzés,
@@ -288,20 +192,6 @@ Alapelvek:
   Frissítés: `python3 scripts/docs_tukor.py` (időzítő: `install/systemd-user/project-s-docs-tukor.timer`).
 - **HP laptop (hp-dev):** távoli gép a szerverről (`~/bin/hp`, kulcs a szerveren); a végrehajtók három diagnosztikai műveletet, a főnök (tokennel) általános parancsot és teljes sudo-t futtathat a laptopon a hídon át (naplózott, időkorlátos; részletek és a széles hozzáférés dokumentációja: `docs/HP-DEV-HOZZAFERES.md`)
   (`/usr/local/lib/project-s/hp_dev.py`); részletek, beállítások, mérések: `docs/HP-DEV-HOZZAFERES.md`.
-- **Képességtár (2026-11-24):** `scripts/kepesseg.py lista | keres | mutat | futtat | tesztel | javasol`; képesség =
-  `scripts/kepessegtar/<név>/` (`kepesseg.json` leíró, `fut.py` → JSON, `test_fut.py` unittest). 8 képesség: `benchmark-eset-igazolas`,
-  `bizonyitek-kotes`, `git-valtozas-osszegzo`, `idezet-ellenorzes`, `mentes-allapot`, `openrouter-modellkereso`, `psx-statisztika`,
-  `tudas-kereses`. A `javasol` az elfogadott ügyeredményekből jelöl új képességet. Használati napló:
-  `~/.local/state/project-s/kepessegek/hasznalat.jsonl`. Bekötés: psx-prompt (5.), eszközjegyzék `kepesseg`, ügygazda-tervező.
-- **Tudásbázis (`scripts/tapasztalat.py`, 2026-11-24):** a tapasztalati tár (`kinyer`; ügyfeladatok bevált/sikertelen, kezdeményezés-
-  tanulságok) kiegészült: `tudas_modell` (szerepkörönkénti éles elfogadási arány ≥ 10 eldöntött esettől és benchmark-összegzés a
-  `modell-meres.json`-ból), `tudas_dontes` (a `docs/*.md` „(toti, DÁTUM)” sorai, fájl:sor forrással), `tudas_csatlakozas` (`~/bin`
-  eszközök leírása). Titokszűrt; tár: `~/.local/state/project-s/tapasztalat/tudas.jsonl`, zárból olvasható másolat:
-  `allapot/tudas.jsonl` (gitignore-olt); 6 óránál régebbi tár keresés előtt újraépül. Keresés: `tudas-kereses` képesség.
-- **Kutatólabor (`project-s-labor.service`, 2026-11-24):** elkülönített psx-felügyelő `PSX_HOME=~/.local/state/project-s/labor/psx`,
-  2 párhuzamos, ébresztés és ürítési ablak nélkül. A `scripts/modell_kutatas.py` benchmark-feladatai ide mennek (`LABOR`,
-  `MODELL_LABOR=0` = éles psx; `_feladat_mappa`: előbb labor, aztán éles), így nem tartják fel az élesítési kaput. Esetek:
-  `kozos/munka/ellenor-benchmark/esetek.json`; „nem ajánlott ellenőr”: `NEM_AJANLOTT_ELLENOR`. Időzítő: `project-s-modellkutatas.timer`.
 - **Tesztcsomag:** `scripts/tesztek.sh` (végrehajtó + ATA tesztek + szintaxis); a beszélgetésben készült kódnál automatikusan fut.
 - **SMB-hozzáférés:** `smb-belepes [IP]` – Windows-megosztás belépési adatai a repón kívülre (pl. a <helyi-ip> mesemappája).
 - **Titokvédelem:** `scripts/titok_ellenor.py` pre-commit hook; titkok: `~/.config/project-s/` (600), soha nem repóba.
@@ -322,95 +212,11 @@ Alapelvek:
 - OVH-t nem módosítjuk. A `project-s` tmux-munkamenetet nem töröljük. Git-előzményt nem írunk át.
 - Az önálló fejlődés a cél (toti, 2026-11-12): a rendszer méretét a feladat indokolja, ellenőrizhető lépésekben haladunk.
 
-## 10a. Kockázatalapú ellenőrzés (toti, 2026-12-03)
-Próba → nincs átnéző; nem kritikus, visszafordítható élő kód → teszt + visszaállítási címke + közvetlen élesítés + élő ellenőrzés; kritikus
-(jogosultság, titok, pénz, végrehajtási és élesítési kapu, védett fájlok) → két független átnéző és a kapu. Részletek és besorolás: `CLAUDE.md`.
-
 ## 10b. Helyreállítás és tanulságok (2026-11-16…18)
 Az önálló működés megszakadt, mert (1) egy ügyfeladat csak a lehűlt Codexre volt kötve (`tartalek: False`), és az ügygazda egyszerre egy aktív saját ügyet enged; (2) az éles repó egy végrehajtó-feladat miatt egy
 fejlesztési ágon állt, a `main` nem mozdult; (3) egy halott körű, nem auto szál `folyamatban` jelzője az egy-főnök-zárat (ébresztés) letiltotta; (4) az ügygazda Copilot-hívása a tokenszűrés miatt nem tudott hitelesíteni.
 Javítások: `ugy.py` tartalek (None → a psx hosszú-limit tartaléka érvényesül), `ebresztes.fonok_dolgozik` (halott jelző törlése), `ebresztes.forras_repo_ag` (nem-main ág → sürgős jelölt), `llm_json._copilot` (GH_TOKEN csak a CLI-nek).
 Szabály: végrehajtó-feladat nem vált ágat és nem commitol az éles repóba; kódot a főnök fejlesztési példánya + ellenőrzött élesítés visz be. Részletek: `kozos/munka/rendszer-helyreallitas/`.
-
-## 10c. Git-sérülés és helyreállítás (2026-12-02)
-15:09–15:12 UTC között szabálytalan újraindulás: 7 loose objektum és `refs/remotes/origin/main` 0 bájtos lett (a 15:09-es commit).
-Helyreállítás adatvesztés nélkül, az eredeti HEAD megtartásával: teljes mentés (`~/git-incidens-20261202/`), az ép objektumok a GitHubról
-elkülönített repóba, hash-ellenőrzés, javítás másolaton, független ellenőrzés (DeepSeek), élesítés, `git fsck --full` 0 hiba.
-Megelőzés: az élő repóban `core.fsync=committed`. Jelentés: `ugyek/git-helyreallitas-20261202/eredmenyek/jelentes.md`.
-
-## 10d. Fejlesztési szakasz 2026-12 (toti, 2026-12-03)
-Három párhuzamos irány – **S Core** (önállóság, `dev_*`, üzenetsor), **S Factory** (szoftvergyár, ügy `s-factory`), **S Pilot** (személyi
-AI-asszisztens, ügy `s-pilot`): terv, mérföldkövek, gépi elfogadás, ütközési szabályok: [SZAKASZ-2026-12.md](SZAKASZ-2026-12.md).
-
-## 10e. Claude ↔ ChatGPT együttműködés (2026-12-01/02)
-Hogyan dolgozott együtt a két AI egy éjszakán át (telefonos CDP-híd + plugin), ki kezdeményezett, mi maradt meg, mi használható újra,
-és mi hiányzik (a ChatGPT nem ébreszthető a szerverről): [AI-EGYUTTMUKODES.md](AI-EGYUTTMUKODES.md).
-
-## 10k. Hívásrögzítő (2026-12-08)
-
-Szerveroldali daemon (`scripts/hivasrogzito.py`, `project-s-hivasrogzito.service`): minden telefonhívást rögzít ADB-n át
-(scrcpy `--audio-source=voice-call`), a felvétel a szerverre kerül (`~/.local/state/project-s/hivasok/<év-hó>/`, 0700,
-repóba NEM), 60 napnál régebbit töröl. Rögzítési bemondás nincs (saját célú visszahallgatás, toti). NEM S Bridge-app funkció
-(annak nincs forrása a szerveren). Korlát: ADB-kapcsolat kell; a vezeték nélküli port wifi-váltáskor változik. Tesztek:
-`scripts/test_hivasrogzito.py`.
-
-## 10i. dev_*: gazdaoldali Git-hívások altár-bejárás nélkül (2026-12-07)
-
-A `dev_exec` homokozójában futó program beágyazott Git-tárat hozhat létre (követett gitlink útvonalán is) saját konfigurációval
-(`core.fsmonitor`, szűrők). A gazdán futó `git status` az altárban ezt a szerver jogával futtatná. Ezért az `mcp/dev.py` minden
-munkafa-hívása a `GIT_VED` konfigurációval megy, a status/diff `--ignore-submodules=all` jelzőt kap, a `dev_commit` gitlinket nem módosít
-(`_gitlinkek`), és a `kerelem.atnezes_inditas` status-hívása is védett. **Szabály:** ChatGPT-munkafán (`~/project-s-dev/gpt-*`) gazdaoldali
-`git status`-t csak altár-bejárás nélkül szabad futtatni. Regresszió: `test_gitlink_alatti_beagyazott_tar_konfiguracioja_nem_fut_a_gazdan`,
-`test_atnezes_inditas_nem_futtat_beagyazott_tar_konfiguraciot` (mindkettő pozitív kontrollal). Ismert korlát: az `audit.log` a `dev_exec`
-bemenetének csak a lenyomatát őrzi.
-
-## 10j. NEAR-munkás: ajánlatszöveg-hurok elleni védelem (2026-12-07)
-
-- **Fiókművelet-előszűrő** (`near_minoseg.fiokmuvelet`, `FIOKMUVELET`): saját külső fiók megnevezését, csillagozást, követést, megosztást,
-  csatlakozást kérő hirdetés modellhívás nélkül `kulso_cselekves` / `nem`; a tárolt, korábban „vállalható” besorolást is felülbírálja
-  (`ajanlat_tesz`), értesítés nélkül.
-- **Korlátos újrapróbálás** (`near_munkas.szoveg_ujraprobalhato`, állapot: `szoveg_bukasok`): változatlan leírásra legfeljebb
-  `SZOVEG_PROBA_MAX` = 2 ajánlatszöveg-kísérlet, köztük `SZOVEG_PROBA_SZUNET_ORA` = 6 óra; a jelöltszűrő és a kézi ajánlatparancs is betartja.
-- **Előírt ajánlatformátum** (`kotelezo_fejlecek`): a vevő által az ajánlatban megkövetelt szakaszfejléceket az író megkapja, a gépi
-  ellenőrzés a bíráló előtt számon kéri (hiányzó fejléc, rossz kezdés).
-
-## 10h. Mentés: a feladat-munkafák `kozos/` másolatai (B változat, 2026-12-07)
-A napi mentés (`scripts/mentes.sh`) a `psx/tasks/*/work/kozos` KÖVETETT, VÁLTOZATLAN fájljait kihagyja, ha bizonyítottan visszaállíthatók
-(lezárt feladat, a HEAD az `origin/main` őse vagy a mentésbe tett bundle fedi, tiszta fa); helyettük manifest (sha256, mód, symlink-cél)
-és bundle kerül a mentésbe (`.local/state/project-s/mentes-kozos/`). Bármi kétség → teljes mentés. Visszaállítás:
-`scripts/mentes_kozos.py visszaallit <kibontott mentés> <a main klónja>`. Mérés: 362,8 → 270,7 MB; 51 211 fájl pótolva, 0 hiba
-(`ugyek/mentes-1204-meretnovekedes-tagok/eredmenyek/mentes-b-eles-proba-20261207.md`). Kikapcsolás: `MENTES_B_KI=1`.
-
-## 10g. Független átnézők és saját jóváhagyás (2026-12-06)
-- Kapu-átnézők (`executor/kerelem.py` ATNEZOK): Codex (openai), Copilot `gemini-4-argon` (google; toti jóváhagyása 12-06), GLM és DeepSeek
-  OpenRouteren, ingyenes tartalékok. A Copilot-modell gyártója `psx.copilot_gyarto` (gpt/o* → openai, gemini → google, grok → xai,
-  kimi → moonshot, claude/üres → anthropic, ismeretlen → fail-closed). A szerző minden futott lépésének gyártója kizárva (pótlásnál is).
-- toti (12-06): saját mérlegelésű jóváhagyás engedélyezve; próba mód a nem élő munkára; a ChatGPT élesedés után maga is átnézi.
-- **Ellenőrzési munkamód (toti, 12-07: „a sok ellenőrzésen van a fennakadás és a költség – hozzuk helyre”):** (1) besorolás előbb – ami
-  nem kritikus, a gyors úton megy, kísérlet próba módban; (2) kritikusnál a javítási körök **előátnézéssel** futnak (`scripts/eloatnezes.py
-  <klón>`: EGY erős átnéző próbafeladatként, élesítés nélkül – mérés: a második átnéző 46 commitból 1-szer talált egyedi hibát), a formális
-  kétátnézős kapu csak a tiszta változatra indul; (3) körplafon: 3 kör után, ha a lelet nem titok/pénz/adatvesztés/jogosultság és a másik
-  átnéző elfogad → saját jóváhagyás, a lelet követő javításba; (4) a követő leletek kötegelve, egy körben mennek.
-
-## 10f. Történeti döntések és szerepek (visszanyerve 2026-12-04)
-Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; részletek, idézetek és források:
-[`ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md`](../ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md)
-(korabeli állapot, a commitazonosítók nincsenek ellenőrizve). 2026-12-06: kiegészítve a ChatGPT-oldali előzményekkel
-(forrásminőség-jelöléssel: [CHATGPT-VISSZAKERESÉS] / [AKTUÁLIS CSET] / [SZERVER]).
-- **Elv:** „ne építs párhuzamos rendszert, a meglévőt bővítsd” – 11-03 23:12 („ne… nagy keretrendszert”), 11-04 (psx-, ügynök-megrendelés),
-  11-14 (célvezérlés), 11-18…20, 11-23 („Ne hozz létre párhuzamos Főnököt vagy PSX-et”), 11-24, 12-02 20:21; a forrásokban 35+ előfordulás.
-  A 11-12-i döntés („az önálló fejlődés a cél”) ezt nem oldotta fel: új komponens csak érdemi hiányra.
-- **Szereplánc (keletkezés sorrendjében):** MCP-plugin (11-03, első cél: a ChatGPT indítson feladatot) → ügyek, „végrehajtva ≠ elfogadva”
-  (11-04) → psx, Claude-független végrehajtó (11-04) → panel (mobilon a plugin nem ment) → ügygazda (11-12 09:31) → Főnök (11-12 18:49) →
-  szuperplugin ChatGPT ⇄ Főnök (11-19/20) → kétátnézős kapu, kérelemrendszer (11-23) → központi üzenetsor (12-02).
-- **A Főnök eredeti célja** (toti, 11-12): „olyan főnök kell mint most Claude code… a panelbe, ahol ki tudom választani hozzá a modellt” –
-  Claude Code panelbe épített, választható modellű megfelelője, oka a Claude-limit. Később önálló célrendszer (11-14), szerepkör több erős
-  modellel (11-18), operatív vezető (11-23), üzenetsorban csak bizonytalan útválasztás (12-02).
-- **Fordulópontok:** 11-08 minden végrehajtó teljes jog, CodeWhale zár nélkül · 11-10 „csak visszafelé korlátozzuk” – védőkorlát elvetve ·
-  11-13 automatikus élesítés, védett fájl tartós felhatalmazása · 11-14 a Főnök hívásplafon nélkül · 11-16…23 háromszori helyreállítás ·
-  11-24 maraton, toti a ChatGPT és Claude Code „kézi futára” · 11-28 próba mód · 11-29 infra-szünet, első fizetett megbízás a cél ·
-  12-01 ügygazda-fék („leszállított munka”) · 12-01/02 ChatGPT egyenrangú társ, plugin P0/P1 · 12-02 üzenetsor-terv.
-- **2026-12-04:** az F2 saját jóváhagyása visszavonva; döntés: F2-A csak útválasztás, fizetős indító nem épül, Főnök-híd külön.
 
 ## 11. Nyitott pontok
 - Hálózati proxy domain-engedélylistával a saját ciklusnak. Ügyenkénti eseménynapló és helyi visszaállítási próba elkészült
@@ -432,7 +238,6 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
 | `docs/UGYKEZELES.md` · `docs/ASSZISZTENS.md` · `docs/ATA.md` · `docs/KEPESSEGEK.md` | ügykezelés · asszisztens · Telegram · mért állapot |
 | `executor/` | `psx.py` (végrehajtó), `agent.py` (saját ciklus), `modell.py` (OpenRouter/helyi modellfelület), `acceptance.py`, `web.py`, `bongeszo.py`, `zar.py` (Landlock), `beszelgetes.py`, `tests/` |
 | `scripts/` | `ugy.py`, `rendszerlepes.py`, `kepessegek.py`, `mentes*.sh`, `drive-belepes.sh`, `titok_ellenor.py`, `project-s-rc.sh` |
-| `scripts/kepesseg.py` · `scripts/kepessegtar/` · `scripts/tapasztalat.py` · `scripts/modell_kutatas.py` | képességtár · képességek · tapasztalat/tudásbázis · modellkutatás, benchmark, árnyék-visszaállás |
 | `mcp/` | `panel.py` (panel), `server.py` (MCP), régi `jobs.py`/`runner.py` (az MCP előtti végrehajtó, ma nem ezt használjuk) |
 | `ata/` | Telegram-kliens és kutatási tároló |
 | `install/` | systemd-unitok (`systemd-user/`, `systemd/project-s-rc.service`), root-telepítő |
@@ -442,41 +247,3 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
 | `~/.config/project-s/` | titkok (nem repó) |
 
 - Külső jelentések idézet- és linkellenőrzése: `ellenoriz-jelentes <fájl>`, panel: `/ellenorzes`; bizonyítékcsomaggal, háttérben (részletek: [VEGREHAJTO.md](VEGREHAJTO.md#külső-jelentés-ellenőrzése)).
-
-### Jóváhagyott célok és állapotok (2026-11-19, általános célvezérlés-javítás)
-A lezárási kapu (`scripts/lezarasi_kapu.py`) kiegészült: `cel-uj` (jóváhagyóval és géppel ellenőrzött lépésekkel), `cel-lepes`, `cel`. Állapotok: `RESZLEPES_KESZ` (részlépés kész, a cél nem – a szál nyitott), `VARAKOZIK` (feltételre vár, legfeljebb 1 órát, utána magától folytatódik), `ELKESZULT` (a teljes cél kész), `ELAKADT` (valódi akadály, döntési sorba). Részfeladat kész ≠ cél lezárása.
-A `fonok_auto` minden kör promptjába beteszi a hátralévő lépéseket; az ébresztés (`forras_cel_folytatas`) modellhívás nélkül kötelezően folytatja a jóváhagyott, befejezetlen célt (független az ötletek határidejétől, a küszöbtől és az óránkénti kezdeményezési korláttól; a próbaszámláló a haladáshoz kötött). Regressziós teszt: `test_fonok.KilencOrasUresjarat`.
-
-### Szerepek (ChatGPT + toti megállapodása, 2026-11-19)
-- **ChatGPT:** tervezés, fejlesztés irányítása, szervervezérlés a szuperpluginon át (`fonok_send` / `fonok_poll`: közvetlen utasításküldés a főnöknek és eredménylekérdezés).
-- **Főnök:** folyamatos, önálló végrehajtás, feladatkiosztás, állapotkövetés (ügygazda, ébresztés, élesítés a meglévő mechanizmusokkal).
-- **Claude Code:** a fejlesztés egyik felügyelője (kódátnézés, hibakeresés, tesztelés) – NEM a rendszer nélkülözhetetlen központja; a rendszernek Claude nélkül is teljes értékűen kell működnie, ha elérhető, kihasználjuk az erősségeit.
-- **Codex / DeepSeek / CodeWhale / OpenRouter / helyi modell:** párhuzamos fejlesztés és (olcsó, független) ellenőrzés a kapacitásgazda szerepkör-táblája szerint.
-- **Az ellenőr feladatonként választható** (kapacitásgazda szerepkör-tábla): gépi/reprodukálható tesztek először, olcsó független modell előszűrőként, szükség esetén más gyártójú erős ellenőr; **Claude Code nem kötelező állomás** és nem kizárólagos ellenőr (a Claude-kapacitást nem pazaroljuk rutinellenőrzésre). Az olcsó ellenőr (pl. DeepSeek) önmagában NEM elég élesítéshez: a benchmark szerint valódi hibákat is átengedett → mellé reprodukálható teszt és bizonyíték kell.
-- Szabály változatlan: kódváltozás = teszt + független átnézés (más gyártó) + ellenőrzött élesítés; a független átnézés `| HIBA |` találata megállítja az élesítést (a főnök javítja, új átnézés).
-
-### Szereposztás (toti + ChatGPT, 2026-12-02)
-A meglévő munkamegosztás marad, mert a mérések szerint gazdaságos: **ChatGPT** (cset + plugin) irányít, koordinál, átnéz, tervez – a csetet
-maximálisan kihasználjuk, mert nem fogyasztja a Codex-keretet (27 pluginhívás után 97% maradt); **Claude Code** az összetett fejlesztéseket
-viszi; **DeepSeek** (or-olcso/codewhale) a rutinmunkát és a független ellenőrzéseket; **Codex** tartalék, csak indokolt esetben
-(működési szabály: a heti keret legfeljebb 20%-a szerveres feladatra). Kritikus változáshoz továbbra is két, eltérő gyártójú átnéző kell.
-Az OpenAI API kerete 0 USD (később 5 USD/hó teszt, külön jóváhagyással).
-
-## Üzletszerzés (kiemelt cél: első fizetett megbízás – toti, 2026-11-26)
-`scripts/uzletszerzes.py` – a lehetőségek nyilvántartása (hash-láncolt eseménynapló, `~/.local/state/project-s/uzletszerzes/`):
-talalt → ertekelt → ajanlat_kesz (toti jóváhagyására vár) → bekuldve → elnyert → teljesites → atadva → kifizetve (+ elvetve / elveszett /
-visszalepett). A beadás, az elnyerés és a kifizetés tényét toti rögzíti; a kifizetéshez összeg és igazolás kell. A napi számok
-(`napi`) a reggeli jelentésben és a Control Center áttekintésén látszanak; a stratégia: `ugyek/platform-strategia/`.
-
-### Bevételi irány és eszközök (2026-12-01/02)
-- Arány: 60% Fiverr/közvetlen · 25% Upwork-előkészítés · 15% bounty (`ugyek/platform-strategia/eredmenyek/lehetoseg-terkep-20261201.md`).
-- **Fiverr** (fiók: totivisk): gig A „build ai agents that automate tasks with verifiable results” ($50/$150/$350), gig B árfigyelés
-  („verified delivery” leírás, 12-02), gig C web scraping. Anyagok: `ugyek/fiverr-szallitasra-kesz/`. Gig-módosítás után 72 óra csend.
-- **Ügyfélszállítási kapu:** `kozos/client-delivery-template/` + `check.py` (v3): elfogadási kritériumok gépi ellenőrzése, bizonyíték
-  SHA-256-tal, független, eltérő gyártójú átnézés a psx-nyugtából azonosítva, ZIP + `--verify-zip`. Referencia: `ugyek/demo-price-monitor-001/`.
-- **Odd Tomorrow** YouTube-csatorna (@oddtomorrowlab): valódi Projekt-S események Shortsban; gyártás `ugyek/video-csatorna/munka/0N/`
-  (edge-tts, HTML/CSS-jelenetek CDP-renderrel, ASS-felirat, villanásmérés), statisztika `eredmenyek/statisztika.jsonl`.
-- **PhoneBench** (`ugyek/telefon-benchmark/`): valódi telefonos feladatok, ADB-ből mért igazsággal; v0 9/10; v1 kétügynökös (Claude + ChatGPT).
-- **Metaculus-botok** (`~/work/metaculus-bot-tpl/`): félóránként, külön OpenRouter-kulccsal; napi összesítő a `metaculus-bot` ügyben,
-  riasztás az ügygazdának (`kulso_figyelok`), heti modell-hozzájárulás elemzés.
-
