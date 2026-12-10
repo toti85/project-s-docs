@@ -11,6 +11,27 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 
 ## ⏭️ HOL TARTUNK (2026-12-07 21:00 UTC) – Claude Code-keret kimerül, szerda (12-09) reggel indul újra
 
+**Gyár 12-10 reggel:** régi szerver 2. leltár kész (AB Office 4 SQL ~7,5 GB; patikák = Farm1/Farm2, napi mentés → Syncovery → Google Drive él; nincs AD-/rendszermentés, Office_Files-nak nincs külső másolata) – `ugyek/gyari-szerver-migracio/eredmenyek/leltar-2-20261210.md`; következő: BAK próba-visszaállítás elszigetelt vendégben (ChatGPT feltétele: valódi restore + DBCC CHECKDB + alkalmazás-olvasás, régi DC nem klónozható élő hálózatra). Router felmérve: **RDP a DC-re kívülről nyitva (külső 88)**, UPnP-kamerák, gyári jelszó, WPS – javítás toti igenjére vár (`ugyek/gyar-halozat/eredmenyek/router-felmeres-20261210.md`). Shayanska Light: nyilvános anyag nincs, totitól kell címke/fotó. Appba épített hívásrögzítés kapun (t20261210-063147-54193b/-90a6c9, DeepSeek + GLM).
+
+**Pilot alaphibák javítva, él** (12-09 ~23:25, 8348d6a1, nem kritikus, közvetlen; címke elozo-kozvetlen-pilot-alaphibak-20261209): „hogy áll a
+projekt” → áttekintő helyzetjelentés; visszakérdezés utáni válasz az eredeti kéréssel együtt értelmezve; nincs fölösleges visszakérdezés;
+időpontos jegyzetnél „Szóljak is előtte?”; önazonosság. Élő kódon toti valódi mondataival igazolva. Gyár: router TL-WR940N (belépés nem megy –
+toti jelszava/kijelentkezése kell), régi szerver WinRM nyitva (kliens: ~/.local/opt/winrm-venv; jelszóbekérő: `gyar-belepes regi-szerver`).
+
+**Gyári/műszaki feladatok térképe: `docs/GYAR.md`** (toti 12-09: rendszergazda a gyárban – inverterek, kamerák, LAN, régi szerver, GPS,
+weboldal; minden terület külön ügy: gyar-energia, gyar-kamerak, gyar-halozat, gyari-szerver-migracio, gyar-gps-flotta, shayanwaters).
+Új munkamenet a gyári témákhoz INNEN induljon. Stratégia: `ugyek/kozponti-uzenetsor/eredmenyek/fable-kreativ-irany-20261209.md`.
+
+**Pilot hangválasz MŰKÖDIK toti telefonján** (12-09 ~21:50): a fő ok a Chrome webhely-szintű Hang-engedélye volt (kikapcsolva; toti
+bekapcsolta). Közben élesítve: AudioContext-feloldás koppintáskor (0125015f), mikrofon szűrők nélkül – ne kapcsoljon hívás módba (01e72d5f).
+Kapun: hangos válasz gépelt üzenetre is (pilot-szoveg-hang, 1c4397d1).
+
+**Hívásrögzítő automatikus visszakapcsolás él** (12-09 21:05, 9600ea20; kapu Copilot GPT + Gemini, mert az OpenRouter elfogyott és a
+Codex lehűlésen): szűk S Bridge-kivétel (`~/.config/project-s/sbridge-allando.json`, 2 pontos parancs, toti döntése), élő S Bridge-szerver
+frissítve (`~/.local/opt/sbridge/`, mentés .mentes-20261209). ÉLES PRÓBA: 21:06 kiesés → 21:11:09 S Bridge-en át port 45567 → 21:11:14
+helyreállt. A Shizukut 12-09 este kézzel újra kellett indítani (nem futott). Appba épített rögzítés: kész (s-bridge-hivas 5aab2f1, szerver
+hivas-app-szerver), kapura és telefonos próbára vár. Laptop: Tailscale felügyelet nélküli mód, gyorsítás, rendszerezési terv (toti 6 kérdése).
+
 **Pilot szándék-megerősítés él** (12-09 ~19:00, fcc4e31a, nem kritikus, közvetlen; címke elozo-kozvetlen-pilot-szandek2-20261209;
 előátnézés 1 lelete – szűk zárban nem kihagyó hangteszt – javítva): szándék a felhős deepseek-v4-flash-re (alacsony gondolkodás, 8 s
 időkorlát, utána gyors ismétlés, végső tartalék a helyi qwen), tagadás-őr, szűkített „jegyezd meg”, titokszűrő jelszó/PIN-utalásra,
