@@ -368,6 +368,13 @@ kiadáskor is ellenőrizve), naplózva (`allando_feladat`, `allando_kiadva`, `al
 Korlát: a vezeték nélküli hibakeresés csak Wi-Fi-n működik – mobilneten sem a visszakapcsolás, sem a rögzítés nem lehetséges;
 az S Bridge-út csak futó Shizukuval megy.
 
+
+**Appba épített rögzítés – szerveroldal (2026-12-10, d8865739, kapun át):** `POST /sb/v1/hivas?nev=<éééé hhnn-óóppmm-szám-be|ki>.wav`
+(Bearer token + nonce), eszközönként **alapból KI**: `python3 ~/.local/opt/sbridge/sbridge_szerver.py hivasrogzites <név> be|ki|allapot`;
+a heartbeat-válasz `hivasrogzites` mezője jelzi az appnak. Csak érvényes, nem csonka WAV (fmt+data), 0600 a `hivasok/<év-hó>/` alatt;
+naplóba/stderr-be telefonszám nem kerül; KIkapcsolás auditfájl-hibánál is mentődik. A 60 napos takarítást a `project-s-hivasrogzito` daemon
+végzi adb nélkül is – **ne állítsd le**. Az élő S Bridge a `~/.local/opt/sbridge/` másolatból fut: élesítés után oda másolni + újraindítani.
+A telefonos app (s-bridge-hivas 5aab2f1, versionCode 17) telepítése toti próbahívásával még hátra van.
 ## 10l. S Pilot (2026-12-08/09)
 
 Személyes asszisztens a meglévő Projekt-S-re építve (`executor/pilot/`, panel `/pilot/*`, telefonos oldal `mcp/static/pilot.html`,
