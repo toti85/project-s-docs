@@ -518,4 +518,9 @@ visszalepett). A beadás, az elnyerés és a kifizetés tényét toti rögzíti;
 - **PhoneBench** (`ugyek/telefon-benchmark/`): valódi telefonos feladatok, ADB-ből mért igazsággal; v0 9/10; v1 kétügynökös (Claude + ChatGPT).
 - **Metaculus-botok** (`~/work/metaculus-bot-tpl/`): félóránként, külön OpenRouter-kulccsal; napi összesítő a `metaculus-bot` ügyben,
   riasztás az ügygazdának (`kulso_figyelok`), heti modell-hozzájárulás elemzés.
+  **12-14 óta (S-CHAOS motor v1):** élesben a többmodelles bot küld be mindkét tornára (MiniBench `e-minibench` :07/:37, FutureEval
+  főverseny `e-fotorna` :22/:52; 6 olcsó gyártó + GLM-kritikus), az alapbot árnyékban (`alap-arnyek`, napló `naplo/alap-*.jsonl`).
+  Árnyék-változatok ugyanarra a kutatásra (`valtozatok.py`): **C** = rögzített tartós instabilitási prior (toti hipotézise, verziózott
+  tábla, utólag nem hangolható), **D** = szerepek (alapráta/hírek/ördögügyvéd). Kemény keret: `koltsegor.py` (együttes kulcs napi 1/össz 10,
+  árnyék napi 0,5/össz 4 USD). Egy kérdés kézzel: `./futtat.sh e-egy --url <kérdés> [--bekuld]`. Kiértékelés A/B/C/D: `./futtat.sh kiertekel`.
 

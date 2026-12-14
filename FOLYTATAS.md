@@ -9,6 +9,17 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 > `scripts/gpt-kapcsolat.sh status`.
 > **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
 
+## ⏭️ HOL TARTUNK (2026-12-14 22:15 UTC) – saját előrejelző motor (S-CHAOS v1) él
+
+**Irány (toti 12-14):** saját előrejelző rendszer; a Metaculus-versenyek a mérőpad, később Pilot-kérdések és gyári heti kockázati kitekintés.
+Élesben a többmodelles bot (B) küld be a MiniBench-re és a FutureEval főversenyre, az alapbot (A) árnyékban; árnyék C (instabilitási prior)
+és D (szerepek) ugyanarra a kérdésre. Részletek: `docs/RENDSZER.md` Metaculus-sor; `ugyek/metaculus-bot/eredmenyek/s-chaos-motor-20261214.md`.
+Első mért eredmény (45 lezárt kérdés, RÉGI drága együttes vs. alapbot): számos kérdésen az együttes jobb, binárison egyformák (Brier 0,233 – gyenge).
+**Nyitva:** Market Pulse 26Q4 (7500 USD, jogosultsági határidő 12-21) és a többi díjazott verseny felmérése
+(`ugyek/metaculus-bot/eredmenyek/versenyek-nyilvantartas-20261214.md`); januári szezon előtt kreditigénylés; C numerikus kérdésre nincs (v1);
+tapasztalati memória bekötése (ChatGPT u20261214-215903) lezárt kérdések után. NEAR: óránként fut, piac üres (`near-bevetel` ügy).
+Toti döntésére vár: Raenest-pályázat lejárt (12-13); router RDP-port; hívásrögzítő APK; OpenRouter-feltöltés (egyenleg ~7,4 USD).
+
 ## ⏭️ HOL TARTUNK (2026-12-07 21:00 UTC) – Claude Code-keret kimerül, szerda (12-09) reggel indul újra
 
 **Gyár 12-10 reggel:** régi szerver 2. leltár kész (AB Office 4 SQL ~7,5 GB; patikák = Farm1/Farm2, napi mentés → Syncovery → Google Drive él; nincs AD-/rendszermentés, Office_Files-nak nincs külső másolata) – `ugyek/gyari-szerver-migracio/eredmenyek/leltar-2-20261210.md`; következő: BAK próba-visszaállítás elszigetelt vendégben (ChatGPT feltétele: valódi restore + DBCC CHECKDB + alkalmazás-olvasás, régi DC nem klónozható élő hálózatra). Router felmérve: **RDP a DC-re kívülről nyitva (külső 88)**, UPnP-kamerák, gyári jelszó, WPS – javítás toti igenjére vár (`ugyek/gyar-halozat/eredmenyek/router-felmeres-20261210.md`). Shayanska Light: nyilvános anyag nincs, totitól kell címke/fotó. Appba épített hívásrögzítés **szerveroldala élesítve** (d8865739, 4 kapukör, a 4.-ben saját jóváhagyás szűkülő lelet miatt); a telefonos APK telepítése toti próbahívásával vár; nyitott követő: egész PCM-mintakeret megkövetelése.
