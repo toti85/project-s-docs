@@ -159,13 +159,6 @@ Alapelvek:
 - **S-Browser** (`scripts/sbrowser.py`, `project-s-sbrowser.service`, 127.0.0.1:8861): valódi böngésző az ügynököknek – megnyitás,
   kattintás, űrlap, olvasás, le-/feltöltés, tartós profil; jelszó / kártya / fizetés emberi átvétel a Control Center Böngésző
   nézetéből; helyi és belső cím tiltva. Parancs: `sbrowser`. Leírás: [S-BROWSER.md](S-BROWSER.md).
-- **Virtuális képernyő** (2026-12-15, toti kérése; `scripts/kepernyo.py`, `project-s-kepernyo{,-wm,-vnc,-web}.service`): a fej nélküli
-  szerveren tartós X-képernyő `:99` (Xvfb 1600×900×24 + openbox), hogy ablakos programok is fussanak és látszódjanak. Ügynököknek:
-  `kepernyo allapot | kep [fájl] | futtat <parancs…> | ablakok | kattint X Y | ir "szöveg" | gomb <billentyű>` (képességtár: `kepernyo`);
-  bármely program `DISPLAY=:99`-cel ide rajzol. Toti nézője (csak tailnet, `tailscale serve`): `https://<tailnet-gép>:8899/vnc.html`
-  – VNC csak 127.0.0.1:5999-en, jelszava `~/.config/project-s/kepernyo-vnc.jelszo` (repón kívül). **Nincs benne jelszó-/fizetésvédelem**, és az
-  X-képernyő közös: a psx-zár (Landlock) nem választja le, a zárt végrehajtók is látják és vezérelhetik (mérve 12-15) – bejelentkezés, jelszó,
-  fizetés emberi lépés; érzékeny fiókba ezen a képernyőn csak akkor lépj be, ha elfogadható, hogy a végrehajtók is látják. Weboldalhoz továbbra is az S-Browser való.
 - **S Bridge 3.0** (`scripts/sbridge_szerver.py`, app: `~/project-s-android/s-bridge-3`): a telefon hídja – képernyőkép, UI-fa,
   koppintás/húzás/szöveg, appindítás, értesítések, fájlátvitel; olvasó és vezérlő parancs csak jóváhagyással
   (`sbridge jovahagy`, vagy a Control Center Telefon nézete). Leírás: [S-BRIDGE.md](S-BRIDGE.md).
