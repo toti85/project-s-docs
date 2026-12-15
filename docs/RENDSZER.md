@@ -279,6 +279,13 @@ Alapelvek:
 - **Főnök-automatika** (`scripts/fonok_auto.py`, `project-s-fonok.timer`): az `auto` szálaknak 10 percenként
   legfeljebb egy új teendőlista-kört indít, szálanként napi 30-as korláttal. `BACKLOG KÉSZ` vagy három egymást
   követő válasz nélküli kör megállítja; kapcsoló: `python3 scripts/fonok_auto.py ki|be|allapot`.
+  **2026-12-15 (önállóság-javítás):** a teendőlista 11-25-re elfogyott, azóta a motor csak lezárt szálakat sorolt fel. Új munkát a
+  **feladatsor** ad: `python3 scripts/fonok_auto.py feladat "<cím>" "<leírás|@fájl>" [modell]` – önálló auto-szál saját leírással, egyszerre
+  egy auto-kör fut (a többi „sorban áll”). A lezárási kapuban a teljesíthetetlen vállalás **visszavonható**
+  (`lezarasi_kapu.py visszavon <szál> <id> "<indok>"`), a 3 napnál régebbi, bizonyíték nélküli vállalás pedig **lejár** – mindkettő
+  archiválódik (nem törlődik), de nem blokkol (egy hiányzó helyőrző-fájl 12-06…12-15 között kilenc napig állította a Főnököt).
+  A tervezőlánc (`scripts/llm_json.py`) Copilot- és Codex-hívása a promptot a szabványos bemeneten adja át (128 KiB fölött az argumentum
+  „Argument list too long” hibát adott; 12-01 óta ~670 hiba, minden tervezés a Claude-ra esett).
 - **Reggeli jelentés** (`scripts/reggeli_jelentes.py`, 2026-11-13-i tesztelt fejlesztés; élesítése külön ellenőrizendő):
   a bekapcsolt ügygazda első, 05:30 UTC utáni ciklusában az előző 12 óra helyi naplóiból összefoglalót készít,
   naponta egyszer: `~/.local/state/project-s/reggeli/<nap>.md`. Önálló elfogadások, élesítések/visszaállítások,
