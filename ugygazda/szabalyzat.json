@@ -9,7 +9,7 @@
   "project-s-torrent.service"
  ],
  "idozitok": {
-  "project-s-near.timer": 2700,
+  "project-s-near.timer": 5400,
   "project-s-mentes.timer": 93600,
   "project-s-modellkutatas.timer": 93600
  },
