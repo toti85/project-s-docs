@@ -279,6 +279,9 @@ Alapelvek:
 - **Főnök-automatika** (`scripts/fonok_auto.py`, `project-s-fonok.timer`): az `auto` szálaknak 10 percenként
   legfeljebb egy új teendőlista-kört indít, szálanként napi 30-as korláttal. `BACKLOG KÉSZ` vagy három egymást
   követő válasz nélküli kör megállítja; kapcsoló: `python3 scripts/fonok_auto.py ki|be|allapot`.
+- **Próbasor** (`scripts/probasor.py`, 2026-12-16): hosszú önálló feladatok mérése a Főnök feladatsorán, repón kívüli rejtett ellenőrrel
+  (`lista|indit|allapot|megszakit|felejt|felugyel|idotullepes|ertekel`); feladatok: `ugyek/kozponti-uzenetsor/munka/probasor/v0/`, eredmény:
+  `…/probasor/eredmenyek.jsonl`, baseline-jelentés: `ugyek/kozponti-uzenetsor/eredmenyek/probasor-baseline-20261216.md`.
   **2026-12-15 (önállóság-javítás):** a teendőlista 11-25-re elfogyott, azóta a motor csak lezárt szálakat sorolt fel. Új munkát a
   **feladatsor** ad: `python3 scripts/fonok_auto.py feladat "<cím>" "<leírás|@fájl>" [modell]` – önálló auto-szál saját leírással, egyszerre
   egy auto-kör fut (a többi „sorban áll”). A lezárási kapuban a teljesíthetetlen vállalás **visszavonható**

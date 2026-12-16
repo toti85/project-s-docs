@@ -9,6 +9,13 @@ _Utolsó frissítés: 2026-12-04 07:20 UTC (Claude Code)_
 > `scripts/gpt-kapcsolat.sh status`.
 > **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
 
+## ⏭️ HOL TARTUNK (2026-12-16 06:40 UTC) – próbasor v0 baseline kész
+- `scripts/probasor.py` + 5 feladat (K1–K5), rejtett ellenőr a repón kívül. Baseline a Főnökkel (Codex): **mind kész, 0 emberi beavatkozás**
+  (K4: 2 kör/40 perc; K5: 3 kör/55 perc, 2 kontextusvesztéssel). A készlet nem diszkriminál → következő: brownfield / többnapos / külső
+  világ típusú feladat (N1–N3), külön UID alatti ellenőrrel. Jelentés: `ugyek/kozponti-uzenetsor/eredmenyek/probasor-baseline-20261216.md`.
+- `scripts/tesztek.sh`: a `/tmp` az elsődleges ideiglenes mappa (a Főnök köreiben a TMPDIR az élő állapotmappában volt → hamis piros).
+- Nyitva: a Főnök-kör munkamenet-azonosítójának azonnali mentése (`executor/beszelgetes.py:419/930`) és a 25 perces körkorlát – átnézéses út.
+
 ## ⏭️ HOL TARTUNK (2026-12-14 22:15 UTC) – saját előrejelző motor (S-CHAOS v1) él
 
 **Irány (toti 12-14):** saját előrejelző rendszer; a Metaculus-versenyek a mérőpad, később Pilot-kérdések és gyári heti kockázati kitekintés.
