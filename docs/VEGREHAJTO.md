@@ -297,7 +297,8 @@ a kulcsfájl csak környezeti változóból olvas, `config/openrouter.env.exampl
   ez nem a kísérleti szervert, hanem toti fiókjait veszélyeztetné.
 - Próba: unit-teszt `test_teljes_jog_titkok_nelkul`; éles: DeepSeek `t20261108-173858-1e5950`, Codex `t20261108-173622-297f69`,
   Copilot `t20261108-173623-4baaf0` – mind a munkakönyvtáron kívülre írt (`~/work/jogproba/`), elfogadva.
-- Claude: továbbra sem zárolt (eddig is a teljes felhasználói jogokkal futott, saját engedélykezeléssel).
+- Claude: 2026-11-24 óta szintén a Landlock-zárban fut (lásd 16. szakasz; korábban saját engedélykezeléssel, zár nélkül).
+  _Frissítés 2026-11-24: a Claude is Landlock-zárban fut – lásd 16._
 
 ## 13. Jóváhagyásra váró rendszerlépés (root) (2026-11-08)
 - Végrehajtó (bármelyik): `~/bin/rendszerlepes ker "<parancs>" --miert "<indoklás>"` (`--var N`: N másodpercig vár a döntésre).
@@ -312,6 +313,12 @@ a kulcsfájl csak környezeti változóból olvas, `config/openrouter.env.exampl
 - Próba (2026-11-08): zárolt végrehajtóból kért `id -u; whoami; …` → jóváhagyva → `0 / root`; elutasított
   `touch /root/nem-szabad` nem futott le; a megjelenítés után átírt kérés („echo HAMIS”) → „a parancs megváltozott – nem
   futtatom”; a naplót a zárolt folyamat nem tudta írni.
+- **Folytatás a döntés után (2026-11-24):** ha egy agent/loop lépés végén a feladatnak eldöntetlen kérése van
+  (`keresek/<id>.json` a `feladat` mezővel, `valaszok/<id>.json` még nincs), a psx nem ellenőriz, hanem a lépést újranyitja
+  (`step_reopened`) és `waiting_human` állapotba teszi (`waiting.rendszerlepes=[id…]`). A felügyelő minden körben nézi: ha mind
+  eldőlt (jóváhagyva vagy elutasítva), `resume_requested` → új kísérlet ugyanazzal a lépéssel; a munkacsomag és a prompt
+  tartalmazza a döntést és a kimenet végét. Keretek: legfeljebb 5 várakozás feladatonként, a `max_attempts` érvényes,
+  megszakított feladatot nem folytat. Teszt: `executor/tests/test_rendszerlepes_folytatas.py`.
 
 ## 14. Beszélgető asszisztens a panelen (2026-11-08)
 - Panel → **💬 Beszélgetés** (`/c`): szálak, buborékos csevegés, formázott válasz, automatikus frissítés amíg dolgozik.
@@ -332,6 +339,63 @@ a kulcsfájl csak környezeti változóból olvas, `config/openrouter.env.exampl
   szabályként) + egy MÁSIK gyártó átnézése (Claude→Codex, Codex/DeepSeek→Claude) `kozos/kimeno/atnezes-…md` jelentéssel;
   `| HIBA |` sor → elutasítva; egyébként toti elfogad. Próba: szándékosan hibás `osszeg()` (a−b) → a Codex megtalálta,
   reprodukálta, a kapu elutasította (`t20261109-094044-626e0f`).
+
+## 15. Képességalapú jogok: olvasható bizonyíték, kérés-postafiók, két független átnéző (2026-11-23, toti)
+Szerepek és jogok:
+| szereplő | jog |
+|---|---|
+| Főnök (`beszelgetes.py`) | zár nélkül (toti, 2026-11-14) – koordináció, saját átnézés, élesítés a kapun |
+| Ügygazda | zár nélkül – felügyelet, helyreállítás, elfogadott átnézések élesítése (`elesites.py auto`) |
+| psx-végrehajtó (`zar.py --teljes`) | írás/futtatás mindenhol, kivéve titkok, fiókadatok, mentések és a psx-állapot; a `psx/tasks` és az `elesites.jsonl` OLVASHATÓ; a saját `<feladat>/kerelmek/` ÍRHATÓ |
+| független átnéző | ugyanaz, mint a végrehajtó; az átnézett commit külön munkafában; a bizonyítékot nem módosíthatja |
+| ChatGPT (MCP) | feladat-életciklus, diagnosztika, `review_request` (két átnéző → kapu), `deployment_request` (állapot) |
+| root | csak `rendszerlepes ker` → toti jóváhagyása (panel `/r`) |
+
+Kérések (`executor/kerelem.py`; a végrehajtó oldalon a `psx` CLI magától használja):
+- `psx submit <spec.json>` zárból → `submit` kérés. Csak `agent` lépés (a `cmd`/`loop` parancsa és a `parancs:` elfogadási szabály a
+  zár nélküli felügyelőben futna), engedélyezett végrehajtók, korlát: 2 óra, 0,5 USD, 4 kísérlet; `jog`, `olvas`, `elesites`
+  nem adható meg; feladatonként ≤ 6 kérés, lánc ≤ 3 mélység; `bekuldo.szulo` = a kérő feladat.
+- `psx kerelem atnezes <git-mappa>` → `atnezes` kérés: csak `~/project-s-dev/…` klón vagy psx-munkafa, tiszta, commitolt kódváltozás
+  az éles main-hez képest. Két átnéző (szerzőtől és egymástól eltérő gyártó: codex/copilot `gpt-5.3-codex` = OpenAI,
+  codewhale/or-olcso = DeepSeek, claude/copilot = Anthropic), az elfogadási szabályok a megbízható kódból (teljes tesztcsomag,
+  nincs `| HIBA |`, pontosan az átnézett commit). Az első átnézés hordozza az élesítési kérést, `elesites.tarsak` = a második;
+  a kapu (`scripts/elesites.py`) csak akkor élesít, ha a társ is elfogadta UGYANAZT a commitot; elutasított társ → nincs élesítés.
+- `psx kerelem allapot <kérés-id>`; a hiteles eredmény a kérő feladat naplójában: `vegrehajtoi_kerelem` esemény (a számláló is ebből).
+- Védelem: a postafiók-mappát a zár csak pontos `<psx/tasks>/<feladat>/kerelmek` alakban nyitja meg; a felügyelő a kéréseket és a
+  válaszokat szimbolikus link követése nélkül olvassa/írja; egy hibás kérés nem állítja meg a felügyelőt.
+
+## 16. Független gépi elfogadás, egységes zár, élesítési ablak, labor (2026-11-24/25)
+- **Független ellenőr lépés:** `{"id": "ellenor", "kind": "agent", "fuggetlen_tol": ["munka"], "requires": ["munka"], …}` +
+  elfogadás `itelet:ellenor`. A psx (`executor/psx.py`): `fuggetlen_szures` a szerzővel azonos tényleges gyártót (`valodi_gyarto`)
+  kizárja a láncból, tartalékkal sem kerülhet vissza; indulás előtt `ellenorzes_kezdet` esemény (`step`, `attempt`, `ujjlenyomat`,
+  `fajlok` – nem git munkakönyvtárnál a feladat óta változott fájlok –, `szerzok`); a szerző végső összegzése a célba kerül
+  (`szerzo_osszegzes`, ≤ 8000 karakter). Rendszerlépés-várakozás után a szerzői lépéssel együtt az ellenőr is újranyílik
+  (`ujranyitando_lepesek`).
+- **`itelet:<lépés>` (`executor/acceptance.py`):** forrás a feladatmappa (a végrehajtó nem írhatja), nem a munkakönyvtár;
+  `ellenor_valasz` (napló-lenyomattal egyező kimenet), `fuggetlen_lepes` (spec + tényleges gyártó), `hitelesseg_hiba` (hash-lánc,
+  ellenőr-személyazonosság, munka-ujjlenyomat azonos az ellenőrzéskorival), első soros ítélet. Csak az egyértelmű, HIBA-sor nélküli
+  `ITÉLET: ELFOGADHATÓ` fogad el gépileg; minden kétes eset `ember`.
+- **MCP:** a `task_submit` alapból így küldi a rutinmunkát (`fuggetlen_ellenorzes`, `ELLENOR_LANC`); `emberi_dontes=true` → marad
+  az `ember`. Indok (toti, 2026-11-24): a heti emberi döntések nagy része rutinmunka volt.
+- **Claude a zárban:** `ClaudeAdapter.run` → `claude_zar` (`zar.py`, teljes jognál `--teljes`, írható: munkakönyvtár, `~/.claude`,
+  `<state_dir>/tmp`); `CLAUDE_CONFIG_DIR=~/.claude`, `TMPDIR` a zár ideiglenes mappája; `PSX_CLAUDE_ZAR=0` kikapcsolja.
+  Bejelentkezés-lejárat: `claude_belepes_figyel` → `~/.local/state/project-s/claude-belepes.json` + napi egy push.
+- **Ürítési ablak (`uritesi_ablak`, `PSX_URITES_PERC`, alap 20):** élesítésre váró elfogadott átnézés mellett új (0. kísérletű)
+  feladat nem indul, legfeljebb ennyi percig az elfogadástól. A kapu (`scripts/elesites.py fut_valami`) a 0. kísérletű, sorban álló
+  feladatot nem tekinti futónak (holtpont ellen, 2026-11-25).
+- **Ügygazda-ébresztés (`ugygazda_ebresztes`):** lezáró eseménynél azonnali ügygazda-kör (60 s összevonás, óránként ≤ 30,
+  `PSX_EBRESZTES_MIN_S` / `PSX_EBRESZTES_MAX_ORA`); az ügygazda-időzítő (`*:0/5`) a tartalék.
+- **Átnézők (`executor/kerelem.py` `ATNEZOK`, 2026-11-24):** a 15. pont listája kiegészült: `codewhale` + `z-ai/glm-5.3` (z-ai,
+  elsődleges harmadik gyártó) és `codewhale` + `qwen/qwen3.8-flash` (tartalék). Sorrend: a benchmarkon igazolt modellek előbb
+  (`_merttek`), majd a lista; az openai-gyártós átnéző a Codex lehűlésekor kimarad; ekkor – ha a mért lista nem ad elébe mást – a pár DeepSeek
+  (codewhale) + GLM-5.3.
+  Átnézési időkorlát: lépés 3600 s, feladat 3900 s.
+- **Kutatólabor:** `install/systemd-user/project-s-labor.service` – külön psx-felügyelő (`PSX_HOME=~/.local/state/project-s/labor/psx`,
+  `PSX_MAX_RUNNING=2`, `PSX_EBRESZTES_MAX_ORA=0`, `PSX_URITES_PERC=0`), ugyanaz a végrehajtó és zár. A `scripts/modell_kutatas.py`
+  benchmarkjai ide kerülnek (`MODELL_LABOR=0` → éles psx).
+- **Tapasztalati útválasztás árnyékmódban:** `valasztas.json` `mod` = `arnyek` (alap) | `ab` | `be` | `ki`; esemény:
+  `valasztas_tapasztalat`; hatásmérés `modell_kutatas.valasztas_hatas`, automatikus visszaállás `visszaallit_ellenor` (→ `mod=ki`).
+  Részletek: `docs/RENDSZER.md` 5.
 
 ## Telefonos értesítések (Web Push)
 
@@ -421,3 +485,35 @@ Az egységtesztek ezt mockolt modellel futtatják, külső hálózat és modell 
 Kernelzár alatt az élő próba nem futtatható, azt záron kívül kell ellenőrizni.
 Külső jelentésnél nincs eredeti pillanatkép: a megváltozott vagy elérhetetlen oldal
 nem hamis; az elérhető oldalon hiányzó idézet „nincs az oldalon (most)”.
+
+## Próba mód (2026-11-28, toti)
+„Ha valamit csak ki akarunk próbálni, ne kelljen ellenőrökre várni; a rendszernél marad az ellenőrzés.”
+- `proba` elfogadási szabály (`executor/acceptance.py`): mindig teljesül, „ellenőrizetlen próba” jelöléssel; a mellé adott gépi
+  szabályok (pl. `letezik:`) továbbra is számítanak; `ember`-rel együtt nincs automatikus elfogadás.
+- Indítás: `ugy inditas|folytat … --proba`; MCP `task_submit(proba=true)` (nincs független ellenőr lépés); a Főnök a specben
+  `"acceptance": ["proba"]`.
+- A próba nem vár az ürítési ablakra (`psx.proba_feladat`).
+- Élesítés: a próba eredménye önmagában sosem kerül élesbe – élő kódhoz `review_request` / végrehajtói kérés → két átnéző → `elesites.py`.
+- **Az élő rendszer közvetlen módosítása sem** (toti, 2026-11-28 este): a próba (`PSX_PROBA=1`) zárja a teljes módú kivételeken
+  (élő kód, psx-állapot) túl a `zar.PROBA_KIVETEL` elemeit sem írhatja (systemd-egységek, `~/bin`, `~/.local/opt`, a project-s venv
+  és beállítás, `~/project-s-dev`, `allapot/`, `install/`); `dir` munkakönyvtár az élő rendszerben (az `ugyek/` és `kozos/` kivételével)
+  nem adható. Ismert korlát: a felhasználói D-Bus (systemctl --user) nincs fájlrendszer-szinten zárva.
+
+## Ellenőr-helyettesítés (2026-11-28, toti)
+- **Ingyenes tartalék-átnézők:** `kerelem.ATNEZOK` végén `codewhale` + `nvidia/nemotron-3-ultra-550b-a55b:free` (nvidia) és
+  `google/gemma-4-31b-it:free` (google). Elfogyott OpenRouter-egyenlegnél (`kerelem.or_fizetos_ok`, `/api/v1/credits`, 5 perc gyorsítótár)
+  a fizetős OpenRouter-átnézők kimaradnak a választásból.
+- **Modellvárakozás nem fogy:** a `waiting_model`-lel végződő kísérlet nem számít bele a `max_attempts`-be (felső korlát:
+  `PSX_MAX_VARAKOZO`, alap 48).
+- **Sikertelen ellenőrzés ≠ elutasítás** (`kerelem.atnezes_besorolas`): elutasítás = a jelentésben `| HIBA |` sor, vagy a jelentés
+  mellett bukott tesztsor; minden más bukás (korlát, időtúllépés, hiányzó jelentés, 20 percnél hosszabb modellvárakozás) sikertelen
+  ellenőrzés. A felügyelő (`kerelem.atnezes_potlas`, minden ütemben) ilyenkor a párt leállítja, és a kiesett gyártókat kizárva új párt
+  indít (commitonként legfeljebb 3×; a régi első feladat `atnezes_potolva` / `atnezes_potlas_kimerult` eseményt kap). Valódi
+  elutasításnál nincs pótlás. Az ügygazda a kettőt külön mutatja (`atnezes_sikertelen_ellenorzes` / `atnezes_elutasitva`).
+- **Modellenkénti lehűlés** (toti, 2026-11-29): kifejezett modellű lépés (CodeWhale/OpenRouter) korlátjánál csak a `<szolgáltató>:<modell>`
+  kulcs hűl le a `providers.json`-ban (`psx.modell_kulcs`, `psx.elerheto`); fiókszintű korlát (402/egyenleg, havi/heti kvóta –
+  `psx.FIOKSZINTU`) továbbra is a teljes szolgáltatót hűti. Az átnézőválasztó (`kerelem.atnezok`) a lehűlt modellt kihagyja.
+- **Külső beadás szerep** (toti, 2026-11-30): `ugy inditas|folytat … --kulso-beadas` / Főnök `ps-chat inditas … --kulso-beadas` →
+  `tartalek_bekuldes="kulso-beadas"` → `kapacitas` szerep `kulso_beadas` (védett): az erős tartalék nem veszi ki a Claude-ot a láncból.
+  Indok: a make.fun-beadásokat (11-29 éjjel) a tartalékolás miatt a DeepSeek végezte – claim kód a jelentésben, másolt kód beadva, hibás táblázat.
+  A védettséget csak a szerveroldali beküldési út adhatja (a spec `tartalek_bekuldes` mezőjét a psx.submit eldobja).
