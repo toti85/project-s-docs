@@ -336,7 +336,9 @@ Alapelvek:
   vevői/pénzes műveletet nem végez; Claude idegen-tartalom módban (nincs shell, titokmappa tiltva).
 - **Nyilvános dokumentációs tükör:** github.com/toti85/project-s-docs (`scripts/docs_tukor.py`): a `docs/`, `FOLYTATAS.md`,
   README és az újjáépítés ügyirata, e-mail/IP/tailnet-címek kitakarva, titokellenőrzéssel – a GPT- és a Claude-projekt ezt olvassa.
-  Frissítés: `python3 scripts/docs_tukor.py` (időzítő: `install/systemd-user/project-s-docs-tukor.timer`).
+  Frissítés: az **ügygazda óránként** futtatja (`scripts/ugygazda.py`); kézzel: `python3 scripts/docs_tukor.py`. A külön
+  `project-s-docs-tukor.timer` szándékosan kikapcsolt (az MCP start/stop vezérli). Titokgyanúnál nem pushol: `tukor_hiba` a
+  naplóban + naponta egy push-értesítés (12-21 óta; előtte 12-16–12-21 egy README-sor (jelszófájl útvonala kettősponttal) csendben blokkolta).
 - **HP laptop (hp-dev):** távoli gép a szerverről (`~/bin/hp`, kulcs a szerveren); a végrehajtók három diagnosztikai műveletet, a főnök (tokennel) általános parancsot és teljes sudo-t futtathat a laptopon a hídon át (naplózott, időkorlátos; részletek és a széles hozzáférés dokumentációja: `docs/HP-DEV-HOZZAFERES.md`)
   (`/usr/local/lib/project-s/hp_dev.py`); részletek, beállítások, mérések: `docs/HP-DEV-HOZZAFERES.md`.
 - **Képességtár (2026-11-24):** `scripts/kepesseg.py lista | keres | mutat | futtat | tesztel | javasol`; képesség =
