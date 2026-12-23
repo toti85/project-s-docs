@@ -346,9 +346,9 @@ Alapelvek:
 - **HP laptop (hp-dev):** távoli gép a szerverről (`~/bin/hp`, kulcs a szerveren); a végrehajtók három diagnosztikai műveletet, a főnök (tokennel) általános parancsot és teljes sudo-t futtathat a laptopon a hídon át (naplózott, időkorlátos; részletek és a széles hozzáférés dokumentációja: `docs/HP-DEV-HOZZAFERES.md`)
   (`/usr/local/lib/project-s/hp_dev.py`); részletek, beállítások, mérések: `docs/HP-DEV-HOZZAFERES.md`.
 - **Képességtár (2026-11-24):** `scripts/kepesseg.py lista | keres | mutat | futtat | tesztel | javasol`; képesség =
-  `scripts/kepessegtar/<név>/` (`kepesseg.json` leíró, `fut.py` → JSON, `test_fut.py` unittest). Többek közt: `benchmark-eset-igazolas`,
+  `scripts/kepessegtar/<név>/` (`kepesseg.json` leíró, `fut.py` → JSON, `test_fut.py` unittest). 8 képesség: `benchmark-eset-igazolas`,
   `bizonyitek-kotes`, `git-valtozas-osszegzo`, `idezet-ellenorzes`, `mentes-allapot`, `openrouter-modellkereso`, `psx-statisztika`,
-  `tudas-kereses`, `ukrgps-flotta` (járműadat egy paranccsal, önellenőrzéssel; 2026-12-23). A `javasol` az elfogadott ügyeredményekből jelöl új képességet. Használati napló:
+  `tudas-kereses`. A `javasol` az elfogadott ügyeredményekből jelöl új képességet. Használati napló:
   `~/.local/state/project-s/kepessegek/hasznalat.jsonl`. Bekötés: psx-prompt (5.), eszközjegyzék `kepesseg`, ügygazda-tervező.
 - **Tudásbázis (`scripts/tapasztalat.py`, 2026-11-24):** a tapasztalati tár (`kinyer`; ügyfeladatok bevált/sikertelen, kezdeményezés-
   tanulságok) kiegészült: `tudas_modell` (szerepkörönkénti éles elfogadási arány ≥ 10 eldöntött esettől és benchmark-összegzés a

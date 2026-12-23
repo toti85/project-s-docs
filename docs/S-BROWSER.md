@@ -41,8 +41,6 @@ sbrowser recept wikipedia-kereses --param szo=Budapest [--profil nev]
   sbrowser recept ukrgps-riport --param sablon=test --param jarmu=ВАРГА --param "tol=…" --param "ig=…"            # egy jármű (ВАРГА, ДИДА)
   sbrowser recept ukrgps-tankolas --param sablon=test --param jarmu=ВАРГА --param "tol=…" --param "ig=…"          # + napi tankolások
   ```
-  Legegyszerűbb: `python3 scripts/kepesseg.py futtat ukrgps-flotta --tol 2026-11-01 --ig 2026-11-30 [--jarmu ВАРГА] [--tankolas 1]`; ez az egyezést is
-  ellenőrzi (`ellenorzott`). A recept válasza a `kivonat` mezőben felsorolt sorokra rövidül, `--teljes` adja az összeset.
   Az eredmény akkor használható, ha minden táblában egyezik a jármű (`Объект`), a sablon (`Отчет`) és az időszak. Шаяни üzemanyagadata érzékelőhiba miatt
   nem értelmezhető (km, menetidő igen). A rendszerben sablont, egységet, beállítást módosítani tilos. Új jármű vagy átrendezett sablonlista esetén a recept igazítandó.
 - **`lekeres`** (csak GET, a lap saját eredetéről, a lap munkamenetével): csak a `~/.config/project-s/sbrowser-lekeres.json` címeire
