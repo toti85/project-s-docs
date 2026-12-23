@@ -32,6 +32,7 @@ sbrowser recept wikipedia-kereses --param szo=Budapest [--profil nev]
 {"m":"varj","css":"#t td"}, {"m":"tabla","css":"#t"}]}` – `url` helyett `id`: meglévő lapon fut.
 - Lépések: `kattint`, `ir`, `valaszt` (elem: `nev` + `szerep`, `css` vagy `n`; több találatnál `sorszam`), `gomb`, `megy`, `gorget`, `vissza`,
   `varj` (`szoveg`/`css`, `eltunik`), `szoveg`, `tabla`, `lekeres`. `elhagyhato: true`: ha az elem nem jelenik meg, a lépés kimarad.
+  A felismerhetően hibás lista (rossz típus, ismeretlen billentyű, tiltott cím) egyetlen lépést sem indít el.
 - Hibánál a kész lépések eredménye, a hibás lépés sorszáma, pillanatkép és a lap azonosítója jön vissza (`nyitva: true` vagy `id` esetén): onnan folytatható.
 - **Recept:** `scripts/receptek/bongeszo/<név>.json`, `{{param}}` helyőrzőkkel; ismétlődő lekérdezés így modell nélkül fut. Hitelesítő adat nem kerülhet bele.
 - **`lekeres`** (csak GET, a lap saját eredetéről, a lap munkamenetével): csak a `~/.config/project-s/sbrowser-lekeres.json` címeire
