@@ -21,6 +21,30 @@ Minden művelet a lap friss **pillanatképét** adja vissza: cím, URL, a látha
 (`[szám] szerep „név” = érték`), címsorok és a szöveg eleje – a következő lépés ebből dönthető el, képfelismerés nélkül.
 A számok az oldal élettartamára állandók (ugyanaz az elem ugyanazt a számot kapja), új oldalon újraindulnak. Eszközjegyzék: `bongeszo`; képességtár: `kepesseg mutat bongeszo`.
 
+## Gyors út: köteg és recept (2026-12-23)
+Kiszámítható lépéssort egyetlen hívásban, lépésenkénti modellkör nélkül futtat; minden lépés ugyanazokon a szabályokon megy át
+(jelszó, fizetés, belső cím, emberi átvétel), mint a külön hívások.
+```sh
+sbrowser koteg lepesek.json      # vagy „-”: a bemenetről
+sbrowser recept wikipedia-kereses --param szo=Budapest [--profil nev]
+```
+`{"url": "https://…", "profil": "nev", "mp": 60, "lepesek": [{"m":"valaszt","nev":"Jármű","ertek":"B"}, {"m":"kattint","nev":"Futtatás"},
+{"m":"varj","css":"#t td"}, {"m":"tabla","css":"#t"}]}` – `url` helyett `id`: meglévő lapon fut.
+- Lépések: `kattint`, `ir`, `valaszt` (elem: `nev` + `szerep`, `css` vagy `n`; több találatnál `sorszam`), `gomb`, `megy`, `gorget`, `vissza`,
+  `varj` (`szoveg`/`css`, `eltunik`), `szoveg`, `tabla`, `lekeres`. `elhagyhato: true`: ha az elem nem jelenik meg, a lépés kimarad.
+  A felismerhetően hibás lista (rossz típus, ismeretlen billentyű, tiltott cím) egyetlen lépést sem indít el.
+- Hibánál a kész lépések eredménye, a hibás lépés sorszáma, pillanatkép és a lap azonosítója jön vissza (`nyitva: true` vagy `id` esetén): onnan folytatható.
+- **Recept:** `scripts/receptek/bongeszo/<név>.json`, `{{param}}` helyőrzőkkel; ismétlődő lekérdezés így modell nélkül fut. Hitelesítő adat nem kerülhet bele.
+- **`lekeres`** (csak GET, a lap saját eredetéről, a lap munkamenetével): csak a `~/.config/project-s/sbrowser-lekeres.json` címeire
+  (`{"https://gep.hu": ["/api/riport"]}`); a fájl nélkül **minden tiltva**. A listát toti hagyja jóvá.
+
+**Bérlet – egy profilt egyszerre egy hívó használ.** Az `alap`-tól eltérő profil egészében, az `alap` laponként kizárólagos. Más hívó 409-et kap
+(`foglalt`, `szabad_mp`); a CLI addig vár (`SBROWSER_VARAS_MP`, alap 60). Felszabadul: `bezar`, `enged <id>`, a tartó psx-feladat vége, különben
+120 mp (futó psx-feladatnál 600 mp) tétlenség. A hívó neve önbevallás (`PSX_TASK_ID`, `SBROWSER_HIVO`): ütközést előz meg, jogosultságot nem ad.
+
+**Mérés:** `~/.local/state/project-s/sbrowser/meres.jsonl` – műveletenként összes / várakozás / futás ezredmásodpercben, cím és azonosító nélkül.
+Összehasonlító mérés: `~/.local/opt/bongeszo-venv/bin/python scripts/sbrowser_meres.py [--modul <másik sbrowser.py>] --n 10`.
+
 ## Ami az ember kezében marad (a démon tartatja be)
 | Helyzet | Mi történik |
 |---|---|
