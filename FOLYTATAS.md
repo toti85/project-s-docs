@@ -2,7 +2,7 @@
 
 # Folytatás – hol tartunk
 
-_Utolsó frissítés: 2026-12-23 14:20 UTC (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
+_Utolsó frissítés: 2026-12-23 14:25 UTC (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
 
 > **A teljes rendszer leírása: `docs/RENDSZER.md`.** **Új munkamenet:** a `CLAUDE.md` automatikusan betöltődik. Utána: `ugy lista`, majd a kért ügy
 > (`ugy allapot <ügy>`, `ugy folytat <ügy>`). Rendszerellenőrzés: `systemctl status project-s-rc`,
@@ -13,7 +13,7 @@ _Utolsó frissítés: 2026-12-23 14:20 UTC (Claude Code) – a legfrissebb „HO
 > **Nyitott stratégiai javaslat (toti, 2026-12-17; a stabilitási javítás és a verseny UTÁN):** a „meglévőt előbb” munkamód ne csak a Claude Code-é legyen, hanem minden végrehajtóé, modelltől függetlenül; új modul nélkül, előbb feltárás. Gyorsfelmérés 12-17: (1) a Főnök-szál promptja kapja az ASSZISZTENS.md-t, a FOLYTATAS.md első 12 000 karakterét és a KEPESSEGEK.md-t, a RENDSZER.md-t és a CLAUDE.md-t nem; az `ugy inditas` feladata az ügyiratot + tapasztalati blokkot kap, rendszerismeretet nem; a közvetlen psx-feladat semmit (`executor/beszelgetes.py` ~324, `scripts/ugy.py` 255–280). (2) a tapasztalati keresés (`scripts/tapasztalat.py prompt_resz`) automatikus az `ugy inditas`-nál, a Főnök-szálnál és a közvetlen psx-nél nem; a 12-06-i felülvizsgálat szerint a végrehajtók 0/1070-szer használták. (3) az élesítési kapu (`scripts/elesites.py`) nem ellenőrzi a dokumentáció frissülését; csak az MCP-eszköztábla teszt létezik. „Az érettséget az mutatja, mennyire megbízhatóan használja, amit már tud.”
 > **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
 
-## ⏭️ HOL TARTUNK (2026-12-23 14:20 UTC) – SEBESSÉGSPRINT ÉS ÜGYGAZDA-JAVÍTÁS ÉLESÍTVE
+## ⏭️ HOL TARTUNK (2026-12-23 14:25 UTC) – SEBESSÉGSPRINT ÉS ÜGYGAZDA-JAVÍTÁS ÉLESÍTVE
 - **Élő** (`56a6bfef`, címke `elo-20261223-095602`; GLM + DeepSeek, 0 HIBA; a Codex kerete 12-26-ig kimerült). Jelentés: `ugyek/sebesseg-sprint/eredmenyek/jelentes-20261223.md`.
 - Mit ad: Főnök-üzenet azonnali indítása (élőben 0,17 mp, előtte medián 333 mp), S-Browser `koteg` / `recept`, profilbérlet, tiltott alapállapotú csak olvasó `lekeres`, gyorsabb kereső. Leírás: `docs/S-BROWSER.md`.
 - **Délután (gyors úton, `96c58b45`, `64977efe`):** `ukrgps-flotta` képesség (teljes lánc 4 p 10 mp → 1 p 35 mp, 1–1 mérés); a leállt szobák munkájának átvétele
@@ -22,8 +22,9 @@ _Utolsó frissítés: 2026-12-23 14:20 UTC (Claude Code) – a legfrissebb „HO
 - **Ügygazda öt javítása ÉLES** (`ca42587b`, 13:48 UTC; 2. körben GLM + DeepSeek, 0 HIBA): folytatási fék, kódfolt-megállás, küszöb-eltérés jelzése, elakadás lezárása igazolt
   sikerrel, kezdeményezés-mentés; az álló kiemelt ügyeket jelzi (első futáskor 5 ügy). **Próbasor N1 éles** (`23164ce5`): pontozó kész, az elszigetelt indító nincs, alany nem futott.
 - **Kapuhiba (12-23):** a GLM „| `HIBA` |” sorát az átnézési szabály nem látta, ezért az ügygazda az 1. kört (`7c51cbeb`, 13:08) magától élesítette. A lelet tartalmilag téves volt.
-  348 olvasható korábbi jelentésben más átcsúszás nincs (88 nem olvasható). **Folyamatban:** közös, díszítést is felismerő minta, ág `kapu-hiba-minta`
-  (`~/project-s-dev/kapu-hiba-minta`), kritikus → két átnéző. Fontos: két `accepted` után az ügygazda magától élesít.
+  348 olvasható korábbi jelentésben más átcsúszás nincs (88 nem olvasható). **Javítva, ÉLES** (`14f02e38`, 14:24 UTC, GLM + DeepSeek,
+  0 HIBA): egy közös minta (`executor/acceptance.py` `HIBA_MINTA`), a `HIBA` díszített alakjait is elutasítja. Fontos: két `accepted` után az ügygazda magától élesít.
+- A teljes tesztsor eddig valódi push-értesítést is küldhetett tesztfeladatokról; most külön értesítési mappát kap (`scripts/tesztek.sh`, `ERTESITES_DIR`).
 - Tesztszivárgás javítva (`e6628ff1`): a `test_celut.py` az élő ügygazda-mappába írt; a 32 hamis mentés archiválva (`~/.local/state/project-s/archivum-teszt-kezdemenyezes-20261223`).
 - **Később:** Claude a ChatGPT → Főnök csatornán, zárban (kapus; ma ott Codex → DeepSeek); `szoba_banda` élesítése (ág `szoba-banda`, `0ba55c9b`).
 - **Következő:** Főnök nélküli gyors út csak olvasó kérésekhez (végrehajtóválasztás = kritikus kapu); ≤1 mp visszaigazolás mérése;
