@@ -2,24 +2,31 @@
 
 # Ügygazda – a Projekt S önálló megfigyelője és irányítója
 
-_Állapot: 2026-11-13. Forrás: toti tartós megbízása (2026-11-12): „tartsátok működésben és fejlesszétek a Projekt S-t,
-vigyétek tovább a bevételi és egyéb kijelölt ügyeket, építsétek meg a hiányzó képességeket”. A rendszer méretét a feladat
-indokolja; a korábbi „nagy önálló AI-rendszert nem építünk” szabály ezzel megszűnt._
+_Állapot: 2026-12-17 (Claude Code; a mért adatok forrása: `ugyek/kozponti-uzenetsor/eredmenyek/onallosag-felmeres-20261215.md`).
+Eredeti megbízás: toti, 2026-11-12 – „tartsátok működésben és fejlesszétek a Projekt S-t, vigyétek tovább a bevételi és egyéb kijelölt
+ügyeket, építsétek meg a hiányzó képességeket”._
+
+**Röviden, mért állapot (2026-12-15/17):** a **figyel** réteg megbízható (szolgáltatások, napi visszaállítási próba, egyszerű javítás 3
+módszerig). A **kezdeményez** réteg 12-01…07 között ~118 új ügyet nyitott, nagyrészt üres helyőrzőket (`nincs-uj-ugy-*`), mert a tervező
+sémája nem engedett üres választ – javítva 12-07 (`480a2074`); **12-08 óta nem kezdeményezett** (a tervező naponta egyszer kérdez, „nincs
+érdemi javaslat”). Hosszú, többlépéses saját ügyet még nem vitt végig (a leghosszabb 14 feladat, elakadt). A hosszú önálló munkát
+2026-12-15 óta a **Főnök feladatsora** és a **próbasor** (`scripts/probasor.py`) méri – lásd „Automatikus főnök-körök”.
 
 Bizonyítékcímkék: **[MÉRT]** friss mérés (dátum, környezet, futásazonosító) · **[TESZT]** automatikus teszt
 (`scripts/tesztek.sh`) · **[KORÁBBI]** korábbi mérés/napló · **[LEÍRÁS]** csak dokumentált/tervezett, nem mért.
 
 ## Szerepek
 - **Külső fejlesztő/irányító** (Claude Code munkamenet, toti megbízásából): fejleszti a rendszert, köztük az ügygazdát.
-- **Ügygazda** (`scripts/ugygazda.py`, időzítő `project-s-ugygazda.timer`, 10 percenként): a szerveren önállóan futó
+- **Ügygazda** (`scripts/ugygazda.py`, időzítő `project-s-ugygazda.timer`, 2026-11-24 óta 5 percenként – korábban 10;
+  mellette eseményvezérelt ébresztés, lásd lent): a szerveren önállóan futó
   irányító. A meglévő elemeket használja: `psx` (végrehajtó), `ugy` (ügykezelő), NEAR-munkás, mentés, értesítés.
 
 ## Három képesség
 | Réteg | Mit csinál | Modellhívás |
 |---|---|---|
-| **figyel** (üzemeltetés) | szolgáltatások (`project-s-executor/panel/mcp/torrent`), időzítők (NEAR, mentés: ütemez-e, mikor futott), mentés kora + **napi helyi visszaállítási próba**, psx: beragadt `queued`, halott `running`, lejárt `waiting_model` (a még érvényes modellkorlát **indokolt várakozás**, nem elakadás), `waiting_human`; NEAR bizonytalan műveletek; döntésre váró eredmények; strukturált állapotexport a végrehajtóknak (`allapot/rendszer.json`) | nincs |
+| **figyel** (üzemeltetés) | szolgáltatások (`szabalyzat.json: szolgaltatasok` – ma: `project-s-executor/panel/mcp/torrent`; a később épült szolgáltatásokat – Pilot, S-Browser, S Bridge, Whisper, llama, virtuális képernyő, Metaculus-botok – NEM figyeli, ezek felvétele a szabályzatban toti döntése), időzítők (`idozitok`, küszöb mp-ben: NEAR 5400 – toti 12-16, óránkénti futás –, mentés, modellkutatás: ütemez-e, mikor futott), mentés kora + **napi helyi visszaállítási próba**, psx: beragadt `queued`, halott `running`, lejárt `waiting_model` (a még érvényes modellkorlát **indokolt várakozás**, nem elakadás), `waiting_human`; NEAR bizonytalan műveletek; döntésre váró eredmények; strukturált állapotexport a végrehajtóknak (`allapot/rendszer.json`) | nincs |
 | **folytat** (ügyfolytatás) | önálló ügyekben (`szabalyzat.json: onallo_ugyek` + saját ügyek): elfogadott eredmény → tervező dönt: következő feladat / kész / toti kell; hiányos/bukott feladat → újrapróba **másik végrehajtóval** (előtte: az eredeti futás lezárult, külső NEAR-hatás nem történt; 72 óránál régebbi bukást nem próbál újra) | csak elfogadott eredménynél (eltérés), napi kerettel |
-| **kezdeményez** | a tartós célokból (`bevetel`, `kepesseg`, `megbizhatosag`) legfeljebb **1 saját ügy** egyszerre, 12 óránként legfeljebb egy új; az első feladatnak gépi elfogadási szabálya kell | igen, szabályozott gyakorisággal |
+| **kezdeményez** | a tartós célokból (`bevetel`, `kepesseg`, `megbizhatosag`) és a kiemelt célokból legfeljebb **1 nyitott saját ügy** egyszerre (`max_sajat_ugy`); új ügy 12 óránként (`kezdemenyezes_ora`), de **tétlenségben óránként** (`kezdemenyezes_tetlen_perc` 60) – mivel a saját ügyek többsége egyetlen gyors feladat volt, a hely hamar felszabadult, így lett 12-01-én 23 ügy. A kiemelt célra napi legfeljebb 2 (`max_uj_ugy_naponta`), és nem nyit, amíg abban toti döntésére vár valami (`_fek`). Új ügy csak nyitott akadályhoz vagy kiemelt célhoz kötve, mérőszámmal (`_kezdemenyezes_szukites`). 12-07 óta adhat „nincs javaslat” választ, ekkor naponta egyszer kérdez újra. Az első feladatnak gépi elfogadási szabálya kell | igen; tervezőlánc Copilot → Codex → Claude → DeepSeek (`scripts/llm_json.py`; a prompt 12-15 óta stdin-en megy – addig a Copilot „Argument list too long”, a Codex hibás JSON miatt bukott) |
 
 ## Elakadáskezelés
 - Elakadásonként legfeljebb **3 érdemben eltérő** javítási módszer (pl. `restart` → `reset-failed+start` →
@@ -109,8 +116,22 @@ nem teljes szerver- vagy adat-visszaállítás, és a `FOLYTATAS.md` nincs a vis
 
 ### Automatikus főnök-körök
 
+**Állapot 2026-12-17:** a `docs/FONOK-BACKLOG.md` 11-25-re elfogyott, utána a motor nem kapott munkát; a napi ébresztés szála 12-09-től
+minden nap ELAKADT-tal zárt egy teljesíthetetlen, bizonyíték nélküli vállalás miatt. Javítva 2026-12-15 (`a6305622`, `25c64983`):
+- **Feladatsor:** `python3 scripts/fonok_auto.py feladat "<cím>" "<leírás|@fájl>" [modell]` – egyszerre egy auto-kör fut; a próbasor ezt használja.
+- **Lezárási kapu:** teljesíthetetlen vállalás visszavonható (`scripts/lezarasi_kapu.py visszavon <szál> <id> "<indok>"`), a bizonyíték
+  nélküli vállalás 3 nap után lejár (archiválva, nem törölve) – régi könyvelési vállalás nem blokkolhat új munkát. Hamis „kész” nincs.
+- **Eredmény-átemelés:** a lezárt szál `ugyek/**` alatti eredménye átkerül az éles repóba (kód nem; ütköző éles fájlt nem ír felül).
+  `kozos/kimeno/**` még NEM – egy jelentés 12-16-án a fejlesztési példányban ragadt (folyamatban: stabilitási javítás, két átnézővel).
+- **Folytatás megszakítás után** (11-23, `b11e2579`): eszköz-/időlimitnél checkpoint, véges automatikus folytatás (`MAX_AUTO_FOLYT`),
+  `KOR_IDOKERET_S` 1200 s a 1500 s-os kilövés előtt; Codex `exec resume`, Claude `--resume`. Mért rés (próbasor, 12-16): a K4 első
+  körét a 25 perces korlát mégis kilőtte, és a következő kör nulláról indult – vizsgálat és minimális javítás folyamatban.
+- **Főnök-híd** (12-07, `51558990`): az üzenetsor `fonok` postaládája az MCP-csatornán át a Főnökhöz kerül, a válasz visszaíródik a sorba.
+- **Mérés:** próbasor v0 (`ugyek/kozponti-uzenetsor/eredmenyek/probasor-baseline-20261216.md`) – K1–K5 mind kész, 0 emberi beavatkozás
+  (Codex); a készlet túl könnyű, nehezebb feladattípusok (brownfield hibajavítás, többnapos folytatás, hibázó külső szolgáltatás) jönnek.
+
 A `scripts/fonok_auto.py` (`project-s-fonok.timer`, 10 percenként) az `auto` jelölésű, éppen nem dolgozó
-szálaknak a `docs/FONOK-BACKLOG.md` következő egy tételét adja. Szálanként napi legfeljebb 30 kör;
+szálaknak a feladatsor, ennek hiányában a `docs/FONOK-BACKLOG.md` következő egy tételét adja. Szálanként napi legfeljebb 30 kör;
 `BACKLOG KÉSZ` válaszra megáll. Három egymást követő, asszisztensválasz nélküli kör elakadásnak számít
 (a válasz tartalmi előrehaladását ez a számláló nem méri). Saját kapcsolója:
 `python3 scripts/fonok_auto.py ki|be|allapot`; az ügygazda kapcsolójától különálló.
@@ -181,6 +202,30 @@ A ciklus bekapcsolt állapotban meghívja a `scripts/ebresztes.py`-t: modell né
 kezdeményezések (`kezdemenyezes:<id>`) is a döntési sorba kerülnek. Minden saját kezdeményezés alapító lapot kap
 (`scripts/kezdemenyezes.py`); lezáráskor mért kimenet és költség, amely a következő tervezés bemenete (`korabbi_kezdemenyezesek`).
 Az elakadt saját ügy nem foglalja a kezdeményezési helyet; `sajat-elakadt:<ügy>` döntési tételt kap. Részletek: `docs/AUTONOM-CELVEZERLES.md` 3. mérföldkő. Ugyanígy nem foglal helyet az a saját ügy, amelynek feladata 1 óránál hosszabb modellkorlátra vár (`waiting_model`; várakozási ok: „hosszú modellkorlát …”) – a feladat magától folytatódik, közben új kezdeményezés indulhat (2026-11-16: egy 2,5 napos Codex-limit blokkolta).
+
+## Eseményvezérelt ébresztés és élesítési ablak (2026-11-24/25)
+- **Ébresztés:** a psx egy feladat lezáró eseményénél (`attempt_ended`, `cancelled`, `human_decision`, `failed`) azonnal elindítja
+  a `project-s-ugygazda.service`-t (`executor/psx.py` `ugygazda_ebresztes`: `--no-block`, futó kör mellett nem indul újra; 60 s
+  összevonás, óránként ≤ 30; `PSX_EBRESZTES_MAX_ORA=0` = ki). Az 5 perces időzítő (`OnCalendar=*:0/5`) a tartalék.
+- **Ürítési ablak:** elfogadott, élesítésre váró átnézés mellett a psx legfeljebb `PSX_URITES_PERC` (alap 20) percig nem indít új
+  feladatot (`uritesi_ablak`), hogy a kapu futó feladat nélkül cserélhessen kódot. A kapu (`scripts/elesites.py` `fut_valami`)
+  az el sem indult (0. kísérletű, `queued`) feladatot nem számítja futónak – különben az ablak és a kapu egymásra várna.
+
+## Kezdeményezés-szűkítés, export, élő fa, átnézők (2026-11-24/25)
+- **Kötődés:** új saját ügy terve `kotodes` mezőt kér (`tipus`: `akadaly` | `kiemelt_cel`, `hivatkozas`, `meroszam`); a
+  `kotodes_hiba` elutasítja, ha a hivatkozás nem nyitott akadály (meg nem oldott elakadás, döntési tétel vagy `elakadt` ügy), nem
+  `kiemelt_celok`-beli cél, vagy nincs mérőszám (`ugygazda/szabalyzat.json` `_kezdemenyezes_szukites`).
+- **Kiemelt cél:** `onallosag-proba-mentes` – a napi mentés ≤ 300 MB, elkülönítetten hiánytalanul visszaállítható, és ezt a Főnök
+  emberi lépés nélkül igazolja; mérőszám: egymást követő ilyen napok, cél 3 nap (`szabalyzat.json` `kiemelt_celok`).
+- **Képességtár a tervezőben:** a kezdeményező tervező bemenete a `kepessegtar` (`_kepessegtar`: tesztelt képességek) – ami megvan,
+  azt ne építse újra.
+- **Export `mentes` része:** az `allapot/rendszer.json` (`export`) a zárolt végrehajtóknak a legutóbbi mentés nevét, méretét (MB),
+  idejét és a visszaállítási próba eredményét (a hibák darabszámával) adja; ezt olvassa a `mentes-allapot` képesség.
+- **Élő fában hagyott kódváltozás:** a `vedett-ellenor` (minden ügygazda-feladat elfogadási szabálya) 1-gyel tér vissza, ha az
+  élő repóban az `executor scripts mcp ugygazda install ata docs` alatt nem commitolt követett változás van (`docs/KEPESSEGEK.md`
+  kivétel; `ELO_KOD_UTAK`); a tervező promptja szerint kód csak `~/project-s-dev/…` klónban + `psx kerelem atnezes` útján változhat.
+- **Átnézők:** `executor/kerelem.py` `ATNEZOK` – Codex-lehűlésnél DeepSeek + `z-ai/glm-5.3` (elsődleges harmadik gyártó),
+  `qwen/qwen3.8-flash` tartalék; átnézési időkorlát 60 perc (lépés 3600 s). Részletek: `docs/VEGREHAJTO.md` 16.
 
 ## A NEAR-felhatalmazás pontos terjedelme
 A munkás önállóan: nyitott feladatok olvasása és besorolása; **ajánlattétel** (bármilyen pénznemben – toti, 2026-11-12; USD-hez a NEAR Stripe-bekötést kér, addig a munkás naponta újrapróbál; kutatási típusú, „vállalható”
