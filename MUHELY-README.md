@@ -40,6 +40,7 @@ _Utolsó frissítés: 2026-12-17._
 | Panel, MCP | `project-s-panel.service`, `project-s-mcp.service` | folyamatos |
 | Ügygazda (figyel, folytat, kezdeményez) | `project-s-ugygazda.timer` + psx-esemény | 5 percenként |
 | Főnök automatikus körök (feladatsor) | `project-s-fonok.timer` | 10 percenként |
+| Főnök-üzenet azonnali feldolgozása | `project-s-fonok-mcp.service` | új üzenetnél és minden Főnök-kör végén |
 | Üzenetsor-útválasztó | `project-s-uzenet-utvalaszto.timer` | 3 percenként |
 | S-Browser, S Bridge (telefon), Whisper, helyi llama | `project-s-sbrowser/-sbridge/-whisper/-llama.service` | folyamatos |
 | Virtuális képernyő `:99` | `project-s-kepernyo{,-wm,-vnc,-web}.service` | folyamatos |
