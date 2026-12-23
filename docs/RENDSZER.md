@@ -312,6 +312,9 @@ Alapelvek:
   védett kód ellenőrzött élesítésen mehet át. Kézi parancsok az éles repóból:
   `python3 scripts/elesites.py elesit <átnézés>` és `python3 scripts/elesites.py visszaallit <elozo-címke>`.
   A visszaállítás új commitban állítja vissza a `KOD_UTAK` tartalmát, tesztelve; nem teljes adat-visszaállítás.
+- **A Főnök alapmodellje** (2026-12-23, toti kérésére próbára): Claude Sonnet, nem Codex; a Codex az első tartalék. Egy helyen állítható:
+  `executor/beszelgetes.py` `ALAPMODELL` / `CLAUDE_MODELL` (vagy `FONOK_ALAPMODELL` a szolgáltatások környezetében). Szálanként a panelen továbbra is
+  választható. A ChatGPT→Főnök csatorna egyelőre Codex → DeepSeek láncon megy: ott a Claude csak zárban indulhat, ez kapus lépés.
 - **Főnök-automatika** (`scripts/fonok_auto.py`, `project-s-fonok.timer`): az `auto` szálaknak 10 percenként
   legfeljebb egy új teendőlista-kört indít, szálanként napi 30-as korláttal. `BACKLOG KÉSZ` vagy három egymást
   követő válasz nélküli kör megállítja; kapcsoló: `python3 scripts/fonok_auto.py ki|be|allapot`.
@@ -346,9 +349,9 @@ Alapelvek:
 - **HP laptop (hp-dev):** távoli gép a szerverről (`~/bin/hp`, kulcs a szerveren); a végrehajtók három diagnosztikai műveletet, a főnök (tokennel) általános parancsot és teljes sudo-t futtathat a laptopon a hídon át (naplózott, időkorlátos; részletek és a széles hozzáférés dokumentációja: `docs/HP-DEV-HOZZAFERES.md`)
   (`/usr/local/lib/project-s/hp_dev.py`); részletek, beállítások, mérések: `docs/HP-DEV-HOZZAFERES.md`.
 - **Képességtár (2026-11-24):** `scripts/kepesseg.py lista | keres | mutat | futtat | tesztel | javasol`; képesség =
-  `scripts/kepessegtar/<név>/` (`kepesseg.json` leíró, `fut.py` → JSON, `test_fut.py` unittest). 8 képesség: `benchmark-eset-igazolas`,
+  `scripts/kepessegtar/<név>/` (`kepesseg.json` leíró, `fut.py` → JSON, `test_fut.py` unittest). Többek közt: `benchmark-eset-igazolas`,
   `bizonyitek-kotes`, `git-valtozas-osszegzo`, `idezet-ellenorzes`, `mentes-allapot`, `openrouter-modellkereso`, `psx-statisztika`,
-  `tudas-kereses`. A `javasol` az elfogadott ügyeredményekből jelöl új képességet. Használati napló:
+  `tudas-kereses`, `ukrgps-flotta` (járműadat egy paranccsal, önellenőrzéssel; 2026-12-23). A `javasol` az elfogadott ügyeredményekből jelöl új képességet. Használati napló:
   `~/.local/state/project-s/kepessegek/hasznalat.jsonl`. Bekötés: psx-prompt (5.), eszközjegyzék `kepesseg`, ügygazda-tervező.
 - **Tudásbázis (`scripts/tapasztalat.py`, 2026-11-24):** a tapasztalati tár (`kinyer`; ügyfeladatok bevált/sikertelen, kezdeményezés-
   tanulságok) kiegészült: `tudas_modell` (szerepkörönkénti éles elfogadási arány ≥ 10 eldöntött esettől és benchmark-összegzés a
