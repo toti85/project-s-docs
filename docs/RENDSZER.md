@@ -295,8 +295,6 @@ Alapelvek:
   kiemelt cél: `onallosag-proba-mentes`); a tervező bemenete a `kepessegtar` (`_kepessegtar`); az export (`allapot/rendszer.json`)
   `mentes` része a legutóbbi mentést és visszaállítási próbát adja; a `vedett-ellenor` az élő fában hagyott kódváltozást is
   elutasítja; átnézési időkorlát 60 perc. Részletek: `docs/UGYGAZDA.md`.
-  2026-12-23: ügyenként napi 3 automatikus folytatás a fék, kódfoltnál megáll, a kezdeményezések visszajátszhatóan mentve, az álló kiemelt
-  ügyek a reggeli jelentésben (`docs/UGYGAZDA.md`, „Hallgatás, újraindítási kör és küszöb”).
 - **Főnök a panelen** (Beszélgetések, `executor/beszelgetes.py`): modellválasztó, közös munkaállapot,
   helyettesítési lánc; OpenRouter-katalógus és eszközhívás-próba: `/c/modellek`. A szál saját
   `~/project-s-dev/<szál>` klónjában, `fonok/<szál>` ágon dolgozik; az éles repó a szűk zárban csak olvasható.

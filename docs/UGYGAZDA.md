@@ -245,19 +245,3 @@ A tétel teljes sikeres ciklus után automatikusan eltűnik; a folyamatban lév�
 `Result=success` értéke önmagában nem törli. A figyelő külön futtatva a már befejezett,
 sikeres systemd-egység alapján is töröl. Nem olvasható systemd-állapot nem igazol sikert.
 A kivétel továbbra is hibás kilépést okoz; a jelzés nem rejti el a systemd elől.
-
-## Hallgatás, újraindítási kör és küszöb (2026-12-23)
-Háttér és mérés: `ugyek/fable-astra-sprint/eredmenyek/ugygazda-hallgatas-20261221.md`.
-- **Kezdeményezés mentése:** minden kör bemenete, teljes válasza és szabályeredménye `~/.local/state/project-s/ugygazda/kezdemenyezes/*.json`
-  (0600, 90 nap, titokszűrve, vágás nélkül). A napló `mentes` mezője hivatkozik rá; `ugygazda.visszajatszas(<fájl>)` modell nélkül megismétli a bírálatot.
-- **Helyőrző:** a szövegminta csak üres azonosító ÉS üres feladat esetén jelent „nincs javaslat”-ot. A kitöltött helyőrző „érvénytelen javaslat”,
-  ugyanúgy egynapos szünettel. Az indoklás „nem helyőrző” szövege már nem dob el érdemi javaslatot.
-- **Folytatási fék:** ügyenként gördülő 24 órában legfeljebb 3 automatikus indítás (következő lépés és célzott javítás együtt); utána egy
-  `folytatasi-fek:<ügy>` döntési tétel. 24 óra elteltével magától folytatódik.
-- **Kódfolt:** ha az utolsó elfogadott feladat kimenete `.patch`/`.diff`, a lánc megáll (`folt:<feladat>` tétel, független átnézés kell).
-- **Kimerült elakadás feloldása:** időzítőnél és mentésnél két külön, igazoltan sikeres esedékes futás zárja le; bukás nulláz, adathiánynál nyitva marad.
-- **Küszöb-eltérés:** ha az időzítő ritkábban fut a szabályzat küszöbénél, `kuszob-elteres:<egység>` tétel készül, újraindítás nélkül; ilyenkor a
-  ténylegesen kimaradt futás (ütem + 10 perc) számít hibának. A küszöb módosítása toti döntése.
-- **Álló ügy:** kiemelt célhoz tartozó, 72 órája mozdulatlan ügy várakozási okonként egyszer szerepel a reggeli jelentésben. A tervező
-  `folytatas` mezőben javasolhatja álló ügy folytatását: **ez egyelőre csak naplózódik** (`folytatas_javaslat`), nem indít.
-- Az `ugy` parancs 3-as kilépési kódja (a művelet megtörtént, a commit/feltöltés nem) nem hiba: `ugy_mentes_hiba` naplósor.
