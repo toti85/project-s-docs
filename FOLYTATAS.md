@@ -2,7 +2,7 @@
 
 # Folytatás – hol tartunk
 
-_Utolsó frissítés: 2026-12-23 10:10 UTC (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
+_Utolsó frissítés: 2026-12-23 12:50 UTC (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
 
 > **A teljes rendszer leírása: `docs/RENDSZER.md`.** **Új munkamenet:** a `CLAUDE.md` automatikusan betöltődik. Utána: `ugy lista`, majd a kért ügy
 > (`ugy allapot <ügy>`, `ugy folytat <ügy>`). Rendszerellenőrzés: `systemctl status project-s-rc`,
@@ -16,9 +16,13 @@ _Utolsó frissítés: 2026-12-23 10:10 UTC (Claude Code) – a legfrissebb „HO
 ## ⏭️ HOL TARTUNK (2026-12-23 10:10 UTC) – SEBESSÉGSPRINT ÉLESÍTVE
 - **Élő** (`56a6bfef`, címke `elo-20261223-095602`; GLM + DeepSeek, 0 HIBA; a Codex kerete 12-26-ig kimerült). Jelentés: `ugyek/sebesseg-sprint/eredmenyek/jelentes-20261223.md`.
 - Mit ad: Főnök-üzenet azonnali indítása (élőben 0,17 mp, előtte medián 333 mp), S-Browser `koteg` / `recept`, profilbérlet, tiltott alapállapotú csak olvasó `lekeres`, gyorsabb kereső. Leírás: `docs/S-BROWSER.md`.
-- **Totira vár:** (1) készülhet-e UKRGPS-hez mentett, csak olvasó lépéssor – igenje nélkül nem írjuk és nem futtatjuk; (2) `banda-1` szoba folytatása vagy lezárása,
-  utána a `szoba_banda` élesítése (ág `szoba-banda`, `0ba55c9b`, `~/project-s-dev/sprint-1220/integ`).
-- **Következő:** a teljes lánc mérése valódi feladaton; Főnök nélküli gyors út csak olvasó kérésekhez (végrehajtóválasztás = kritikus kapu); ≤1 mp visszaigazolás mérése;
+- **Délután (gyors úton, `96c58b45`, `64977efe`):** `ukrgps-flotta` képesség (teljes lánc 4 p 10 mp → 1 p 35 mp, 1–1 mérés); a leállt szobák munkájának átvétele
+  (`ugy_commit`, árfolyamgyűjtő, dokumentumok); **a Főnök alapmodellje próbára Sonnet** (`executor/beszelgetes.py` `ALAPMODELL`), az első próbaköre sikeres
+  (3 p 51 mp, 0,43 USD névleges): a folytatott szoba a panelen már nem „rád vár”.
+- **Folyamatban:** (1) az ügygazda öt javítása (`scripts/ugygazda.py`, védett → GLM + DeepSeek, kapu; munkafa `~/project-s-dev/ugygazda-fonok`; terv:
+  `ugyek/fable-astra-sprint/eredmenyek/ugygazda-hallgatas-20261221.md` 5. szakasz); (2) Claude a ChatGPT → Főnök csatornán, zárban (kapus; ma ott Codex → DeepSeek);
+  (3) próbasor N1: a pontozó kész, az elszigetelt indító nincs megépítve, alany nem futott. Később: `szoba_banda` élesítése (ág `szoba-banda`, `0ba55c9b`).
+- **Következő:** Főnök nélküli gyors út csak olvasó kérésekhez (végrehajtóválasztás = kritikus kapu); ≤1 mp visszaigazolás mérése;
   `or-olcso` 30 fordulós plafonja. A `lekeres` első engedélye előtt a `;` tiltása az útvonalban.
 - Nem vizsgált: `project-s-igazolas.service` korábban hibás volt; 12-23 07:54-kor egy `cc_szoba_uzen` (`stabilitas-elokeszites-2`) nem ment el.
 - A gyár-program teendői változatlanok, lásd a következő szakaszt.
@@ -65,7 +69,7 @@ _Utolsó frissítés: 2026-12-23 10:10 UTC (Claude Code) – a legfrissebb „HO
 - Korábbi megjegyzés a sorról: (az utolsó célfájlt futás közben módosítottam → „eltérő cél”); új sor indítása előtt a régi állapotot archiválni kell
   (`mv ~/.local/state/project-s/szobak/_sor ~/.local/state/project-s/szobak-sor-archiv-<dátum>`). Parkolt célfájlok: `~/project-s-dev/sprint-1220/sor-parkolt/`
   (ügygazda-hallgatás vizsgálata – félkész; próbasor N1; nagy-terv-2).
-- Ismert javítandók: megállt szobába toti nem tud írni a panelről; a megszakadt előd szoba „rád vár”-ként látszik, pedig a folytatása fut; a `sor` nem enged új mappát,
+- Ismert javítandók: megállt szobába toti nem tud írni a panelről; a `sor` nem enged új mappát,
   amíg a régiben félbemaradt feladat van; a `scripts/gyar/test_*.py` nincs a tesztsorban.
 
 ### Ami 12-20-án még élesedett (részletek a sprintjelentésben)
