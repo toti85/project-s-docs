@@ -121,7 +121,7 @@ Cél: kisebb feladatok Claude Code és Copilot nélkül. Kód: `executor/modell.
   eszközhívás, eredmény, fájlváltozás (hash előtte/utána). Módosító eszköz előtt **szándékrekord**; megszakadás után: már megtörtént
   → nem ismétli; nem történt meg (hash = előtte) → ellenőrzötten újra; eltérő állapot → nem írja felül; parancs → nem ismétli, jelzi.
   A titkok (kulcs, `sk-or-v1-…`, `gh*_…`, Bearer) minden mentett és a modellnek küldött szövegből kitakarva.
-- **Korlátok:** `max_fordulo` (alap 30, lépésenként felülírható), időkeret (psx), `max_kontextus_karakter` (régi eszközkimenetek
+- **Korlátok:** `max_fordulo` (alap 30, lépésenként felülírható; 2026-12-23 óta teljes jognál csak puha emlékeztető, lásd 17.), időkeret (psx), `max_kontextus_karakter` (régi eszközkimenetek
   levágása, a napló teljes marad), ismétlődő hiba limit (3); a psx-korlátok (kísérlet, időtúllépés, párhuzamosság) változatlanok.
 - **Elfogadás:** kizárólag a psx-szabály; a modell „kész” válasza a lépést csak végrehajtottá teszi.
 
@@ -397,6 +397,24 @@ Kérések (`executor/kerelem.py`; a végrehajtó oldalon a `psx` CLI magától h
 - **Tapasztalati útválasztás árnyékmódban:** `valasztas.json` `mod` = `arnyek` (alap) | `ab` | `be` | `ki`; esemény:
   `valasztas_tapasztalat`; hatásmérés `modell_kutatas.valasztas_hatas`, automatikus visszaállás `visszaallit_ellenor` (→ `mod=ki`).
   Részletek: `docs/RENDSZER.md` 5.
+
+## 17. Eredményes futás: átadás, javító kör, elakadásfigyelő (2026-12-23) (`a936438f`, élesítve 2026-12-23 18:41 UTC)
+Ok (toti): az olcsó végrehajtók egyedül gyakran nem fejeztek be semmit. Mérés: 65 munkaciklusból 25 a fordulókerettel zárult.
+- **Átadás (`step_atadas`):** hiba, félkész munka, idő- vagy pénzkeret után a lánc következő végrehajtója folytatja, és megkapja az
+  előzményt. Ha az idő több mint fele eltelt és van még kísérlet, új kísérlet indul (`attempt_ended reason=atadas`).
+  Nincs átadás `tartalek: false` és `fuggetlen_tol` esetén. Részmunkát végző gyártó az ellenőri láncban a sor végére kerül.
+- **Előellenőrzés:** a lépés végén a `letezik` / `min-meret` / `tartalmaz` / `nem-tartalmaz` / `json` szabályok lefutnak; bukásnál egy
+  javító kör jár (`step_javitas`). Az elfogadást továbbra is csak a végső kapu adja.
+- **Saját ciklus, teljes jognál:** `max_fordulo` puha emlékeztető, `max_fordulo_kemeny` alap 150; zárás a kemény határ előtt 4 fordulóval,
+  az idő 85%-ánál vagy a pénzkeret 80%-ánál. Befejezetlen munka kimenetele `felkesz`, összefoglalóval.
+- **Elakadásfigyelő:** ha az utolsó 12 hívásból 4 azonos (hívás és eredmény), terelő üzenet; 8-nál `felkesz`. Minta: OpenHands stuck
+  detector, OpenRouter doom-loop detection.
+- **Eszközök a promptban:** böngésző és képességtár teljes jognál; `~/bin` a PATH végén. Idegen tartalomnál vagy szűk jognál nem.
+- **Naplómappák:** új ciklus `agent/munka~2`, `~3`…; a panel és a `task_result` mindet olvassa.
+- **Ami nem változott:** titkok, sudo, távoli git, telefon és távoli gépek a zárból nem érhetők el. Toti 2026-12-23-án engedélyezte
+  a kulcs nélküli, közvetítős hozzáférést; külön lépésekben készül (GitHub, sudo, távoli gépek, telefon), egyelőre nem éles.
+- **Mellékhatás:** az átadás az előfizetéses modellek (claude, codex, copilot) keretét is fogyaszthatja.
+- Tesztek: `executor/tests/test_szuper_vegrehajto.py`.
 
 ## Telefonos értesítések (Web Push)
 

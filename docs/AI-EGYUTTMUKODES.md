@@ -98,7 +98,7 @@ reggeli mérés. Claude óránként maga hosszabbította a telefonátadást.
 ## 7. Mi használható újra (ne építsük újra)
 | Komponens | Hol | S Core | S Pilot |
 |---|---|---|---|
-| MCP-plugin (38 eszköz), GitHub OAuth, hívásnapló | `mcp/server.py`, `audit.log` | `dev_*` erre épül | a Pilot ezen át is elérhető a ChatGPT-ből |
+| MCP-plugin (akkor 38 eszköz; az élő lista: `mcp/README.md`), GitHub OAuth, hívásnapló | `mcp/server.py`, `audit.log` | `dev_*` erre épül | a Pilot ezen át is elérhető a ChatGPT-ből |
 | `agent_send` / `agent_poll` (AI–AI, psx-próbafeladat válaszol, beszélgetés-előzménnyel) | `mcp/server.py`, `agent_uzenet` tábla | szinkron kérdés–válasz | – |
 | Központi üzenetsor (lease, állapotgép, idempotencia) | `executor/uzenetsor.py`, `uzenet` | a strukturált átadás; F2 hátravan | a Pilot feladatsora |
 | Telefonos ChatGPT-híd (CDP) | `scripts/telefon_cdp.py` + az alábbi minta | **az egyetlen bizonyítottan működő mód a ChatGPT felébresztésére** (F4 alapja) | – |

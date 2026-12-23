@@ -86,7 +86,12 @@ Alapelvek:
   | `codewhale` | CodeWhale (DeepSeek), `exec --auto` | OpenRouter, keret NEM érvényesül | **nincs** (toti döntése) |
 - **Saját ciklus eszközei:** fájl listázás/olvasás/keresés/írás/szerkesztés, `run` (shell, csővezeték), `web_search`,
   `web_fetch` (urllib vagy Playwright-böngésző) **pillanatképpel**, szándékrekord + helyreállítás, titokszűrés,
-  fordulókeret („kerettel zárás”), kérés-határidő.
+  kérés-határidő. Teljes jognál rugalmas fordulókeret: a `max_fordulo` csak emlékeztető, a kemény határ `max_fordulo_kemeny` (alap 150);
+  szűk jognál a régi, kemény „kerettel zárás” maradt.
+- **Eredményes futás 2026-12-23 (`a936438f`, élesítve 2026-12-23 18:41 UTC):** hiba, félkész munka, idő- vagy pénzkeret után a lépést a lánc következő végrehajtója
+  folytatja az eddigi munkával (`step_atadas`); az egyszerű gépi szabályokat a psx már a lépés végén megnézi, és egy javító kört ad
+  (`step_javitas`); a saját ciklus felismeri, ha egy helyben jár. Független átnézőnél (`tartalek: false`, `fuggetlen_tol`) nincs átadás.
+  Részletek: `docs/VEGREHAJTO.md` 17.
 - **Eszközjegyzék (`executor/eszkozjegyzek.py`):** shell, fájl, web, psx, ugy, alugynok, laptop egységes hívással és
   JSONL-naplóval (`~/.local/state/project-s/eszkozok/naplo.jsonl`, ismert titokértékek és titokminták kitakarva). A saját ciklus
   teljes jognál ebből kapja a `psx` és `ugy` eszközt; a laptop-hidat és az alügynök-indítást csak a főnök kapja.
@@ -271,7 +276,7 @@ Alapelvek:
   (`Mesek/`, `Filmek/`, `Sorozatok/`), csak a Tailscale-címen és helyben figyel (`http://<tailnet-ip>:8096`,
   HTTPS `https://<tailnet-gép>:8920`), a helyi LAN felől nem érhető el. Felhasználók: **Otthon** (jelszó
   nélkül, nézéshez), `toti` (rendszergazda; jelszó + API-kulcs: `~/.config/project-s/jellyfin.env`). Kliensek: Android TV,
-  Android, böngésző. Hardveres átkódolás (NVIDIA Tesla M60) még nincs bekapcsolva (meghajtó kell).
+  Android, böngésző. Hardveres átkódolás (NVIDIA Tesla M60) még nincs bekapcsolva (a meghajtó 2026-12-03 óta megvan).
 - **Torrentkliens** (qBittorrent 4.6, `project-s-torrent.service`): webes felület csak helyben (`127.0.0.1:8085`), tailneten
   `https://<tailnet-gép>:8090`; panel `/dl` (magnet/URL hozzáadása kategóriával, haladás, szünet, törlés).
   Kategóriák (automatikus torrentkezeléssel) → `/srv/media/Filmek|Mesek|Sorozatok`, a félkész fájlok `/srv/media/Letoltesek/.reszleges` alatt; a Jellyfin a kész
@@ -524,7 +529,10 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
   próbák költségplafonja akadály; új igazolt modell nincs ebből a körből. `docs/OPENROUTER-FONOK-PROBA-2026-11-13.md`.
 - Telegram-belépés (toti; kétlépcsős jelszó kell), Drive-bekötés (toti), MCP-próba ChatGPT-ből az új végrehajtókkal.
 - Videótár: TV Tailscale-be léptetése (toti), a <helyi-ip> mesék átmásolása (`smb-belepes`), panel Média oldal +
-  „Lejátszás a TV-n”, NVIDIA-meghajtó.
+  „Lejátszás a TV-n”, hardveres átkódolás (a meghajtó 2026-12-03 óta megvan).
+- **A zár ismert rései (2026-12-23):** a zárolt végrehajtó a docker-, a user-systemd- és a tmux-foglalaton át záron kívüli folyamatot
+  indíthat, és írhatja a záron kívül is futtatott mappákat (pl. `~/.local/bin`). A titkok kivétele így nem teljes értékű; a javítás
+  (bwrap-elszigetelés a zárban) elkészült, kapus élesítésre vár.
 - A régi canonical mag (DEV laptop) sorsa; a 09-15-i review kétágú migrációs döntése.
 
 ## 12. Hol mi van (fájltérkép)

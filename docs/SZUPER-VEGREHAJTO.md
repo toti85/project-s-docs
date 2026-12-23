@@ -89,7 +89,12 @@ Siker = a főnök egyedül, ember nélkül elvégez egy többlépéses feladatot
 (`t20261114-195037-ce1aac`: or-olcso, 1. kör exit 0, `accepted`, 0,0017 USD). A 11. tétel építőelemei (hurok, eszközjegyzék,
 alügynökök, modellválasztás, önfejlesztés átnézéssel és élesítéssel) mind élesben futnak; a `KEPESSEGEK.md` „Főnök önállóan”
 szakasza ezt naponta méri. Nyitott továbbfejlesztés: ügyhöz kötött hurok (`ugy inditas --hurok`), worktree-takarítás,
-az alügynök-eredmények visszafésülése, böngésző/Gmail az eszközjegyzékben.
+az alügynök-eredmények visszafésülése, Gmail az eszközjegyzékben (a böngésző már benne van).
+
+## Eredményes futás (6. lépés, 2026-12-23) (`a936438f`, élesítve 2026-12-23 18:41 UTC)
+A psx maga viszi végig a feladatot: ha egy végrehajtó elakad, a következő az eddigi munkával folytatja, és a gépi szabályok bukására
+javító kör jár. Leírás: `docs/VEGREHAJTO.md` 17. Nyitott: hitelesítést igénylő műveletekhez (git push, telefon, távoli gép) záron
+kívüli közvetítő, ahol az ügynök a képességet kapja, nem a kulcsot. Toti engedélyezte (2026-12-23), kapus változtatásként készül.
 
 ## Nyitott pontok
 - A felhasználói systemd-busz elérhetősége (zárkikerülés, `docs/HP-DEV-HOZZAFERES.md`) teljes hozzáférésnél már nem hiba, de a cgroup-alapú hp-dev azonosítás gyengesége marad (a főnök tokent használ).
