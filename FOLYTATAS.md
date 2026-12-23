@@ -2,7 +2,7 @@
 
 # Folytatás – hol tartunk
 
-_Utolsó frissítés: 2026-12-23 18:50 UTC (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
+_Utolsó frissítés: 2026-12-23 22:25 UTC (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
 
 > **A teljes rendszer leírása: `docs/RENDSZER.md`.** **Új munkamenet:** a `CLAUDE.md` automatikusan betöltődik. Utána: `ugy lista`, majd a kért ügy
 > (`ugy allapot <ügy>`, `ugy folytat <ügy>`). Rendszerellenőrzés: `systemctl status project-s-rc`,
@@ -13,7 +13,9 @@ _Utolsó frissítés: 2026-12-23 18:50 UTC (Claude Code) – a legfrissebb „HO
 > **Nyitott stratégiai javaslat (toti, 2026-12-17; a stabilitási javítás és a verseny UTÁN):** a „meglévőt előbb” munkamód ne csak a Claude Code-é legyen, hanem minden végrehajtóé, modelltől függetlenül; új modul nélkül, előbb feltárás. Gyorsfelmérés 12-17: (1) a Főnök-szál promptja kapja az ASSZISZTENS.md-t, a FOLYTATAS.md első 12 000 karakterét és a KEPESSEGEK.md-t, a RENDSZER.md-t és a CLAUDE.md-t nem; az `ugy inditas` feladata az ügyiratot + tapasztalati blokkot kap, rendszerismeretet nem; a közvetlen psx-feladat semmit (`executor/beszelgetes.py` ~324, `scripts/ugy.py` 255–280). (2) a tapasztalati keresés (`scripts/tapasztalat.py prompt_resz`) automatikus az `ugy inditas`-nál, a Főnök-szálnál és a közvetlen psx-nél nem; a 12-06-i felülvizsgálat szerint a végrehajtók 0/1070-szer használták. (3) az élesítési kapu (`scripts/elesites.py`) nem ellenőrzi a dokumentáció frissülését; csak az MCP-eszköztábla teszt létezik. „Az érettséget az mutatja, mennyire megbízhatóan használja, amit már tud.”
 > **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
 
-## ⏭️ HOL TARTUNK (2026-12-23 18:50 UTC) – SZUPER-VÉGREHAJTÓ ÉLES, KÖZVETÍTŐ KÉSZÜL
+## ⏭️ HOL TARTUNK (2026-12-23 22:25 UTC) – NAGY MENTÉS, SZUPER-VÉGREHAJTÓ ÉLES, KÖZVETÍTŐ KÉSZÜL
+- **Nagy mentés** (toti kérése, gyors úton, visszaállítás: `elozo-kozvetlen-mentes-nagy-20261223`): szerda és szombat 22:40 UTC, `scripts/mentes-nagy.sh`, a napi mentésből
+  hiányzó munkamappák titkosítva a Drive-ra (6 példány). Az első futás és a visszaállítási próba eredménye: `ugyek/sebesseg-sprint/eredmenyek/nagy-mentes-20261223.md`.
 - **Élő** (`a936438f`, 18:41 UTC, címke `elo-20261223-183747`; GLM + DeepSeek, a teljes tesztsor zöld): elakadás, hiba vagy keret után a következő végrehajtó folytatja
   a munkát, gépi szabály bukására egy javító kör jár, a fordulókeret teljes jognál csak emlékeztető. Leírás: `docs/VEGREHAJTO.md` 17.
 - **Élő próba** (`t20261223-184122-b0ac08`, `or-olcso`): 22 kérés a 6-os emlékeztető mellett, 2,5 perc, 0,011 USD, 67/67 adat helyes (külön ellenőrizve). Átadást és javító kört
@@ -21,7 +23,7 @@ _Utolsó frissítés: 2026-12-23 18:50 UTC (Claude Code) – a legfrissebb „HO
 - **Átnézési megjegyzés:** az egyik DeepSeek-átnézés (`t20261223-180759-23cff9`) HIBA-sora hiányzó záró `|` miatt átment a kapumintán. A lelet (javító kör után is hiányos lépés
   `step_done`) szándékos működés: a végső elfogadás dönt. A mintát a zár-csomag javítja.
 - **Zár-csomag** (ág `kozvetito`, `~/project-s-dev/kozvetito`): a docker-, user-systemd- és tmux-kerülőút zárása bwrap-pal; teljes tesztsor zöld, CodeWhale-lel és Claude-dal
-  kipróbálva; két átnézőre vár. Mellékhatása: `~/.local/bin` és a többi futtatott mappa a zárból csak olvasható.
+  kipróbálva; a 2. átnézési körben elutasítva (1 valós lelet: újrainduló docker új foglalata – javítva; 1 téves), a 3. kör következik. Mellékhatása: `~/.local/bin` és a többi futtatott mappa a zárból csak olvasható.
 - **Közvetítő** (toti engedélyezte 12-23-án: sudo, GitHub, telefon, távoli gépek kulcs nélkül; kapus): a GitHub-rész kész (ág `kozvetito-github`), a zár-csomag után megy átnézésre.
   Sorrend: GitHub → sudo → távoli gépek → telefon, mindegyik csak az előző éles próbája után. OVH és előzmény-átírás tiltva.
 - Copilot: a havi kerete elfogyott; a folyamata a teljes `GH_TOKEN`-t kapja, szűk jogú külön token kell (toti lépése).

@@ -272,6 +272,11 @@ Alapelvek:
   titkosítva (rclone crypt, csak `drive.file` jog) a Google Drive `ProjektS-mentes` mappába, 30 nap – bekötés:
   `drive-belepes` (toti, egyszer). Helyi visszaállítási próba: `scripts/visszaallitas_proba.py`;
   a 2026-11-12-i mérés eredményét a `docs/KEPESSEGEK.md` és a `docs/UGYGAZDA.md` rögzíti.
+- **Nagy mentés (2026-12-23, toti kérése):** szerda és szombat 22:40 UTC `scripts/mentes-nagy.sh` (`project-s-mentes-nagy.timer`) → `~/mentes/nagy`
+  (1 példány) és titkosítva `psmentes:nagy` (6 példány). Azt viszi, ami a napiból hiányzik: `work`, `project-s-dev`, a teljes munkarepó (ügyek
+  videókkal), `in-this-town`, `video-shorts`, `RobloxStories`, `project-s-android`, `archivum`, `~/bin`, egységfájlok, Claude-memória. Kimarad: titkok,
+  bejelentkezett böngészőprofilok, `node_modules`/venv, modellsúlyok, `/srv/media`. 60 GB szabad hely alatt nem fut, régi példányt csak igazolt
+  feltöltés után töröl. További kizárás: `~/.config/project-s/mentes-nagy-kizaras.txt`. Kibontás: `zstd -dc --long=31 nagy-….tar.zst | tar -xf - -C <mappa>`.
 - **Videótár (Jellyfin)** (ügy: `ugyek/media-konyvtar/`): Jellyfin 12.4, 1 TB-os médiakötet `/srv/media`
   (`Mesek/`, `Filmek/`, `Sorozatok/`), csak a Tailscale-címen és helyben figyel (`http://<tailnet-ip>:8096`,
   HTTPS `https://<tailnet-gép>:8920`), a helyi LAN felől nem érhető el. Felhasználók: **Otthon** (jelszó
