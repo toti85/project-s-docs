@@ -30,6 +30,8 @@ bárki (Claude Code, ChatGPT, Főnök, más ember) innen tudja folytatni bármel
   szünetmentes: Voltik inverter külső akkuval (adatkapcsolat ellenőrizendő); munkaállomások: 4–5 db, Windows 7 és 10 vegyesen; nyomtató: Epson L6490 (LAN/Wi-Fi) + egy másik Epson; fix IP van.
 - **Sorrend toti szerint:** (1) Shayanska Light a weboldalon – sürgős, csak ukrán + angol; (2) figyelés és riasztás (Deye gyár + otthoni telepek, kamerák, szerver, járművek);
   (3) kamerák rendbetétele + kazánház-kamera; (4) termelésmérés, webshop – ráér. Reggeli jelentés első közös eleme: helyi váltók árfolyama; később hírösszefoglaló (Telegram: `ata/`).
+- **Kész a reggeli jelentéshez (12-23):** `scripts/gyar/arfolyam.py` – az ukrán jegybank hivatalos középárfolyama (USD, EUR, HUF); időzítő és kiküldés nincs,
+  a PrivatBank és a Monobank tisztázatlan feltételek miatt kikapcsolva, a helyi váltók árfolyama még nincs meg. Leírás: `scripts/gyar/REGGEL.md` 6.
 - **Totira vár:** a Light adatai (címke, fotó, kiszerelés, ár; előnézetre vagy éles oldalra); Windows Server 2022 értékelő telepítő + igen a próbavendégre; Miroslav megkeresése
   (támogatott Windows/SQL, licenckötés, kliens Windows 7-en); a váltók és pénznempárok, a reggeli jelentés időpontja; hozzáférések (Deye megfigyelő, kamerarögzítő címe + megtekintő
   felhasználó, Wialon); NAS bekötése után a címe; a programterv 8 nyitott kérdése.

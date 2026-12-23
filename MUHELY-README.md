@@ -13,7 +13,7 @@ Hol tartunk: [`FOLYTATAS.md`](FOLYTATAS.md) (a legfrissebb „HOL TARTUNK” leg
 > **Építés előtt:** keresd meg, mi létezik már (`git log … | grep`, `docs/RENDSZER.md`, a tesztek), és csak a mért hiányt javítsd –
 > lásd a `FOLYTATAS.md` elején.
 
-_Utolsó frissítés: 2026-12-17._
+_Utolsó frissítés: 2026-12-23._
 
 ## Környezet
 | Elem | Érték |
@@ -39,7 +39,7 @@ _Utolsó frissítés: 2026-12-17._
 | Végrehajtó (psx) | `project-s-executor.service` | folyamatos |
 | Panel, MCP | `project-s-panel.service`, `project-s-mcp.service` | folyamatos |
 | Ügygazda (figyel, folytat, kezdeményez) | `project-s-ugygazda.timer` + psx-esemény | 5 percenként |
-| Főnök automatikus körök (feladatsor) | `project-s-fonok.timer` | 10 percenként |
+| Főnök automatikus körök (feladatsor) | `project-s-fonok.timer` | 10 percenként (üzenetnél csak tartalék) |
 | Főnök-üzenet azonnali feldolgozása | `project-s-fonok-mcp.service` | új üzenetnél és minden Főnök-kör végén |
 | Üzenetsor-útválasztó | `project-s-uzenet-utvalaszto.timer` | 3 percenként |
 | S-Browser, S Bridge (telefon), Whisper, helyi llama | `project-s-sbrowser/-sbridge/-whisper/-llama.service` | folyamatos |

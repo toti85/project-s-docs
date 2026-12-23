@@ -2,7 +2,7 @@
 
 # Ügygazda – a Projekt S önálló megfigyelője és irányítója
 
-_Állapot: 2026-12-17 (Claude Code; a mért adatok forrása: `ugyek/kozponti-uzenetsor/eredmenyek/onallosag-felmeres-20261215.md`).
+_Állapot: 2026-12-17, a fékek és a Főnök indítása 2026-12-23 (Claude Code; a mért adatok forrása: `ugyek/kozponti-uzenetsor/eredmenyek/onallosag-felmeres-20261215.md`).
 Eredeti megbízás: toti, 2026-11-12 – „tartsátok működésben és fejlesszétek a Projekt S-t, vigyétek tovább a bevételi és egyéb kijelölt
 ügyeket, építsétek meg a hiányzó képességeket”._
 
@@ -131,7 +131,8 @@ minden nap ELAKADT-tal zárt egy teljesíthetetlen, bizonyíték nélküli váll
   (Codex); a készlet túl könnyű, nehezebb feladattípusok (brownfield hibajavítás, többnapos folytatás, hibázó külső szolgáltatás) jönnek.
 
 A `scripts/fonok_auto.py` (`project-s-fonok.timer`, 10 percenként) az `auto` jelölésű, éppen nem dolgozó
-szálaknak a feladatsor, ennek hiányában a `docs/FONOK-BACKLOG.md` következő egy tételét adja. Szálanként napi legfeljebb 30 kör;
+szálaknak a feladatsor, ennek hiányában a `docs/FONOK-BACKLOG.md` következő egy tételét adja. A Főnöknek küldött üzenet nem erre vár:
+2026-12-23 óta azonnal indítja a `project-s-fonok-mcp.service`-t, az időzítő ott csak tartalék. Szálanként napi legfeljebb 30 kör;
 `BACKLOG KÉSZ` válaszra megáll. Három egymást követő, asszisztensválasz nélküli kör elakadásnak számít
 (a válasz tartalmi előrehaladását ez a számláló nem méri). Saját kapcsolója:
 `python3 scripts/fonok_auto.py ki|be|allapot`; az ügygazda kapcsolójától különálló.

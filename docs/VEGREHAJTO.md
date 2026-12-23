@@ -337,7 +337,7 @@ a kulcsfájl csak környezeti változóból olvas, `config/openrouter.env.exampl
 - **Kódváltozás a beszélgetésben (2026-11-09):** ha egy válasz közben `executor/ scripts/ mcp/ ata/ install/` alatti kódfájl
   változik (commit vagy munkafa), automatikusan indul egy psx-feladat: a teljes tesztcsomag (`scripts/tesztek.sh`, elfogadási
   szabályként) + egy MÁSIK gyártó átnézése (Claude→Codex, Codex/DeepSeek→Claude) `kozos/kimeno/atnezes-…md` jelentéssel;
-  `| HIBA |` sor → elutasítva; egyébként toti elfogad. Próba: szándékosan hibás `osszeg()` (a−b) → a Codex megtalálta,
+  `| HIBA |` sor → elutasítva (minta: 16. szakasz, `itelet:`); egyébként toti elfogad. Próba: szándékosan hibás `osszeg()` (a−b) → a Codex megtalálta,
   reprodukálta, a kapu elutasította (`t20261109-094044-626e0f`).
 
 ## 15. Képességalapú jogok: olvasható bizonyíték, kérés-postafiók, két független átnéző (2026-11-23, toti)
@@ -374,7 +374,8 @@ Kérések (`executor/kerelem.py`; a végrehajtó oldalon a `psx` CLI magától h
 - **`itelet:<lépés>` (`executor/acceptance.py`):** forrás a feladatmappa (a végrehajtó nem írhatja), nem a munkakönyvtár;
   `ellenor_valasz` (napló-lenyomattal egyező kimenet), `fuggetlen_lepes` (spec + tényleges gyártó), `hitelesseg_hiba` (hash-lánc,
   ellenőr-személyazonosság, munka-ujjlenyomat azonos az ellenőrzéskorival), első soros ítélet. Csak az egyértelmű, HIBA-sor nélküli
-  `ITÉLET: ELFOGADHATÓ` fogad el gépileg; minden kétes eset `ember`.
+  `ITÉLET: ELFOGADHATÓ` fogad el gépileg; minden kétes eset `ember`. HIBA-sor: a közös `acceptance.HIBA_MINTA` szerint
+  a díszített alak (`` `HIBA` ``, `**HIBA**`, `_HIBA_`, 🔴 HIBA) is annak számít (2026-12-23, minden átnézési útvonalon).
 - **MCP:** a `task_submit` alapból így küldi a rutinmunkát (`fuggetlen_ellenorzes`, `ELLENOR_LANC`); `emberi_dontes=true` → marad
   az `ember`. Indok (toti, 2026-11-24): a heti emberi döntések nagy része rutinmunka volt.
 - **Claude a zárban:** `ClaudeAdapter.run` → `claude_zar` (`zar.py`, teljes jognál `--teljes`, írható: munkakönyvtár, `~/.claude`,
@@ -419,7 +420,8 @@ a feladat címébe ezért ne írj érzékeny adatot.
 - VAPID-kulcs: `~/.config/project-s/ertesites/vapid.pem`, 600-as jogosultság.
   Lusta létrehozás az első bekapcsoláskor/próbánál; a repóba soha nem kerül.
 - Feliratkozások és rendszerlépés-értesítési jelölők: `~/.local/state/project-s/ertesites/`.
-  Teszthez `ERTESITES_KULCS_DIR` és `ERTESITES_DIR` állítható, valódi titkok nélkül.
+  Teszthez `ERTESITES_KULCS_DIR` és `ERTESITES_DIR` állítható, valódi titkok nélkül. A `scripts/tesztek.sh` az `ERTESITES_DIR`-t magától
+  elkülöníti (2026-12-23); egyetlen teszt kézi futtatásánál add meg (`ERTESITES_DIR=$(mktemp -d)`), különben valódi értesítés mehet a telefonra.
 - A rendszer-python `cryptography` csomagját használja: [RFC 8291](https://www.rfc-editor.org/rfc/rfc8291)
   aes128gcm titkosítás és [RFC 8292](https://www.rfc-editor.org/rfc/rfc8292) VAPID ES256.
   Nincs új csomag vagy rootigény.

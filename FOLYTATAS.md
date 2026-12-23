@@ -2,7 +2,7 @@
 
 # Folytatás – hol tartunk
 
-_Utolsó frissítés: 2026-12-23 14:25 UTC (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
+_Utolsó frissítés: 2026-12-23 15:19 UTC (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
 
 > **A teljes rendszer leírása: `docs/RENDSZER.md`.** **Új munkamenet:** a `CLAUDE.md` automatikusan betöltődik. Utána: `ugy lista`, majd a kért ügy
 > (`ugy allapot <ügy>`, `ugy folytat <ügy>`). Rendszerellenőrzés: `systemctl status project-s-rc`,
@@ -26,6 +26,8 @@ _Utolsó frissítés: 2026-12-23 14:25 UTC (Claude Code) – a legfrissebb „HO
   0 HIBA): egy közös minta (`executor/acceptance.py` `HIBA_MINTA`), a `HIBA` díszített alakjait is elutasítja. Fontos: két `accepted` után az ügygazda magától élesít.
 - A teljes tesztsor eddig valódi push-értesítést is küldhetett tesztfeladatokról; most külön értesítési mappát kap (`scripts/tesztek.sh`, `ERTESITES_DIR`).
 - Tesztszivárgás javítva (`e6628ff1`): a `test_celut.py` az élő ügygazda-mappába írt; a 32 hamis mentés archiválva (`~/.local/state/project-s/archivum-teszt-kezdemenyezes-20261223`).
+- **Dokumentumok átnézve (12-23, toti kérésére):** `RENDSZER`, `VEGREHAJTO`, `UGYGAZDA`, `GYAR`, `README`, `ASSZISZTENS` a mai élő állapothoz igazítva;
+  az `ASSZISZTENS.md`-ből (a Főnök promptja) kikerült egy novemberi, elavult NEAR-utasítás.
 - **Később:** Claude a ChatGPT → Főnök csatornán, zárban (kapus; ma ott Codex → DeepSeek); `szoba_banda` élesítése (ág `szoba-banda`, `0ba55c9b`).
 - **Következő:** Főnök nélküli gyors út csak olvasó kérésekhez (végrehajtóválasztás = kritikus kapu); ≤1 mp visszaigazolás mérése;
   `or-olcso` 30 fordulós plafonja. A `lekeres` első engedélye előtt a `;` tiltása az útvonalban.

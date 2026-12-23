@@ -4,7 +4,8 @@
 
 _Dokumentáció frissítése: 2026-11-14 (szuper-végrehajtó: hurok, eszközjegyzék, alügynökök, modellválasztás); 2026-11-25 (éjszakai
 élesítések: független gépi elfogadás, Claude-zár, ürítési ablak, képességtár, tudásbázis, kutatólabor, árnyék-útválasztás); 2026-12-02 (ChatGPT-plugin
-38 eszköz, központi üzenetsor F0+F1, Git-helyreállítás és core.fsync, telefon 4G-n, szállítási kapu, videócsatorna, PhoneBench, szereposztás). Repó: `github.com/toti85/project-s-workshop` (privát). Ez a dokumentum önmagában érthető; a
+38 eszköz, központi üzenetsor F0+F1, Git-helyreállítás és core.fsync, telefon 4G-n, szállítási kapu, videócsatorna, PhoneBench, szereposztás); 2026-12-23
+(sebességsprint, a Főnök alapmodellje, ügygazda-fékek, átnézési kapu HIBA-mintája, próbasor N1). Repó: `github.com/toti85/project-s-workshop` (privát). Ez a dokumentum önmagában érthető; a
 részletek a hivatkozott fájlokban vannak. A mért, napi frissülő állapot: `docs/KEPESSEGEK.md`._
 
 ## 1. Mi ez, és kinek készült
@@ -145,6 +146,8 @@ Alapelvek:
   MOSTANI munka-ujjlenyomat egyezik az ellenőrzéskorival. Döntés: az ítélet csak a válasz ELSŐ nem üres sora lehet
   (`ITÉLET: ELFOGADHATÓ | NEM ELFOGADHATÓ | BIZONYTALAN`), ellentmondó ítéletsor nélkül; ELFOGADHATÓ `| HIBA |` sor nélkül →
   teljesül (gépi elfogadás); NEM ELFOGADHATÓ vagy HIBA-sor → nem teljesül; bizonytalan / hiányzó / nem igazolható → `ember`.
+- **Mi számít HIBA-sornak (2026-12-23):** egyetlen közös minta, `acceptance.HIBA_MINTA`; a díszített alak (`` `HIBA` ``, `**HIBA**`, `_HIBA_`, 🔴 HIBA) is annak számít.
+  Ezt használja az átnézési kérelem, a Főnök átnézése, az ellenőr-benchmark és az előátnézés is. Ok: egy kódjeles HIBA-sort a régi minta nem látott, és a változás magától élesedett.
 - **MCP `task_submit` (2026-11-24, `mcp/server.py` `fuggetlen_ellenorzes`):** ha az elfogadás üres vagy csak `ember`, és
   `emberi_dontes=false` (alap), a spec kap egy `ellenor` lépést (`fuggetlen_tol: ["munka"]`, lánc: codewhale, copilot, codex, claude,
   or-olcso, tartalék nélkül, ≤ 30 perc) és az elfogadás `["itelet:ellenor"]` lesz. Valódi emberi döntéshez: `emberi_dontes=true`.
@@ -180,7 +183,7 @@ Alapelvek:
 - **Gyár-program építőkövei** (2026-12-20/21; belépés: [GYAR.md](GYAR.md), ernyőügy `gyar-program`): `scripts/gyar/` – `mentes_minosito.py` (éjszakai
   adatbázis-mentés bizonyítékainak minősítője, 0 hamis zöld a próbakészleten), `reteg.py` + `reggeli.py` + `jelzes.py` (csak olvasó adatréteg váza és a reggeli
   jelentés rögzített adaton; leírás: `scripts/gyar/REGGEL.md`, `REKORD.md`). **Élő gyári forrás még nincs bekötve.** Tesztjeik: `scripts/gyar/test_*.py`
-  (még nincsenek a `tesztek.sh`-ban).
+  (a `tesztek.sh` futtatja őket). `arfolyam.py` (2026-12-23): az ukrán jegybank középárfolyamának gyűjtője, időzítő és kiküldés nélkül.
 - **Tesztsor** (`scripts/tesztek.sh`, 2026-12-20): a független csoportok párhuzamos sávokban futnak (≈95 mp a main-en, ≈185 mp a Főnök kényszerleállítási
   próbájával); a kimenet sorrendje és az „eredmény: ZÖLD/PIROS” + kilépési kód szerződése változatlan. Ok: a kapu elfogadási szabálya 300 mp-es korláttal futtatja.
 - **Control Center 2.0** (`/cc`, `mcp/cc*.py`, `mcp/static/cc/`): a panel új, élő felülete – áttekintés, kapcsolati térkép,
@@ -325,6 +328,7 @@ Alapelvek:
 - **Próbasor** (`scripts/probasor.py`, 2026-12-16): hosszú önálló feladatok mérése a Főnök feladatsorán, repón kívüli rejtett ellenőrrel
   (`lista|indit|allapot|megszakit|felejt|felugyel|idotullepes|ertekel`); feladatok: `ugyek/kozponti-uzenetsor/munka/probasor/v0/`, eredmény:
   `…/probasor/eredmenyek.jsonl`, baseline-jelentés: `ugyek/kozponti-uzenetsor/eredmenyek/probasor-baseline-20261216.md`.
+  **N1** (2026-12-23, `…/probasor/n1/`): meglévő kód javítása hibajegyből; a pontozó kész, de elszigetelt indító nincs, alany még nem futott.
   **2026-12-15 (önállóság-javítás):** a teendőlista 11-25-re elfogyott, azóta a motor csak lezárt szálakat sorolt fel. Új munkát a
   **feladatsor** ad: `python3 scripts/fonok_auto.py feladat "<cím>" "<leírás|@fájl>" [modell]` – önálló auto-szál saját leírással, egyszerre
   egy auto-kör fut (a többi „sorban áll”). A lezárási kapuban a teljesíthetetlen vállalás **visszavonható**
@@ -554,7 +558,7 @@ A `fonok_auto` minden kör promptjába beteszi a hátralévő lépéseket; az é
 - **Claude Code:** a fejlesztés egyik felügyelője (kódátnézés, hibakeresés, tesztelés) – NEM a rendszer nélkülözhetetlen központja; a rendszernek Claude nélkül is teljes értékűen kell működnie, ha elérhető, kihasználjuk az erősségeit.
 - **Codex / DeepSeek / CodeWhale / OpenRouter / helyi modell:** párhuzamos fejlesztés és (olcsó, független) ellenőrzés a kapacitásgazda szerepkör-táblája szerint.
 - **Az ellenőr feladatonként választható** (kapacitásgazda szerepkör-tábla): gépi/reprodukálható tesztek először, olcsó független modell előszűrőként, szükség esetén más gyártójú erős ellenőr; **Claude Code nem kötelező állomás** és nem kizárólagos ellenőr (a Claude-kapacitást nem pazaroljuk rutinellenőrzésre). Az olcsó ellenőr (pl. DeepSeek) önmagában NEM elég élesítéshez: a benchmark szerint valódi hibákat is átengedett → mellé reprodukálható teszt és bizonyíték kell.
-- Szabály változatlan: kódváltozás = teszt + független átnézés (más gyártó) + ellenőrzött élesítés; a független átnézés `| HIBA |` találata megállítja az élesítést (a főnök javítja, új átnézés).
+- A Főnök és a végrehajtók kódváltozása: teszt + független átnézés (más gyártó) + ellenőrzött élesítés; HIBA-sor (6. szakasz) megállítja (a főnök javítja, új átnézés). Claude Code és toti közvetlen kéréseinél a 10a. szerint csak a kritikus változás vár két átnézőre.
 
 ### Szereposztás (toti + ChatGPT, 2026-12-02)
 A meglévő munkamegosztás marad, mert a mérések szerint gazdaságos: **ChatGPT** (cset + plugin) irányít, koordinál, átnéz, tervez – a csetet
