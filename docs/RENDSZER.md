@@ -186,8 +186,6 @@ Alapelvek:
 - **Control Center 2.0** (`/cc`, `mcp/cc*.py`, `mcp/static/cc/`): a panel új, élő felülete – áttekintés, kapcsolati térkép,
   modellek/költség, élesítés/mentés, napló, S Bridge, terminál, fájlok; a `/` ide nyílik, a klasszikus panel: `/regi`.
   Leírás: [CONTROL-CENTER.md](CONTROL-CENTER.md).
-- **S-Browser gyors út** (2026-12-23): `sbrowser koteg` / `recept` (lépéssor egy hívásban, modellkörök nélkül), profilbérlet (egy profil – egy
-  használó), ezredmásodperces műveletnapló; részletek: `docs/S-BROWSER.md`.
 - **S-Browser** (`scripts/sbrowser.py`, `project-s-sbrowser.service`, 127.0.0.1:8861): valódi böngésző az ügynököknek – megnyitás,
   kattintás, űrlap, olvasás, le-/feltöltés, tartós profil; jelszó / kártya / fizetés emberi átvétel a Control Center Böngésző
   nézetéből; helyi és belső cím tiltva. Parancs: `sbrowser`. Leírás: [S-BROWSER.md](S-BROWSER.md).
@@ -315,8 +313,6 @@ Alapelvek:
 - **Főnök-automatika** (`scripts/fonok_auto.py`, `project-s-fonok.timer`): az `auto` szálaknak 10 percenként
   legfeljebb egy új teendőlista-kört indít, szálanként napi 30-as korláttal. `BACKLOG KÉSZ` vagy három egymást
   követő válasz nélküli kör megállítja; kapcsoló: `python3 scripts/fonok_auto.py ki|be|allapot`.
-- **Főnök-csatorna azonnali indítása** (2026-12-23): új `agent_send(target=fonok)` és minden Főnök-kör vége a `project-s-fonok-mcp.service`
-  egységet indítja (`fonok_auto.py mcp`: csak a várakozó üzenetek, az `auto` szálak napi keretét nem fogyasztja); a 10 perces időzítő tartalék.
 - **Próbasor** (`scripts/probasor.py`, 2026-12-16): hosszú önálló feladatok mérése a Főnök feladatsorán, repón kívüli rejtett ellenőrrel
   (`lista|indit|allapot|megszakit|felejt|felugyel|idotullepes|ertekel`); feladatok: `ugyek/kozponti-uzenetsor/munka/probasor/v0/`, eredmény:
   `…/probasor/eredmenyek.jsonl`, baseline-jelentés: `ugyek/kozponti-uzenetsor/eredmenyek/probasor-baseline-20261216.md`.
