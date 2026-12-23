@@ -35,6 +35,14 @@ sbrowser recept wikipedia-kereses --param szo=Budapest [--profil nev]
   A felismerhetően hibás lista (rossz típus, ismeretlen billentyű, tiltott cím) egyetlen lépést sem indít el.
 - Hibánál a kész lépések eredménye, a hibás lépés sorszáma, pillanatkép és a lap azonosítója jön vissza (`nyitva: true` vagy `id` esetén): onnan folytatható.
 - **Recept:** `scripts/receptek/bongeszo/<név>.json`, `{{param}}` helyőrzőkkel; ismétlődő lekérdezés így modell nélkül fut. Hitelesítő adat nem kerülhet bele.
+- **UKRGPS-flotta (toti engedélye: 2026-12-23, csak olvasás).** Járműadat-kérésnél ezt futtasd, ne kattintgass lépésenként; a `flotta` profil a receptben van:
+  ```sh
+  sbrowser recept ukrgps-flotta --param "tol=2026 December 01 00:00" --param "ig=2026 December 23 23:59"          # mindhárom jármű, kb. 45 mp
+  sbrowser recept ukrgps-riport --param sablon=test --param jarmu=ВАРГА --param "tol=…" --param "ig=…"            # egy jármű (ВАРГА, ДИДА)
+  sbrowser recept ukrgps-tankolas --param sablon=test --param jarmu=ВАРГА --param "tol=…" --param "ig=…"          # + napi tankolások
+  ```
+  Az eredmény akkor használható, ha minden táblában egyezik a jármű (`Объект`), a sablon (`Отчет`) és az időszak. Шаяни üzemanyagadata érzékelőhiba miatt
+  nem értelmezhető (km, menetidő igen). A rendszerben sablont, egységet, beállítást módosítani tilos. Új jármű vagy átrendezett sablonlista esetén a recept igazítandó.
 - **`lekeres`** (csak GET, a lap saját eredetéről, a lap munkamenetével): csak a `~/.config/project-s/sbrowser-lekeres.json` címeire
   (`{"https://gep.hu": ["/api/riport"]}`); a fájl nélkül **minden tiltva**. A listát toti hagyja jóvá.
 

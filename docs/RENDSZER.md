@@ -187,7 +187,7 @@ Alapelvek:
   modellek/költség, élesítés/mentés, napló, S Bridge, terminál, fájlok; a `/` ide nyílik, a klasszikus panel: `/regi`.
   Leírás: [CONTROL-CENTER.md](CONTROL-CENTER.md).
 - **S-Browser gyors út** (2026-12-23): `sbrowser koteg` / `recept` (lépéssor egy hívásban, modellkörök nélkül), profilbérlet (egy profil – egy
-  használó), ezredmásodperces műveletnapló; részletek: `docs/S-BROWSER.md`.
+  használó), ezredmásodperces műveletnapló; mentett csak olvasó receptek: `ukrgps-flotta`, `ukrgps-riport`, `ukrgps-tankolas`; részletek: `docs/S-BROWSER.md`.
 - **S-Browser** (`scripts/sbrowser.py`, `project-s-sbrowser.service`, 127.0.0.1:8861): valódi böngésző az ügynököknek – megnyitás,
   kattintás, űrlap, olvasás, le-/feltöltés, tartós profil; jelszó / kártya / fizetés emberi átvétel a Control Center Böngésző
   nézetéből; helyi és belső cím tiltva. Parancs: `sbrowser`. Leírás: [S-BROWSER.md](S-BROWSER.md).
