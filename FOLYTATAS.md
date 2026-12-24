@@ -32,6 +32,7 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
 - **S Pilot szerepek:** ág `nap-pilot-szerep` (`9d690521`): jegyzék, adatkörök, párosítás, kezelőparancs, személyzár; próbaadaton 0 illetéktelen hozzáférés; kapus, szerep nincs kiosztva.
 - **Megbízhatóság és reggeli lap ÉLES** (`fb9d78ae`, visszaállítás `elozo-kozvetlen-megbizhatosag-20261224`): az igazolás-szolgáltatás és a `test_ugy_commit` ingadozása javítva;
   az első lap 12-25 06:45-kor esedékes – **ellenőrizendő**. Toti dönthet a 300 MB-os mentési mérföldkő emeléséről (`szabalyzat.json`).
+- **Tanulás a sikerből ÉLES** (visszaállítás `elozo-kozvetlen-tanulas-20261224`): `scripts/kepesseg_tanulas.py`, két tanult képességgel; az esetet ma kézzel kell megírni.
 - **UKRGPS-lekérés** 42 → 36 mp (`elozo-kozvetlen-ukrgps-20261224`); a 30 mp ezen a lépéssoron nem érhető el, a többi az UKRGPS szerverének ideje.
 - **Közvetítő** (toti engedélyezte 12-23-án; kapus, területenként): **GitHub** `kozvetito-github` `1ec814f2` – DeepSeek elfogadta (`t20261224-073611-a91859`), a GLM-pár az
   egyenleg miatt megállt; **sudo** `kozvetito-sudo` `0325cd61` és **távoli gépek** `kozvetito-tavoli` (egymásra épülő ágak): teljes tesztsor zöld, átnézésre várnak. Telefon: toti átadása kell.
