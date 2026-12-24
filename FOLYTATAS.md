@@ -27,8 +27,8 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
 - **Zár-csomag ÉLES** (`b23c4823`, címke `elo-20261224-061334`, visszaállítás `elozo-20261224-061334`): a docker-, user-systemd- és tmux-kerülőút zárva; claude, codewhale és
   or-olcso végrehajtóval élőben igazolva. A 3. kör egy DeepSeek-elutasítását (csak tesztüzenet) toti hagyta jóvá 12-24-én. Mellékhatása: `~/.local/bin` és a többi futtatott
   mappa a zárból csak olvasható. Maradó rés: a HP laptop hídja (`docs/RENDSZER.md`, „A zár foglalatai”).
-- **Gyors út:** ÉLES (gyors úton, `0e50b143`, visszaállítás `elozo-kozvetlen-gyors-elso-20261224`): a panel küldés után rögtön visszaigazol; új olvasó képességek: `ugy-allapot`,
-  `rendszer-pillanat` (0,2–0,6 mp). A Főnök-magba kötött rész (`executor/gyorsut.py`, ág `nap-gyorsut`) kapura vagy toti „mehet a gyors út” szavára vár.
+- **Gyors út ÉLES a Főnöknél is** (`00b828e4`, kapun, GLM + DeepSeek 0 HIBA; visszaállítás `elozo-20261224-091236`; panel-rész: `elozo-kozvetlen-gyors-elso-20261224`). Élő próba:
+  rendszerállapot 0,45 mp, ügyállapot 0,25 mp. Kikapcsolás: `~/.local/state/project-s/gyorsut.ki`. Nyitott megjegyzés: a közben érkező üzenetek láncának nincs időkorlátja.
 - **S Pilot szerepek:** ág `nap-pilot-szerep` (`9d690521`): jegyzék, adatkörök, párosítás, kezelőparancs, személyzár; próbaadaton 0 illetéktelen hozzáférés; kapus, szerep nincs kiosztva.
 - **Megbízhatóság és reggeli lap ÉLES** (`fb9d78ae`, visszaállítás `elozo-kozvetlen-megbizhatosag-20261224`): az igazolás-szolgáltatás és a `test_ugy_commit` ingadozása javítva;
   az első lap 12-25 06:45-kor esedékes – **ellenőrizendő**. Toti dönthet a 300 MB-os mentési mérföldkő emeléséről (`szabalyzat.json`).
