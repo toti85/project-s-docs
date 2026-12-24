@@ -14,6 +14,8 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
 > **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
 
 ## ⏭️ HOL TARTUNK (2026-12-24 06:30 UTC) – ZÁR-CSOMAG ÉLES, KÖZVETÍTŐ KÉSZÜL
+- **FUT: fejlesztési nap 12-25 reggelig** (toti kérése, Claude Code egyedül), négy szál külön klónban: `ugyek/sebesseg-sprint/eredmenyek/fejlesztesi-nap-terv-20261224.md`.
+  Klónok: `~/project-s-dev/{kozvetito-github,nap-gyorsut,nap-pilot-szerep,nap-megbizhatosag}`.
 - **Nagy mentés** (toti kérése, gyors úton, visszaállítás: `elozo-kozvetlen-mentes-nagy-20261223`): szerda és szombat 22:40 UTC, `scripts/mentes-nagy.sh`, a napi mentésből
   hiányzó munkamappák titkosítva a Drive-ra (6 példány). Első futás: 18 GB, fent, a Drive-ról visszaállítva ellenőrizve: `ugyek/sebesseg-sprint/eredmenyek/nagy-mentes-20261223.md`.
 - **Élő** (`a936438f`, 18:41 UTC, címke `elo-20261223-183747`; GLM + DeepSeek, a teljes tesztsor zöld): elakadás, hiba vagy keret után a következő végrehajtó folytatja
@@ -25,8 +27,13 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
 - **Zár-csomag ÉLES** (`b23c4823`, címke `elo-20261224-061334`, visszaállítás `elozo-20261224-061334`): a docker-, user-systemd- és tmux-kerülőút zárva; claude, codewhale és
   or-olcso végrehajtóval élőben igazolva. A 3. kör egy DeepSeek-elutasítását (csak tesztüzenet) toti hagyta jóvá 12-24-én. Mellékhatása: `~/.local/bin` és a többi futtatott
   mappa a zárból csak olvasható. Maradó rés: a HP laptop hídja (`docs/RENDSZER.md`, „A zár foglalatai”).
-- **Közvetítő** (toti engedélyezte 12-23-án: sudo, GitHub, telefon, távoli gépek kulcs nélkül; kapus): a GitHub-rész kész (ág `kozvetito-github`, az élő zárra átültetve), átnézés következik.
-  Sorrend: GitHub → sudo → távoli gépek → telefon, mindegyik csak az előző éles próbája után. OVH és előzmény-átírás tiltva.
+- **Gyors út:** ÉLES (gyors úton, `0e50b143`, visszaállítás `elozo-kozvetlen-gyors-elso-20261224`): a panel küldés után rögtön visszaigazol; új olvasó képességek: `ugy-allapot`,
+  `rendszer-pillanat` (0,2–0,6 mp). A Főnök-magba kötött rész (`executor/gyorsut.py`, ág `nap-gyorsut`) kapura vagy toti „mehet a gyors út” szavára vár.
+- **S Pilot szerepek:** ág `nap-pilot-szerep` (`06745488`), próbaadaton 0 illetéktelen hozzáférés; kapus, szerep nincs kiosztva.
+- **Közvetítő** (toti engedélyezte 12-23-án; kapus, területenként): **GitHub** `kozvetito-github` `1ec814f2` – DeepSeek elfogadta (`t20261224-073611-a91859`), a GLM-pár az
+  egyenleg miatt megállt; **sudo** `kozvetito-sudo` `0325cd61` és **távoli gépek** `kozvetito-tavoli` (egymásra épülő ágak): teljes tesztsor zöld, átnézésre várnak. Telefon: toti átadása kell.
+  Átnézőpár indítása GLM + DeepSeekkel: `kerelem.atnezes_inditas(…, kizar={"google","nvidia","openai"})`. OVH és előzmény-átírás tiltva.
+- **OpenRouter-egyenleg elfogyott (12-24 07:54 UTC, 0,02 USD):** az olcsó végrehajtók és az átnézők 402-vel állnak, amíg toti nem tölt fel.
 - Copilot: a havi kerete elfogyott; a folyamata a teljes `GH_TOKEN`-t kapja, szűk jogú külön token kell (toti lépése).
 
 ## Korábban (2026-12-23 14:25 UTC) – SEBESSÉGSPRINT ÉS ÜGYGAZDA-JAVÍTÁS ÉLESÍTVE
