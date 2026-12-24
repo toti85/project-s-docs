@@ -33,8 +33,8 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
 - **S Pilot = a teljes rendszer gyors felülete (toti, 12-24; ELSŐ IRÁNY). P1 ÉLES** (`4c5cd0ca`, visszaállítás `elozo-20261224-171115`): Kezdőlap, Beszélgetés (gyors út + Főnök), Munkák, Ügyek;
   `https://<tailnet-gép>:8443/pilot`. Élő próba ideiglenes kulccsal: lapok 0,1–0,6 mp, ismert kérdés 0,9 mp, nyugta 0,04 mp, Főnök-válasz 11 mp; telefonon még nem. Totinak új kulcs
   kell a Főnökhöz: `pilot eszkoz uj toti <név> --tar szemelyes,rendszer-olvaso,rendszer-iro` (ő adja ki, a kulcs egyszer látszik). Terv: `ugyek/s-pilot/eredmenyek/pilot-kozpont-terv-20261224.md`.
-  **Következő: P2** (teendők koppintásra). A szerepcsomag (`nap-pilot-szerep`, `7bdbfe35`) félretéve: a főnök és Katya később, nagyjából mindent láthatnak.
-- **Fut még:** saját erős helyi modell mérése (`nap-sajat-modell`, `~/work/sajat-modell`), edzőterem-javítás (`nap-edzo`, `358e667a`) a kapun: lassú válasz nem ejti ki az egyetlen modellt, önellenőrzés lezárás előtt.
+  **P2** (teendők koppintásra) készül: `~/project-s-dev/pilot-p2`. A szerepcsomag (`nap-pilot-szerep`, `7bdbfe35`) félretéve: a főnök és Katya később, nagyjából mindent láthatnak.
+- **Fut még:** saját erős helyi modell mérése (`nap-sajat-modell`, `~/work/sajat-modell`), edzőterem (mérőeszköz ÉLES: `docs/VEGREHAJTO.md` 20.); a végrehajtók javítása (klón `nap-edzo`, ág `edzo-kapu`) a kapun: lassú válasz nem ejti ki az egyetlen modellt, önellenőrzés lezárás előtt.
 - **Megbízhatóság és reggeli lap ÉLES** (`fb9d78ae`, visszaállítás `elozo-kozvetlen-megbizhatosag-20261224`): az igazolás-szolgáltatás és a `test_ugy_commit` ingadozása javítva;
   az első lap 12-25 06:45-kor esedékes – **ellenőrizendő**. Toti dönthet a 300 MB-os mentési mérföldkő emeléséről (`szabalyzat.json`).
 - **Tanulás a sikerből ÉLES** (visszaállítás `elozo-kozvetlen-tanulas-20261224`): `scripts/kepesseg_tanulas.py`, két tanult képességgel; az esetet ma kézzel kell megírni.
