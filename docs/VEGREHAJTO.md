@@ -411,8 +411,7 @@ Ok (toti): az olcsó végrehajtók egyedül gyakran nem fejeztek be semmit. Mér
   detector, OpenRouter doom-loop detection.
 - **Eszközök a promptban:** böngésző és képességtár teljes jognál; `~/bin` a PATH végén. Idegen tartalomnál vagy szűk jognál nem.
 - **Naplómappák:** új ciklus `agent/munka~2`, `~3`…; a panel és a `task_result` mindet olvassa.
-- **Ami nem változott:** titkok, sudo, távoli git, telefon és távoli gépek a zárból nem érhetők el. Toti 2026-12-23-án engedélyezte
-  a kulcs nélküli, közvetítős hozzáférést; külön lépésekben készül (GitHub, sudo, távoli gépek, telefon), egyelőre nem éles.
+- **Ami nem változott:** titkok, sudo, távoli git, telefon és távoli gépek a zárból közvetlenül nem érhetők el. Kulcs nélküli út: a közvetítő (19.).
 - **Mellékhatás:** az átadás az előfizetéses modellek (claude, codex, copilot) keretét is fogyaszthatja.
 - Tesztek: `executor/tests/test_szuper_vegrehajto.py`.
 
@@ -423,6 +422,23 @@ Ok (toti): az olcsó végrehajtók egyedül gyakran nem fejeztek be semmit. Mér
 - Kapuminta (`acceptance.py`): a lezáratlan `| HIBA` sor és a szokatlan súlyosság is elutasítás.
 - Élő próba: `ugyek/sebesseg-sprint/munka/zar-proba.sh`. Maradó rések: `docs/RENDSZER.md`, „A zár foglalatai”.
 - Tesztek: `executor/tests/test_zar_foglalatok.py`.
+
+## 19. Közvetítő: GitHub, rendszer, távoli gépek kulcs és sudo nélkül (2026-12-24, `a28cfe9a`)
+- **Használat a zárból:** `psx kerelem muvelet <név> '<JSON>'`, hosszabbnál `psx kerelem allapot <kérés-id>`. A felügyelő ellenőriz, naplóz, és külön systemd-egységben futtat
+  (`executor/kozvetito.py`, `kozvetito_rendszer.py`, `kozvetito_tavoli.py`). Tetszőleges parancs nincs; más root-lépés útja: `rendszerlepes ker`.
+
+| Művelet | Mit tesz |
+|---|---|
+| `github.api` | olvasó API-út; privát tárolóból csak `project-s-workshop` és `s-bridge` |
+| `github.leker` | tároló letöltése git-csomagként |
+| `github.feltolt` | commitolt munka a `psx/<feladat>-<név>` ágra; kulcsnak látszó tartalom, `.github/` változás és előzmény-átírás elutasítva. A közös munkafában a zár nem enged commitolni: előbb klónozni kell |
+| `rendszer.telepit` | apt, csak új csomag; ami szolgáltatást, setuid programot vagy jogosultsági beállítást hozna, toti jóváhagyására megy |
+| `rendszer.allapot`, `rendszer.naplo`, `rendszer.ujraindit` | rögzített lekérdezések; néhány önálló szolgáltatás újraindítása |
+| `tavoli.allapot`, `tavoli.telepit` | HP laptop és IMHRP8F: rögzített olvasó lekérdezések; csomag csak a laptopra; újraindítás és fájlművelet nincs |
+
+- **Nem kérhet műveletet:** próba, átnéző, szűk jogú vagy idegen tartalmat olvasó lépés, és ezek al-feladatai.
+- **Leállítás:** `python3 executor/kozvetito.py leallit "<ok>"` (mind) vagy `--terulet github|rendszer|tavoli`; vissza: `indit`; állás: `allapot`. Napló: `~/.local/state/project-s/kozvetito/naplo.jsonl`.
+- **Élő próba 12-24:** `ugyek/sebesseg-sprint/munka/kozv-proba{1,2,3}.sh`; minden terület és a leállító sikeres, a tiltott kérések elutasítva. Telefon még nincs benne.
 
 ## Telefonos értesítések (Web Push)
 
