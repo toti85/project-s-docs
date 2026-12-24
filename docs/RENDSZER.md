@@ -469,17 +469,6 @@ tárol. Mérés: `ugyek/s-pilot/eredmenyek/szandek-meres-20261209.md`, `szandek-
 Hang (12-09): `POST /pilot/hang?szal=…[&hangos=0]` nyers hangtörzzsel (webm/ogg/mp4/wav, ≤ 2 MB) → `hang.atalakit` (ffmpeg,
 `-protocol_whitelist file`) → Whisper → ugyanaz a `Pilot.fordulo` → Piper; a bemenet a felismerés után törlődik; `GET /pilot/hang/<id>`
 csak a saját kulccsal, egyszer, 1 óráig. Mért: ~6,5 s/forduló (ebből a szándékmodell ~4 s).
-**A rendszer gyors felülete (P1, 2026-12-24; élesítés után él):** négy fül: Kezdőlap, Beszélgetés, Munkák, Ügyek (`attekintes.py` → `cc_adat`; csak `rendszer-olvaso`
-tárral, különben 403). Az oldal előbb az eszközön tárolt legutóbbi képet mutatja az idejével, aztán frissít. A tulajdonos `rendszer-iro` táras kulcsával az üzenet a
-`kozpont.py` útján megy: személyes parancs (`parancs.py`, felismerés modell nélkül) → ismert kérdés (`gyorsut.py`) → minden más a Főnök háttérköre
-(`beszelgetes.hatterbe_kuld`). **Ez a kulcs a Főnök teljes jogát adja**: `pilot eszkoz uj toti <név> --tar szemelyes,rendszer-olvaso,rendszer-iro`. Minden más kulcs a
-korábbi úton marad, és a Főnökkel összekötött szálat nem látja. A Főnök-szál a forrás, a Pilot-szálba (`<szál>.kozpont.json` köti össze) onnan kerül át minden sor egyszer.
-A küldés és a körlezárás közös fájlzára (`beszelgetes.szal_zar`) miatt a kör végén érkező üzenet sem marad válasz nélkül. Leállítás: `POST /pilot/leallit`.
-A Pilotból (hang vagy szöveg) root-lépés nem hagyható jóvá, csak a panel `/r` lapján; a Főnök jelölve kapja, ha a szöveg beszédfelismerésből jött. A Pilot megerősítő
-kérdésére írt „igen/nem” nem megy a Főnökhöz: a gomb dönt. A `kerelem_id` a szál naplójában rögzül, ezért ismételt küldés újraindítás után sem fut kétszer.
-Ha a válasz elkészül és az app nincs nyitva, egy tartalom nélküli értesítés megy a szálra mutató hivatkozással (`beszelgetes.pilot_ertesit`, napló: a Főnök-szál
-`naplo/ertesites.jsonl` fájlja). `pilot eszkoz visszavon` után a parancs kiírja a Pilotból indított, még futó munkákat (`--leallit`: le is állítja őket).
-Elfogadás és elutasítás a P2-ben jön. Teszt: `scripts/test_panel_pilot_kozpont.py` (képernyőképek: `PILOT_KEPEK=<mappa>`).
 
 ## 10i. dev_*: gazdaoldali Git-hívások altár-bejárás nélkül (2026-12-07)
 
