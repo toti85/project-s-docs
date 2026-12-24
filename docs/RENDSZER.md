@@ -480,7 +480,17 @@ A Pilotból (hang vagy szöveg) root-lépés nem hagyható jóvá, csak a panel 
 kérdésére írt „igen/nem” nem megy a Főnökhöz: a gomb dönt. A `kerelem_id` a szál naplójában rögzül, ezért ismételt küldés újraindítás után sem fut kétszer.
 Ha a válasz elkészül és az app nincs nyitva, egy tartalom nélküli értesítés megy a szálra mutató hivatkozással (`beszelgetes.pilot_ertesit`, napló: a Főnök-szál
 `naplo/ertesites.jsonl` fájlja). `pilot eszkoz visszavon` után a parancs kiírja a Pilotból indított, még futó munkákat (`--leallit`: le is állítja őket).
-Elfogadás és elutasítás a P2-ben jön. Teszt: `scripts/test_panel_pilot_kozpont.py` (képernyőképek: `PILOT_KEPEK=<mappa>`).
+**Műveletek (P2, 2026-12-24; élesítés után él):** a listákból minden munka kártyája nyílik (`#tetel/<id>`; `GET /pilot/tetel/<id>`, `executor/pilot/muvelet.py`): mit kértél, mi lett
+az eredmény, gépi ellenőrzések, megnyitható eredményfájlok, és hogy mi történik a döntés után. Művelet: elfogadás, elutasítás (indokkal, diktálva is: `POST /pilot/diktal`), leállítás,
+folytatás, új kísérlet; az ügyekben rögzített közvetlen munkáké is (`<ügy>~kozvetlen-…`). A döntést a meglévő függvények írják be: ügyhöz tartozónál `ugy._dontes`, különben
+`cc.vegrehajt`; a naplóban a döntő „toti, Pilot (<eszköz>)”. Útja: `POST /pilot/jegy` (egyszeri, 5 perces, eszközhöz, tételhez, művelethez kötött) → `POST /pilot/muvelet`; mindkettő
+csak a tulajdonos `rendszer-iro` + `rendszer-olvaso` kulcsával. Állapothoz kötés: a kártya `jel` mezőjét (`psx.allapot_jel`, `ugy.feladat_jel`) a beíró függvény a saját zára alatt veti össze
+(`Task.emit(vart_jel=…)`); ha a munka közben továbblépett, semmi nem íródik be (409, a kártya frissül), és ha a kártya háttérben változik, a gombok helyén a „Friss állapot
+megnézve” áll. A döntés helyei állandók: balra a lezáró, jobbra a továbbléptető gomb. Elfogadás, leállítás, folytatás és új kísérlet előtt a szerver mindig második megerősítést
+követel a munka címével és a következménnyel (szólista nem dönt); elutasításnál a kötelező indoklás a második lépés. Olvasó kulcs a munka állapotát látja, a tartalmát nem. Minden
+szöveg a vágás előtt kerül kitakarásra. A panel indulásakor `muvelet.potlas` beírja az ügyiratba azt a Pilot-döntést, amely a leállás miatt kimaradt belőle (`dontes.psx_seq`). Root-lépésre váró feladat a Pilotból nem folytatható, a kártya a `/r` lapra visz. Eredményfájl csak a feladat szabályaiban vagy az ügy
+bejegyzésében megnevezett, a munkakönyvtáron belüli fájl lehet, titokszűréssel. A döntésre váró feladat értesítése tartalom nélküli, és a kártyára visz (`dontes-<id>`).
+Teszt: `scripts/test_panel_pilot_muvelet.py`. A P1 tesztje: `scripts/test_panel_pilot_kozpont.py` (képernyőképek: `PILOT_KEPEK=<mappa>`).
 
 ## 10i. dev_*: gazdaoldali Git-hívások altár-bejárás nélkül (2026-12-07)
 
