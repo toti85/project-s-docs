@@ -469,6 +469,17 @@ tárol. Mérés: `ugyek/s-pilot/eredmenyek/szandek-meres-20261209.md`, `szandek-
 Hang (12-09): `POST /pilot/hang?szal=…[&hangos=0]` nyers hangtörzzsel (webm/ogg/mp4/wav, ≤ 2 MB) → `hang.atalakit` (ffmpeg,
 `-protocol_whitelist file`) → Whisper → ugyanaz a `Pilot.fordulo` → Piper; a bemenet a felismerés után törlődik; `GET /pilot/hang/<id>`
 csak a saját kulccsal, egyszer, 1 óráig. Mért: ~6,5 s/forduló (ebből a szándékmodell ~4 s).
+**A rendszer gyors felülete (P1, 2026-12-24; élesítés után él):** négy fül: Kezdőlap, Beszélgetés, Munkák, Ügyek (`attekintes.py` → `cc_adat`; csak `rendszer-olvaso`
+tárral, különben 403). Az oldal előbb az eszközön tárolt legutóbbi képet mutatja az idejével, aztán frissít. A tulajdonos `rendszer-iro` táras kulcsával az üzenet a
+`kozpont.py` útján megy: személyes parancs (`parancs.py`, felismerés modell nélkül) → ismert kérdés (`gyorsut.py`) → minden más a Főnök háttérköre
+(`beszelgetes.hatterbe_kuld`). **Ez a kulcs a Főnök teljes jogát adja**: `pilot eszkoz uj toti <név> --tar szemelyes,rendszer-olvaso,rendszer-iro`. Minden más kulcs a
+korábbi úton marad, és a Főnökkel összekötött szálat nem látja. A Főnök-szál a forrás, a Pilot-szálba (`<szál>.kozpont.json` köti össze) onnan kerül át minden sor egyszer.
+A küldés és a körlezárás közös fájlzára (`beszelgetes.szal_zar`) miatt a kör végén érkező üzenet sem marad válasz nélkül. Leállítás: `POST /pilot/leallit`.
+A Pilotból (hang vagy szöveg) root-lépés nem hagyható jóvá, csak a panel `/r` lapján; a Főnök jelölve kapja, ha a szöveg beszédfelismerésből jött. A Pilot megerősítő
+kérdésére írt „igen/nem” nem megy a Főnökhöz: a gomb dönt. A `kerelem_id` a szál naplójában rögzül, ezért ismételt küldés újraindítás után sem fut kétszer.
+Ha a válasz elkészül és az app nincs nyitva, egy tartalom nélküli értesítés megy a szálra mutató hivatkozással (`beszelgetes.pilot_ertesit`, napló: a Főnök-szál
+`naplo/ertesites.jsonl` fájlja). `pilot eszkoz visszavon` után a parancs kiírja a Pilotból indított, még futó munkákat (`--leallit`: le is állítja őket).
+Elfogadás és elutasítás a P2-ben jön. Teszt: `scripts/test_panel_pilot_kozpont.py` (képernyőképek: `PILOT_KEPEK=<mappa>`).
 
 ## 10i. dev_*: gazdaoldali Git-hívások altár-bejárás nélkül (2026-12-07)
 
@@ -544,15 +555,13 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
 - **Tanulás a sikerből (2026-12-24):** `scripts/kepesseg_tanulas.py ismetlodik | szemle | keszit <eset.json> --ki <mappa>`. Elfogadott, csak olvasó szkriptből képességjavaslatot
   készít, ha legalább két elfogadott feladat gépi szabálya igazolja, a visszajátszás az elfogadott eredményt adja, és eltérő paraméterrel is működik. A tanult képesség írás és
   kulcs nélküli névtérben fut (`scripts/kepesseg_homokozo.py`); az átvétel külön lépés. Így készült: `bounty-programok` (Immunefi), `mentes-valtozas` (miért nőtt a napi mentés).
-- **Közvetítő (2026-12-24, `a28cfe9a`):** a zárolt végrehajtók GitHub-, rendszer- és távoligép-műveletet kérhetnek kulcs és sudo nélkül, rögzített listából, naplózva,
-  egy paranccsal leállíthatóan: `docs/VEGREHAJTO.md` 19.
 - **Gyors út (2026-12-24, `executor/gyorsut.py`, `00b828e4`):** az egyszerű, csak olvasó kérdésre (flottaadat egy időszakra, egy ügy állapota, a rendszer pillanatképe) a Főnök köre
   modell és psx-feladat nélkül válaszol (élőben 0,3–0,5 mp, flotta kb. 40 mp). A teljes üzenetnek rögzített kérdésmintára kell illeszkednie; minden más, félreérthető vagy író kérés
   a teljes körre megy, hiba esetén is, az addigi eredménnyel. Csak `gyors.olvaso: true` jelölésű képesség futhat. Próbamondatok: `executor/tests/gyorsut_mondatok.json`.
   Kikapcsolás: `~/.local/state/project-s/gyorsut.ki` fájl.
 - **A zár foglalatai (2026-12-24, `b23c4823`):** bwrap-névtér a Landlock előtt: a zárból a docker, a user-systemd és a tmux nem érhető el,
-  a záron kívül is futtatott mappák (pl. `~/.local/bin`) csak olvashatók; három végrehajtóval élőben igazolva. **Maradó rés:** a `/run/screen` (ma üres).
-  A HP laptop hídjának foglalata a zárból elérhető, de ott csak három diagnosztikai művelet fut kulcs nélkül, az általánoshoz a zárból nem olvasható token kell.
+  a záron kívül is futtatott mappák (pl. `~/.local/bin`) csak olvashatók; három végrehajtóval élőben igazolva. **Maradó rések:** a HP laptop
+  hídja (`/run/project-s-hp-dev/control.sock`) a zárból elérhető (a közvetítő távoligép-lépésénél rendezendő), és a `/run/screen` (ma üres).
 - A régi canonical mag (DEV laptop) sorsa; a 09-15-i review kétágú migrációs döntése.
 
 ## 12. Hol mi van (fájltérkép)
