@@ -536,23 +536,9 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
 - Telegram-belépés (toti; kétlépcsős jelszó kell), Drive-bekötés (toti), MCP-próba ChatGPT-ből az új végrehajtókkal.
 - Videótár: TV Tailscale-be léptetése (toti), a <helyi-ip> mesék átmásolása (`smb-belepes`), panel Média oldal +
   „Lejátszás a TV-n”, hardveres átkódolás (a meghajtó 2026-12-03 óta megvan).
-- **Azonnali visszaigazolás és olvasó képességek (2026-12-24):** a panel a küldés után kiírja, hogy az üzenet megérkezett; `kepesseg futtat ugy-allapot --ugy=…`
-  és `kepesseg futtat rendszer-pillanat` modell nélkül adja egy ügy, illetve a rendszer állapotát.
-- **Reggeli lap (2026-12-24, `scripts/reggeli_lap.py`):** naponta 06:45-től (Europe/Budapest) árfolyam, szerver, mentések, éjszakai fejlesztések, totira váró tételek;
-  panel: `/reggeli`. Az ügygazda köre készíti, biztosíték a `project-s-reggeli.timer`. Elavult vagy hiányzó adatnál szám helyett ezt írja. Az értesítésben tartalom nincs.
-- **Napi igazolás (`project-s-igazolas.service`):** a mentés épségét és az 5000 MB-os riasztási határt nézi; a 300 MB-os mérföldkő csak a `sikeres_nap` mezőbe számít.
-- **Tanulás a sikerből (2026-12-24):** `scripts/kepesseg_tanulas.py ismetlodik | szemle | keszit <eset.json> --ki <mappa>`. Elfogadott, csak olvasó szkriptből képességjavaslatot
-  készít, ha legalább két elfogadott feladat gépi szabálya igazolja, a visszajátszás az elfogadott eredményt adja, és eltérő paraméterrel is működik. A tanult képesség írás és
-  kulcs nélküli névtérben fut (`scripts/kepesseg_homokozo.py`); az átvétel külön lépés. Így készült: `bounty-programok` (Immunefi), `mentes-valtozas` (miért nőtt a napi mentés).
-- **Közvetítő (2026-12-24, `a28cfe9a`):** a zárolt végrehajtók GitHub-, rendszer- és távoligép-műveletet kérhetnek kulcs és sudo nélkül, rögzített listából, naplózva,
-  egy paranccsal leállíthatóan: `docs/VEGREHAJTO.md` 19.
-- **Gyors út (2026-12-24, `executor/gyorsut.py`, `00b828e4`):** az egyszerű, csak olvasó kérdésre (flottaadat egy időszakra, egy ügy állapota, a rendszer pillanatképe) a Főnök köre
-  modell és psx-feladat nélkül válaszol (élőben 0,3–0,5 mp, flotta kb. 40 mp). A teljes üzenetnek rögzített kérdésmintára kell illeszkednie; minden más, félreérthető vagy író kérés
-  a teljes körre megy, hiba esetén is, az addigi eredménnyel. Csak `gyors.olvaso: true` jelölésű képesség futhat. Próbamondatok: `executor/tests/gyorsut_mondatok.json`.
-  Kikapcsolás: `~/.local/state/project-s/gyorsut.ki` fájl.
 - **A zár foglalatai (2026-12-24, `b23c4823`):** bwrap-névtér a Landlock előtt: a zárból a docker, a user-systemd és a tmux nem érhető el,
-  a záron kívül is futtatott mappák (pl. `~/.local/bin`) csak olvashatók; három végrehajtóval élőben igazolva. **Maradó rés:** a `/run/screen` (ma üres).
-  A HP laptop hídjának foglalata a zárból elérhető, de ott csak három diagnosztikai művelet fut kulcs nélkül, az általánoshoz a zárból nem olvasható token kell.
+  a záron kívül is futtatott mappák (pl. `~/.local/bin`) csak olvashatók; három végrehajtóval élőben igazolva. **Maradó rések:** a HP laptop
+  hídja (`/run/project-s-hp-dev/control.sock`) a zárból elérhető (a közvetítő távoligép-lépésénél rendezendő), és a `/run/screen` (ma üres).
 - A régi canonical mag (DEV laptop) sorsa; a 09-15-i review kétágú migrációs döntése.
 
 ## 12. Hol mi van (fájltérkép)

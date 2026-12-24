@@ -37,7 +37,7 @@ sbrowser recept wikipedia-kereses --param szo=Budapest [--profil nev]
 - **Recept:** `scripts/receptek/bongeszo/<név>.json`, `{{param}}` helyőrzőkkel; ismétlődő lekérdezés így modell nélkül fut. Hitelesítő adat nem kerülhet bele.
 - **UKRGPS-flotta (toti engedélye: 2026-12-23, csak olvasás).** Járműadat-kérésnél ezt futtasd, ne kattintgass lépésenként; a `flotta` profil a receptben van:
   ```sh
-  sbrowser recept ukrgps-flotta --param "tol=2026 December 01 00:00" --param "ig=2026 December 23 23:59"          # mindhárom jármű, kb. 36 mp
+  sbrowser recept ukrgps-flotta --param "tol=2026 December 01 00:00" --param "ig=2026 December 23 23:59"          # mindhárom jármű, kb. 45 mp
   sbrowser recept ukrgps-riport --param sablon=test --param jarmu=ВАРГА --param "tol=…" --param "ig=…"            # egy jármű (ВАРГА, ДИДА)
   sbrowser recept ukrgps-tankolas --param sablon=test --param jarmu=ВАРГА --param "tol=…" --param "ig=…"          # + napi tankolások
   ```

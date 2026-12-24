@@ -27,17 +27,8 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
 - **Zár-csomag ÉLES** (`b23c4823`, címke `elo-20261224-061334`, visszaállítás `elozo-20261224-061334`): a docker-, user-systemd- és tmux-kerülőút zárva; claude, codewhale és
   or-olcso végrehajtóval élőben igazolva. A 3. kör egy DeepSeek-elutasítását (csak tesztüzenet) toti hagyta jóvá 12-24-én. Mellékhatása: `~/.local/bin` és a többi futtatott
   mappa a zárból csak olvasható. Maradó rés: a HP laptop hídja (`docs/RENDSZER.md`, „A zár foglalatai”).
-- **Gyors út ÉLES a Főnöknél is** (`00b828e4`, kapun, GLM + DeepSeek 0 HIBA; visszaállítás `elozo-20261224-091236`; panel-rész: `elozo-kozvetlen-gyors-elso-20261224`). Élő próba:
-  rendszerállapot 0,45 mp, ügyállapot 0,25 mp. Kikapcsolás: `~/.local/state/project-s/gyorsut.ki`. Nyitott megjegyzés: a közben érkező üzenetek láncának nincs időkorlátja.
-- **S Pilot = a teljes rendszer gyors felülete (toti, 12-24 délután; ELSŐ IRÁNY):** előbb csak totié, teljesre. Terv: `ugyek/s-pilot/eredmenyek/pilot-kozpont-terv-20261224.md`; klón
-  `~/project-s-dev/pilot-kozpont`. A szerepcsomag (`nap-pilot-szerep`, `7bdbfe35`) félretéve: a főnök és Katya később, nagyjából mindent láthatnak.
-- **Megbízhatóság és reggeli lap ÉLES** (`fb9d78ae`, visszaállítás `elozo-kozvetlen-megbizhatosag-20261224`): az igazolás-szolgáltatás és a `test_ugy_commit` ingadozása javítva;
-  az első lap 12-25 06:45-kor esedékes – **ellenőrizendő**. Toti dönthet a 300 MB-os mentési mérföldkő emeléséről (`szabalyzat.json`).
-- **Tanulás a sikerből ÉLES** (visszaállítás `elozo-kozvetlen-tanulas-20261224`): `scripts/kepesseg_tanulas.py`, két tanult képességgel; az esetet ma kézzel kell megírni.
-- **UKRGPS-lekérés** 42 → 36 mp (`elozo-kozvetlen-ukrgps-20261224`); a 30 mp ezen a lépéssoron nem érhető el, a többi az UKRGPS szerverének ideje.
-- **Közvetítő ÉLES** (`a28cfe9a`, visszaállítás `elozo-20261224-124610`): GitHub, rendszer (sudo), távoli gépek; mind élőben kipróbálva `or-olcso`-val, a leállító is. Leírás:
-  `docs/VEGREHAJTO.md` 19. A CodeWhale-ből a kérés még nem megy el (elveszti a környezeti változót): javítás az ág `kozvetito-koveto`-n, kapura megy. Hátra: telefon (toti átadása kell).
-- **OpenRouter-egyenleg elfogyott (12-24 07:54 UTC, 0,02 USD):** az olcsó végrehajtók és az átnézők 402-vel állnak, amíg toti nem tölt fel.
+- **Közvetítő** (toti engedélyezte 12-23-án: sudo, GitHub, telefon, távoli gépek kulcs nélkül; kapus): a GitHub-rész kész (ág `kozvetito-github`, az élő zárra átültetve), átnézés következik.
+  Sorrend: GitHub → sudo → távoli gépek → telefon, mindegyik csak az előző éles próbája után. OVH és előzmény-átírás tiltva.
 - Copilot: a havi kerete elfogyott; a folyamata a teljes `GH_TOKEN`-t kapja, szűk jogú külön token kell (toti lépése).
 
 ## Korábban (2026-12-23 14:25 UTC) – SEBESSÉGSPRINT ÉS ÜGYGAZDA-JAVÍTÁS ÉLESÍTVE
