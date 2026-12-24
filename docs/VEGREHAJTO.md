@@ -440,6 +440,11 @@ Ok (toti): az olcsó végrehajtók egyedül gyakran nem fejeztek be semmit. Mér
 - **Leállítás:** `python3 executor/kozvetito.py leallit "<ok>"` (mind) vagy `--terulet github|rendszer|tavoli`; vissza: `indit`; állás: `allapot`. Napló: `~/.local/state/project-s/kozvetito/naplo.jsonl`.
 - **Élő próba 12-24:** `ugyek/sebesseg-sprint/munka/kozv-proba{1,2,3}.sh`; minden terület és a leállító sikeres, a tiltott kérések elutasítva. Telefon még nincs benne.
 
+## 20. Edzőterem: az olcsó végrehajtók mérése (2026-12-24)
+- `python3 scripts/edzoterem.py indit <név> [--vegrehajto …] [--mind] [--max-usd …]`, összevetés: `tabla <név…>`. 23 zárt feladat (4 félretett), a várt eredmény a zárból nem olvasható,
+  külön psx-példány (`labor/edzo`); 5 USD egyenleg alatt fizetős futás nem indul. Feladat módosítása után: `EDZO_MAGOK=5 python3 scripts/test_edzoterem.py`.
+- Mérés 12-24: claude (Sonnet) 23/23, `or-olcso` 43/46, `codewhale` 19/23; összesen 0,96 USD. Fő bukási okok: egy lassú válasz után feladás; a leírás egy szabályának kihagyása.
+
 ## Telefonos értesítések (Web Push)
 
 A tailnet HTTPS-címéről telepített Android panel PWA-ban az **Értesítések bekapcsolása**
