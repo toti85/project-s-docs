@@ -36,9 +36,7 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
   **P2** (teendők koppintásra) készül: `~/project-s-dev/pilot-p2`. A szerepcsomag (`nap-pilot-szerep`, `7bdbfe35`) félretéve: a főnök és Katya később, nagyjából mindent láthatnak.
 - **Saját erős modell: mérve, bekötve kikapcsolva** (visszaállítás `elozo-kozvetlen-sajat-modell-20261224`): Qwen4-35B-A3B CPU-n, ingyen, internet nélkül; 17/21 feladat (a mai 4B: 6/21), feladatonként
   1–11 perc. Tartalék végrehajtónak jó, kapus átnézőnek nem. Indítás kézzel: `systemctl --user start project-s-sajat-modell`; psx-adapter még nincs (kritikus kapu). Leírás: `docs/VEGREHAJTO.md` vége.
-- **Fut még:** edzőterem (mérőeszköz ÉLES: `docs/VEGREHAJTO.md` 20.); a végrehajtók javítása (klón `nap-edzo`, ág `edzo-kapu`) a kapun; a végrehajtó-javítás a saját modell bekötésével együtt (`5de45099`).
-- **S Pilot P2 ÉLES** (`f413a694`, 22:42 UTC): elfogadás, elutasítás, leállítás, új kísérlet a telefonról; élő próba hátravan. Következő: P3 (napi használat, telefon-átadás a Pilotból).
-- **Telefon-átadás javítva** (`c9e63479`): a panel a legutóbb regisztrált, néma telefont vette aktívnak. Újraindítás után a Redmin a Shizuku leáll, és az akadálymentesítés kikapcsolhat: ADB-porttal állítható vissza.
+- **Fut még:** edzőterem (mérőeszköz ÉLES: `docs/VEGREHAJTO.md` 20.); a végrehajtók javítása (klón `nap-edzo`, ág `edzo-kapu`) a kapun; S Pilot P2 (`~/project-s-dev/pilot-p2`): előátnézés 4 HIBÁJA javítás alatt.
 - **toti-server hálózata 100 Mbit/s-on kapcsolódik** (`eno1`, mérve 12-24): kábel vagy switch/router-port nézendő meg.
 - **Megbízhatóság és reggeli lap ÉLES** (`fb9d78ae`, visszaállítás `elozo-kozvetlen-megbizhatosag-20261224`): az igazolás-szolgáltatás és a `test_ugy_commit` ingadozása javítva;
   az első lap 12-25 06:45-kor esedékes – **ellenőrizendő**. Toti dönthet a 300 MB-os mentési mérföldkő emeléséről (`szabalyzat.json`).
