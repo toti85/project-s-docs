@@ -27,8 +27,16 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
 - **Zár-csomag ÉLES** (`b23c4823`, címke `elo-20261224-061334`, visszaállítás `elozo-20261224-061334`): a docker-, user-systemd- és tmux-kerülőút zárva; claude, codewhale és
   or-olcso végrehajtóval élőben igazolva. A 3. kör egy DeepSeek-elutasítását (csak tesztüzenet) toti hagyta jóvá 12-24-én. Mellékhatása: `~/.local/bin` és a többi futtatott
   mappa a zárból csak olvasható. Maradó rés: a HP laptop hídja (`docs/RENDSZER.md`, „A zár foglalatai”).
-- **Közvetítő** (toti engedélyezte 12-23-án: sudo, GitHub, telefon, távoli gépek kulcs nélkül; kapus): a GitHub-rész kész (ág `kozvetito-github`, az élő zárra átültetve), átnézés következik.
-  Sorrend: GitHub → sudo → távoli gépek → telefon, mindegyik csak az előző éles próbája után. OVH és előzmény-átírás tiltva.
+- **Gyors út:** ÉLES (gyors úton, `0e50b143`, visszaállítás `elozo-kozvetlen-gyors-elso-20261224`): a panel küldés után rögtön visszaigazol; új olvasó képességek: `ugy-allapot`,
+  `rendszer-pillanat` (0,2–0,6 mp). A Főnök-magba kötött rész (`executor/gyorsut.py`, ág `nap-gyorsut`) kapura vagy toti „mehet a gyors út” szavára vár.
+- **S Pilot szerepek:** ág `nap-pilot-szerep` (`9d690521`): jegyzék, adatkörök, párosítás, kezelőparancs, személyzár; próbaadaton 0 illetéktelen hozzáférés; kapus, szerep nincs kiosztva.
+- **Megbízhatóság és reggeli lap ÉLES** (`fb9d78ae`, visszaállítás `elozo-kozvetlen-megbizhatosag-20261224`): az igazolás-szolgáltatás és a `test_ugy_commit` ingadozása javítva;
+  az első lap 12-25 06:45-kor esedékes – **ellenőrizendő**. Toti dönthet a 300 MB-os mentési mérföldkő emeléséről (`szabalyzat.json`).
+- **UKRGPS-lekérés** 42 → 36 mp (`elozo-kozvetlen-ukrgps-20261224`); a 30 mp ezen a lépéssoron nem érhető el, a többi az UKRGPS szerverének ideje.
+- **Közvetítő** (toti engedélyezte 12-23-án; kapus, területenként): **GitHub** `kozvetito-github` `1ec814f2` – DeepSeek elfogadta (`t20261224-073611-a91859`), a GLM-pár az
+  egyenleg miatt megállt; **sudo** `kozvetito-sudo` `0325cd61` és **távoli gépek** `kozvetito-tavoli` (egymásra épülő ágak): teljes tesztsor zöld, átnézésre várnak. Telefon: toti átadása kell.
+  Átnézőpár indítása GLM + DeepSeekkel: `kerelem.atnezes_inditas(…, kizar={"google","nvidia","openai"})`. OVH és előzmény-átírás tiltva.
+- **OpenRouter-egyenleg elfogyott (12-24 07:54 UTC, 0,02 USD):** az olcsó végrehajtók és az átnézők 402-vel állnak, amíg toti nem tölt fel.
 - Copilot: a havi kerete elfogyott; a folyamata a teljes `GH_TOKEN`-t kapja, szűk jogú külön token kell (toti lépése).
 
 ## Korábban (2026-12-23 14:25 UTC) – SEBESSÉGSPRINT ÉS ÜGYGAZDA-JAVÍTÁS ÉLESÍTVE
