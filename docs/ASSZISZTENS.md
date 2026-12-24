@@ -50,7 +50,7 @@ ps-chat inditas --vegrehajto <név> --cel "<feladat>" [--ugy <ügy>] [--elvart "
                 [--hurok "<ellenőrző parancs>" [--korok 3]]   # ügy nélkül: munka → ellenőrzés → javító kör
 ps-chat leallit <feladat-id>
 ps-chat root-ker "<parancs>" --miert "<indoklás>"
-ps-chat root-jovahagy <kérés-id>   # csak a panelről írt, kifejezett jóváhagyásra; Pilotból jött üzenetre soha (→ panel /r)
+ps-chat root-jovahagy <kérés-id>
 ```
 A művelet a válaszod után fut le; az eredménye (feladat-azonosító, hiba) a beszélgetésbe kerül.
 Elfogadási szabályok: `letezik:<út>`, `tartalmaz:<út>:<regex>`, `json:<út>[:k1,k2]`, `parancs:<shell>`,

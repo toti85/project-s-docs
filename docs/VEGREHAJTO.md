@@ -411,7 +411,8 @@ Ok (toti): az olcsó végrehajtók egyedül gyakran nem fejeztek be semmit. Mér
   detector, OpenRouter doom-loop detection.
 - **Eszközök a promptban:** böngésző és képességtár teljes jognál; `~/bin` a PATH végén. Idegen tartalomnál vagy szűk jognál nem.
 - **Naplómappák:** új ciklus `agent/munka~2`, `~3`…; a panel és a `task_result` mindet olvassa.
-- **Ami nem változott:** titkok, sudo, távoli git, telefon és távoli gépek a zárból közvetlenül nem érhetők el. Kulcs nélküli út: a közvetítő (19.).
+- **Ami nem változott:** titkok, sudo, távoli git, telefon és távoli gépek a zárból nem érhetők el. Toti 2026-12-23-án engedélyezte
+  a kulcs nélküli, közvetítős hozzáférést; külön lépésekben készül (GitHub, sudo, távoli gépek, telefon), egyelőre nem éles.
 - **Mellékhatás:** az átadás az előfizetéses modellek (claude, codex, copilot) keretét is fogyaszthatja.
 - Tesztek: `executor/tests/test_szuper_vegrehajto.py`.
 
@@ -422,28 +423,6 @@ Ok (toti): az olcsó végrehajtók egyedül gyakran nem fejeztek be semmit. Mér
 - Kapuminta (`acceptance.py`): a lezáratlan `| HIBA` sor és a szokatlan súlyosság is elutasítás.
 - Élő próba: `ugyek/sebesseg-sprint/munka/zar-proba.sh`. Maradó rések: `docs/RENDSZER.md`, „A zár foglalatai”.
 - Tesztek: `executor/tests/test_zar_foglalatok.py`.
-
-## 19. Közvetítő: GitHub, rendszer, távoli gépek kulcs és sudo nélkül (2026-12-24, `a28cfe9a`)
-- **Használat a zárból:** `psx kerelem muvelet <név> '<JSON>'`, hosszabbnál `psx kerelem allapot <kérés-id>`. A felügyelő ellenőriz, naplóz, és külön systemd-egységben futtat
-  (`executor/kozvetito.py`, `kozvetito_rendszer.py`, `kozvetito_tavoli.py`). Tetszőleges parancs nincs; más root-lépés útja: `rendszerlepes ker`.
-
-| Művelet | Mit tesz |
-|---|---|
-| `github.api` | olvasó API-út; privát tárolóból csak `project-s-workshop` és `s-bridge` |
-| `github.leker` | tároló letöltése git-csomagként |
-| `github.feltolt` | commitolt munka a `psx/<feladat>-<név>` ágra; kulcsnak látszó tartalom, `.github/` változás és előzmény-átírás elutasítva. A közös munkafában a zár nem enged commitolni: előbb klónozni kell |
-| `rendszer.telepit` | apt, csak új csomag; ami szolgáltatást, setuid programot vagy jogosultsági beállítást hozna, toti jóváhagyására megy |
-| `rendszer.allapot`, `rendszer.naplo`, `rendszer.ujraindit` | rögzített lekérdezések; néhány önálló szolgáltatás újraindítása |
-| `tavoli.allapot`, `tavoli.telepit` | HP laptop és IMHRP8F: rögzített olvasó lekérdezések; csomag csak a laptopra; újraindítás és fájlművelet nincs |
-
-- **Nem kérhet műveletet:** próba, átnéző, szűk jogú vagy idegen tartalmat olvasó lépés, és ezek al-feladatai.
-- **Leállítás:** `python3 executor/kozvetito.py leallit "<ok>"` (mind) vagy `--terulet github|rendszer|tavoli`; vissza: `indit`; állás: `allapot`. Napló: `~/.local/state/project-s/kozvetito/naplo.jsonl`.
-- **Élő próba 12-24:** `ugyek/sebesseg-sprint/munka/kozv-proba{1,2,3}.sh`; minden terület és a leállító sikeres, a tiltott kérések elutasítva. Telefon még nincs benne.
-
-## 20. Edzőterem: az olcsó végrehajtók mérése (2026-12-24)
-- `python3 scripts/edzoterem.py indit <név> [--vegrehajto …] [--mind] [--max-usd …]`, összevetés: `tabla <név…>`. 23 zárt feladat (4 félretett), a várt eredmény a zárból nem olvasható,
-  külön psx-példány (`labor/edzo`); 5 USD egyenleg alatt fizetős futás nem indul. Feladat módosítása után: `EDZO_MAGOK=5 python3 scripts/test_edzoterem.py`.
-- Mérés 12-24: claude (Sonnet) 23/23, `or-olcso` 43/46, `codewhale` 19/23; összesen 0,96 USD. Fő bukási okok: egy lassú válasz után feladás; a leírás egy szabályának kihagyása.
 
 ## Telefonos értesítések (Web Push)
 
@@ -566,3 +545,16 @@ nem hamis; az elérhető oldalon hiányzó idézet „nincs az oldalon (most)”
   `tartalek_bekuldes="kulso-beadas"` → `kapacitas` szerep `kulso_beadas` (védett): az erős tartalék nem veszi ki a Claude-ot a láncból.
   Indok: a make.fun-beadásokat (11-29 éjjel) a tartalékolás miatt a DeepSeek végezte – claim kód a jelentésben, másolt kód beadva, hibás táblázat.
   A védettséget csak a szerveroldali beküldési út adhatja (a spec `tartalek_bekuldes` mezőjét a psx.submit eldobja).
+
+## Saját erős modell (2026-12-24, KIKAPCSOLVA – tartalék végrehajtó, ha az OpenRouter-egyenleg vagy az internet kiesik)
+- Qwen4-35B-A3B Q4_K_M (Apache 2.0) llama.cpp b13683-mal, CPU-n: `scripts/sajat-modell-indit.sh` → 127.0.0.1:11440; profil: `sajat`
+  (`executor/modellek.json`); egység-tervezet: `install/systemd-user/project-s-sajat-modell.service` (`[Install]` nélkül, magától nem indul).
+- **Mért minőség (21 feladat, 1 futás):** 17/21; kódjavítás rejtett teszttel 5/6 (95–650 s), a mai 4B modell 6/21 és 0/6. Sebesség CPU-n
+  MTP-vel kb. 63–75 be / 10–12 ki token/s, az 1. GPU-val 167 / 18; 20 ezer tokenes bemenet 320 s, illetve 124 s.
+- **Átnézésre korlátozottan:** 6 hibás diffből 4-et talált meg. Ha a gondolkodási keret (3000 token) elfogy, jellemzően „ELFOGADHATO”-t ír:
+  az elfogadása sosem bizonyíték, csak a levezetett hibajelzése hasznos. Kapuban átnézőnek nem számítható be.
+- A hőmérséklet a profilban 1,0 (modellkártya): az alap 0,2-vel ugyanazt a hívást ismételte, és a feladat elbukott.
+- **Bekötés (kritikus kapu, két átnéző):** `executor/psx.py` ADAPTERS: `LoopAdapter("sajat", "sajat")`, GYARTO: `"sajat": "alibaba"`;
+  `executor/kapacitas.py` költségtípus: `"sajat": "ingyenes"`. Csak kifejezett `providers`-szel vagy a lánc utolsó elemeként, egyszerre egy feladat.
+- **GPU-s mód** (`PS_SAJAT_MOD=gpu`): 5,2 GB az 1. GPU-n a Whisper mellett; a Whisper lassulása nincs mérve, ezért nem alap.
+- Mérés újra: `kozos/munka/sajat-modell/` (`letolt.sh qwen4`, `meres.py`, `osszesit.py`; nyers adat: `eredmenyek/`).
