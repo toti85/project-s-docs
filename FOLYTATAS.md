@@ -14,6 +14,7 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
 > **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
 
 ## ⏭️ HOL TARTUNK (2026-12-24 06:30 UTC) – ZÁR-CSOMAG ÉLES, KÖZVETÍTŐ KÉSZÜL
+- **Webkamera használható** (12-24, toti kérése): `kamera kep` / `kamera klip 5` – a HP laptop kamerája a szerverről, képek a `~/kamera-kepek/`-ben (`docs/RENDSZER.md`).
 - **FUT: fejlesztési nap 12-25 reggelig** (toti kérése, Claude Code egyedül), négy szál külön klónban: `ugyek/sebesseg-sprint/eredmenyek/fejlesztesi-nap-terv-20261224.md`.
   Klónok: `~/project-s-dev/{kozvetito-github,nap-gyorsut,nap-pilot-szerep,nap-megbizhatosag}`.
 - **Nagy mentés** (toti kérése, gyors úton, visszaállítás: `elozo-kozvetlen-mentes-nagy-20261223`): szerda és szombat 22:40 UTC, `scripts/mentes-nagy.sh`, a napi mentésből
@@ -29,16 +30,19 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
   mappa a zárból csak olvasható. Maradó rés: a HP laptop hídja (`docs/RENDSZER.md`, „A zár foglalatai”).
 - **Gyors út ÉLES a Főnöknél is** (`00b828e4`, kapun, GLM + DeepSeek 0 HIBA; visszaállítás `elozo-20261224-091236`; panel-rész: `elozo-kozvetlen-gyors-elso-20261224`). Élő próba:
   rendszerállapot 0,45 mp, ügyállapot 0,25 mp. Kikapcsolás: `~/.local/state/project-s/gyorsut.ki`. Nyitott megjegyzés: a közben érkező üzenetek láncának nincs időkorlátja.
-- **S Pilot = a teljes rendszer gyors felülete (toti, 12-24 délután; ELSŐ IRÁNY):** előbb csak totié, teljesre. Terv: `ugyek/s-pilot/eredmenyek/pilot-kozpont-terv-20261224.md`; klón
-  `~/project-s-dev/pilot-kozpont`. A szerepcsomag (`nap-pilot-szerep`, `7bdbfe35`) félretéve: a főnök és Katya később, nagyjából mindent láthatnak.
+- **S Pilot = a teljes rendszer gyors felülete (toti, 12-24; ELSŐ IRÁNY). P1 ÉLES** (`4c5cd0ca`, visszaállítás `elozo-20261224-171115`): Kezdőlap, Beszélgetés (gyors út + Főnök), Munkák, Ügyek;
+  `https://<tailnet-gép>:8443/pilot`. Élő próba ideiglenes kulccsal: lapok 0,1–0,6 mp, ismert kérdés 0,9 mp, nyugta 0,04 mp, Főnök-válasz 11 mp; telefonon még nem. Totinak új kulcs
+  kell a Főnökhöz: `pilot eszkoz uj toti <név> --tar szemelyes,rendszer-olvaso,rendszer-iro` (ő adja ki, a kulcs egyszer látszik). Terv: `ugyek/s-pilot/eredmenyek/pilot-kozpont-terv-20261224.md`.
+  **P2** (teendők koppintásra) készül: `~/project-s-dev/pilot-p2`. A szerepcsomag (`nap-pilot-szerep`, `7bdbfe35`) félretéve: a főnök és Katya később, nagyjából mindent láthatnak.
+- **Fut még:** saját erős helyi modell mérése (`nap-sajat-modell`, `~/work/sajat-modell`), edzőterem (mérőeszköz ÉLES: `docs/VEGREHAJTO.md` 20.); a végrehajtók javítása (klón `nap-edzo`, ág `edzo-kapu`) a kapun: lassú válasz nem ejti ki az egyetlen modellt, önellenőrzés lezárás előtt.
 - **Megbízhatóság és reggeli lap ÉLES** (`fb9d78ae`, visszaállítás `elozo-kozvetlen-megbizhatosag-20261224`): az igazolás-szolgáltatás és a `test_ugy_commit` ingadozása javítva;
   az első lap 12-25 06:45-kor esedékes – **ellenőrizendő**. Toti dönthet a 300 MB-os mentési mérföldkő emeléséről (`szabalyzat.json`).
 - **Tanulás a sikerből ÉLES** (visszaállítás `elozo-kozvetlen-tanulas-20261224`): `scripts/kepesseg_tanulas.py`, két tanult képességgel; az esetet ma kézzel kell megírni.
 - **UKRGPS-lekérés** 42 → 36 mp (`elozo-kozvetlen-ukrgps-20261224`); a 30 mp ezen a lépéssoron nem érhető el, a többi az UKRGPS szerverének ideje.
-- **Közvetítő** (toti engedélyezte 12-23-án; kapus): GitHub + sudo + távoli gépek **egy csomagban**, ág `kozvetito-tavoli` (`~/project-s-dev/kozvetito-tavoli`, `239f6a6d`), teljes
-  tesztsor zöld; előátnézés 4 HIBÁJA javítva. A korábbi külön GitHub-ág (`1ec814f2`) elavult, NE élesedjen (a 2. átnéző is kérhetett volna műveletet).
-  Teendő feltöltés után: `kerelem.atnezes_inditas(…, kizar={"google","nvidia","openai"})` → **élesítés ELŐTT** `kozvetito.py leallit "még nem próbált" --terulet rendszer` és `--terulet tavoli`
-  → GitHub éles próba → `indit --terulet rendszer` → próba → `tavoli`. Telefon: toti átadása kell. OVH és előzmény-átírás tiltva.
+- **S Emlékezet ÉLES** (visszaállítás `elozo-kozvetlen-emlekezet-20261224`): **építés és döntés előtt először `emlekezet keres "<kérdés>"`**, utána git log és RENDSZER.md. Javasolt következő:
+  az `ugy inditas` promptja is ezt használja a régi `tapasztalat.keres` helyett.
+- **Közvetítő ÉLES** (`a28cfe9a`, visszaállítás `elozo-20261224-124610`): GitHub, rendszer (sudo), távoli gépek; mind élőben kipróbálva `or-olcso`-val, a leállító is. Leírás:
+  `docs/VEGREHAJTO.md` 19. A CodeWhale-ből is megy a kérés (`3d3e6869`, 13:53 UTC; élő próbája hátravan). Hátra: telefon (toti átadása kell).
 - **OpenRouter-egyenleg elfogyott (12-24 07:54 UTC, 0,02 USD):** az olcsó végrehajtók és az átnézők 402-vel állnak, amíg toti nem tölt fel.
 - Copilot: a havi kerete elfogyott; a folyamata a teljes `GH_TOKEN`-t kapja, szűk jogú külön token kell (toti lépése).
 

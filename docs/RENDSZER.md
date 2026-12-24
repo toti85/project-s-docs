@@ -364,6 +364,7 @@ Alapelvek:
   `project-s-docs-tukor.timer` szándékosan kikapcsolt (az MCP start/stop vezérli). Titokgyanúnál nem pushol: `tukor_hiba` a
   naplóban + naponta egy push-értesítés (12-21 óta; előtte 12-16–12-21 egy README-sor (jelszófájl útvonala kettősponttal) csendben blokkolta).
 - **HP laptop (hp-dev):** távoli gép a szerverről (`~/bin/hp`, kulcs a szerveren); a végrehajtók három diagnosztikai műveletet, a főnök (tokennel) általános parancsot és teljes sudo-t futtathat a laptopon a hídon át (naplózott, időkorlátos; részletek és a széles hozzáférés dokumentációja: `docs/HP-DEV-HOZZAFERES.md`)
+- **Webkamera (HP laptop, 2026-12-24, toti kérése):** `kamera allapot | kep [fájl] | klip [mp] [fájl]` (`scripts/kamera.sh`, `~/bin/kamera`) – a laptop HP HD Camera-ja (`/dev/video0`, MJPG 1280×720) a `~/bin/hp` kapcsolaton; a felvétel a szerver `~/kamera-kepek/` mappájába kerül (repón kívül), foglalt kameránál (videóhívás) nem vesz fel. **Sober (Roblox):** a kamerát PipeWire-en kéri; beállítva `flatpak override --user --filesystem=xdg-run/pipewire-0 org.vinegarhq.Sober` (a portál kameraengedélye már „yes”), a homokozóból a `pipewiresrc` képet kap; a Sober újraindítása után él. A játékbeli kamerához a Roblox-fiók kamerabeállítása (életkor-ellenőrzés) is kell. A laptopon `v4l-utils` + `ffmpeg` telepítve. A felvétel alatt világít a kameralámpa; a laptopot más is használja, ezért csak kérésre.
   (`/usr/local/lib/project-s/hp_dev.py`); részletek, beállítások, mérések: `docs/HP-DEV-HOZZAFERES.md`.
 - **Képességtár (2026-11-24):** `scripts/kepesseg.py lista | keres | mutat | futtat | tesztel | javasol`; képesség =
   `scripts/kepessegtar/<név>/` (`kepesseg.json` leíró, `fut.py` → JSON, `test_fut.py` unittest). Többek közt: `benchmark-eset-igazolas`,
@@ -469,6 +470,17 @@ tárol. Mérés: `ugyek/s-pilot/eredmenyek/szandek-meres-20261209.md`, `szandek-
 Hang (12-09): `POST /pilot/hang?szal=…[&hangos=0]` nyers hangtörzzsel (webm/ogg/mp4/wav, ≤ 2 MB) → `hang.atalakit` (ffmpeg,
 `-protocol_whitelist file`) → Whisper → ugyanaz a `Pilot.fordulo` → Piper; a bemenet a felismerés után törlődik; `GET /pilot/hang/<id>`
 csak a saját kulccsal, egyszer, 1 óráig. Mért: ~6,5 s/forduló (ebből a szándékmodell ~4 s).
+**A rendszer gyors felülete (P1, 2026-12-24; élesítés után él):** négy fül: Kezdőlap, Beszélgetés, Munkák, Ügyek (`attekintes.py` → `cc_adat`; csak `rendszer-olvaso`
+tárral, különben 403). Az oldal előbb az eszközön tárolt legutóbbi képet mutatja az idejével, aztán frissít. A tulajdonos `rendszer-iro` táras kulcsával az üzenet a
+`kozpont.py` útján megy: személyes parancs (`parancs.py`, felismerés modell nélkül) → ismert kérdés (`gyorsut.py`) → minden más a Főnök háttérköre
+(`beszelgetes.hatterbe_kuld`). **Ez a kulcs a Főnök teljes jogát adja**: `pilot eszkoz uj toti <név> --tar szemelyes,rendszer-olvaso,rendszer-iro`. Minden más kulcs a
+korábbi úton marad, és a Főnökkel összekötött szálat nem látja. A Főnök-szál a forrás, a Pilot-szálba (`<szál>.kozpont.json` köti össze) onnan kerül át minden sor egyszer.
+A küldés és a körlezárás közös fájlzára (`beszelgetes.szal_zar`) miatt a kör végén érkező üzenet sem marad válasz nélkül. Leállítás: `POST /pilot/leallit`.
+A Pilotból (hang vagy szöveg) root-lépés nem hagyható jóvá, csak a panel `/r` lapján; a Főnök jelölve kapja, ha a szöveg beszédfelismerésből jött. A Pilot megerősítő
+kérdésére írt „igen/nem” nem megy a Főnökhöz: a gomb dönt. A `kerelem_id` a szál naplójában rögzül, ezért ismételt küldés újraindítás után sem fut kétszer.
+Ha a válasz elkészül és az app nincs nyitva, egy tartalom nélküli értesítés megy a szálra mutató hivatkozással (`beszelgetes.pilot_ertesit`, napló: a Főnök-szál
+`naplo/ertesites.jsonl` fájlja). `pilot eszkoz visszavon` után a parancs kiírja a Pilotból indított, még futó munkákat (`--leallit`: le is állítja őket).
+Elfogadás és elutasítás a P2-ben jön. Teszt: `scripts/test_panel_pilot_kozpont.py` (képernyőképek: `PILOT_KEPEK=<mappa>`).
 
 ## 10i. dev_*: gazdaoldali Git-hívások altár-bejárás nélkül (2026-12-07)
 
@@ -544,13 +556,19 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
 - **Tanulás a sikerből (2026-12-24):** `scripts/kepesseg_tanulas.py ismetlodik | szemle | keszit <eset.json> --ki <mappa>`. Elfogadott, csak olvasó szkriptből képességjavaslatot
   készít, ha legalább két elfogadott feladat gépi szabálya igazolja, a visszajátszás az elfogadott eredményt adja, és eltérő paraméterrel is működik. A tanult képesség írás és
   kulcs nélküli névtérben fut (`scripts/kepesseg_homokozo.py`); az átvétel külön lépés. Így készült: `bounty-programok` (Immunefi), `mentes-valtozas` (miért nőtt a napi mentés).
+- **S Emlékezet (2026-12-24, `scripts/emlekezet.py`, parancs: `emlekezet keres "<kérdés>"`):** természetes magyar kérdésre forráshelyes találat (fájl:sor vagy commit, dátum) a docs/,
+  FOLYTATAS, CLAUDE.md, ügyek, commitok és eszközfejlécek fölött; a frissebb döntés elöl, a régi jelölve. SQLite FTS5 + magyar szótövezés, ráadásként helyi beágyazás
+  (`project-s-beagyazo`, bge-m3, CPU, 127.0.0.1:11437; nélküle a szavas keresés megy). Index: `allapot/emlekezet.db`, 10 percenként frissül (`project-s-emlekezet.timer`). A `tudas-kereses`
+  képesség ezt használja. Mérés: `scripts/emlekezet_meres.py` (15 félretett kérdés, helyes forrás az első ötben: 1 → 12). A „biztos” jelzés gyenge: a találatot a forrásnál kell ellenőrizni.
+- **Közvetítő (2026-12-24, `a28cfe9a`):** a zárolt végrehajtók GitHub-, rendszer- és távoligép-műveletet kérhetnek kulcs és sudo nélkül, rögzített listából, naplózva,
+  egy paranccsal leállíthatóan: `docs/VEGREHAJTO.md` 19.
 - **Gyors út (2026-12-24, `executor/gyorsut.py`, `00b828e4`):** az egyszerű, csak olvasó kérdésre (flottaadat egy időszakra, egy ügy állapota, a rendszer pillanatképe) a Főnök köre
   modell és psx-feladat nélkül válaszol (élőben 0,3–0,5 mp, flotta kb. 40 mp). A teljes üzenetnek rögzített kérdésmintára kell illeszkednie; minden más, félreérthető vagy író kérés
   a teljes körre megy, hiba esetén is, az addigi eredménnyel. Csak `gyors.olvaso: true` jelölésű képesség futhat. Próbamondatok: `executor/tests/gyorsut_mondatok.json`.
   Kikapcsolás: `~/.local/state/project-s/gyorsut.ki` fájl.
 - **A zár foglalatai (2026-12-24, `b23c4823`):** bwrap-névtér a Landlock előtt: a zárból a docker, a user-systemd és a tmux nem érhető el,
-  a záron kívül is futtatott mappák (pl. `~/.local/bin`) csak olvashatók; három végrehajtóval élőben igazolva. **Maradó rések:** a HP laptop
-  hídja (`/run/project-s-hp-dev/control.sock`) a zárból elérhető (a közvetítő távoligép-lépésénél rendezendő), és a `/run/screen` (ma üres).
+  a záron kívül is futtatott mappák (pl. `~/.local/bin`) csak olvashatók; három végrehajtóval élőben igazolva. **Maradó rés:** a `/run/screen` (ma üres).
+  A HP laptop hídjának foglalata a zárból elérhető, de ott csak három diagnosztikai művelet fut kulcs nélkül, az általánoshoz a zárból nem olvasható token kell.
 - A régi canonical mag (DEV laptop) sorsa; a 09-15-i review kétágú migrációs döntése.
 
 ## 12. Hol mi van (fájltérkép)
