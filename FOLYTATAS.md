@@ -34,10 +34,7 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
   `https://<tailnet-gép>:8443/pilot`. Élő próba ideiglenes kulccsal: lapok 0,1–0,6 mp, ismert kérdés 0,9 mp, nyugta 0,04 mp, Főnök-válasz 11 mp; telefonon még nem. Totinak új kulcs
   kell a Főnökhöz: `pilot eszkoz uj toti <név> --tar szemelyes,rendszer-olvaso,rendszer-iro` (ő adja ki, a kulcs egyszer látszik). Terv: `ugyek/s-pilot/eredmenyek/pilot-kozpont-terv-20261224.md`.
   **P2** (teendők koppintásra) készül: `~/project-s-dev/pilot-p2`. A szerepcsomag (`nap-pilot-szerep`, `7bdbfe35`) félretéve: a főnök és Katya később, nagyjából mindent láthatnak.
-- **Saját erős modell: mérve, bekötve kikapcsolva** (visszaállítás `elozo-kozvetlen-sajat-modell-20261224`): Qwen4-35B-A3B CPU-n, ingyen, internet nélkül; 17/21 feladat (a mai 4B: 6/21), feladatonként
-  1–11 perc. Tartalék végrehajtónak jó, kapus átnézőnek nem. Indítás kézzel: `systemctl --user start project-s-sajat-modell`; psx-adapter még nincs (kritikus kapu). Leírás: `docs/VEGREHAJTO.md` vége.
-- **Fut még:** edzőterem (mérőeszköz ÉLES: `docs/VEGREHAJTO.md` 20.); a végrehajtók javítása (klón `nap-edzo`, ág `edzo-kapu`) a kapun; S Pilot P2 (`~/project-s-dev/pilot-p2`): előátnézés 4 HIBÁJA javítás alatt.
-- **toti-server hálózata 100 Mbit/s-on kapcsolódik** (`eno1`, mérve 12-24): kábel vagy switch/router-port nézendő meg.
+- **Fut még:** saját erős helyi modell mérése (`nap-sajat-modell`, `~/work/sajat-modell`), edzőterem (mérőeszköz ÉLES: `docs/VEGREHAJTO.md` 20.); a végrehajtók javítása (klón `nap-edzo`, ág `edzo-kapu`) a kapun: lassú válasz nem ejti ki az egyetlen modellt, önellenőrzés lezárás előtt.
 - **Megbízhatóság és reggeli lap ÉLES** (`fb9d78ae`, visszaállítás `elozo-kozvetlen-megbizhatosag-20261224`): az igazolás-szolgáltatás és a `test_ugy_commit` ingadozása javítva;
   az első lap 12-25 06:45-kor esedékes – **ellenőrizendő**. Toti dönthet a 300 MB-os mentési mérföldkő emeléséről (`szabalyzat.json`).
 - **Tanulás a sikerből ÉLES** (visszaállítás `elozo-kozvetlen-tanulas-20261224`): `scripts/kepesseg_tanulas.py`, két tanult képességgel; az esetet ma kézzel kell megírni.
