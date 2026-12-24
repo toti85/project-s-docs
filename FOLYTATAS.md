@@ -34,10 +34,9 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
   az első lap 12-25 06:45-kor esedékes – **ellenőrizendő**. Toti dönthet a 300 MB-os mentési mérföldkő emeléséről (`szabalyzat.json`).
 - **Tanulás a sikerből ÉLES** (visszaállítás `elozo-kozvetlen-tanulas-20261224`): `scripts/kepesseg_tanulas.py`, két tanult képességgel; az esetet ma kézzel kell megírni.
 - **UKRGPS-lekérés** 42 → 36 mp (`elozo-kozvetlen-ukrgps-20261224`); a 30 mp ezen a lépéssoron nem érhető el, a többi az UKRGPS szerverének ideje.
-- **Közvetítő** (toti engedélyezte 12-23-án; kapus): GitHub + sudo + távoli gépek **egy csomagban**, ág `kozvetito-tavoli` (`~/project-s-dev/kozvetito-tavoli`, `239f6a6d`), teljes
-  tesztsor zöld; előátnézés 4 HIBÁJA javítva. A korábbi külön GitHub-ág (`1ec814f2`) elavult, NE élesedjen (a 2. átnéző is kérhetett volna műveletet).
-  Teendő feltöltés után: `kerelem.atnezes_inditas(…, kizar={"google","nvidia","openai"})` → **élesítés ELŐTT** `kozvetito.py leallit "még nem próbált" --terulet rendszer` és `--terulet tavoli`
-  → GitHub éles próba → `indit --terulet rendszer` → próba → `tavoli`. Telefon: toti átadása kell. OVH és előzmény-átírás tiltva.
+- **Közvetítő** (toti engedélyezte 12-23-án; kapus, területenként): **GitHub** `kozvetito-github` `1ec814f2` – DeepSeek elfogadta (`t20261224-073611-a91859`), a GLM-pár az
+  egyenleg miatt megállt; **sudo** `kozvetito-sudo` `0325cd61` és **távoli gépek** `kozvetito-tavoli` (egymásra épülő ágak): teljes tesztsor zöld, átnézésre várnak. Telefon: toti átadása kell.
+  Átnézőpár indítása GLM + DeepSeekkel: `kerelem.atnezes_inditas(…, kizar={"google","nvidia","openai"})`. OVH és előzmény-átírás tiltva.
 - **OpenRouter-egyenleg elfogyott (12-24 07:54 UTC, 0,02 USD):** az olcsó végrehajtók és az átnézők 402-vel állnak, amíg toti nem tölt fel.
 - Copilot: a havi kerete elfogyott; a folyamata a teljes `GH_TOKEN`-t kapja, szűk jogú külön token kell (toti lépése).
 
