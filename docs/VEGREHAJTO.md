@@ -416,14 +416,6 @@ Ok (toti): az olcsó végrehajtók egyedül gyakran nem fejeztek be semmit. Mér
 - **Mellékhatás:** az átadás az előfizetéses modellek (claude, codex, copilot) keretét is fogyaszthatja.
 - Tesztek: `executor/tests/test_szuper_vegrehajto.py`.
 
-## 18. Foglalatok elzárása a zárban (2026-12-24, `b23c4823`)
-- A Landlock a unix-foglalathoz csatlakozást nem korlátozza, ezért a zár előbb bwrap csatolási névteret nyit saját `/run`-nal: a docker, a
-  user-systemd, a tmux és a Claude-munkamenetek foglalata nem látszik. Ha az elszigetelés nem sikerül, a parancs nem indul (kilépési kód: 126).
-- `~/bin`, `~/.local/{bin,lib,opt}`, a shell- és git-beállítás a zárból csak olvasható; az `.npmrc` nem olvasható. Végrehajtó tehát ide nem telepíthet.
-- Kapuminta (`acceptance.py`): a lezáratlan `| HIBA` sor és a szokatlan súlyosság is elutasítás.
-- Élő próba: `ugyek/sebesseg-sprint/munka/zar-proba.sh`. Maradó rések: `docs/RENDSZER.md`, „A zár foglalatai”.
-- Tesztek: `executor/tests/test_zar_foglalatok.py`.
-
 ## Telefonos értesítések (Web Push)
 
 A tailnet HTTPS-címéről telepített Android panel PWA-ban az **Értesítések bekapcsolása**
@@ -525,7 +517,7 @@ nem hamis; az elérhető oldalon hiányzó idézet „nincs az oldalon (most)”
 - **Az élő rendszer közvetlen módosítása sem** (toti, 2026-11-28 este): a próba (`PSX_PROBA=1`) zárja a teljes módú kivételeken
   (élő kód, psx-állapot) túl a `zar.PROBA_KIVETEL` elemeit sem írhatja (systemd-egységek, `~/bin`, `~/.local/opt`, a project-s venv
   és beállítás, `~/project-s-dev`, `allapot/`, `install/`); `dir` munkakönyvtár az élő rendszerben (az `ugyek/` és `kozos/` kivételével)
-  nem adható. A felhasználói D-Bus (systemctl --user) 2026-12-24 óta a zárból nem érhető el (18. szakasz).
+  nem adható. Ismert korlát: a felhasználói D-Bus (systemctl --user) nincs fájlrendszer-szinten zárva.
 
 ## Ellenőr-helyettesítés (2026-11-28, toti)
 - **Ingyenes tartalék-átnézők:** `kerelem.ATNEZOK` végén `codewhale` + `nvidia/nemotron-3-ultra-550b-a55b:free` (nvidia) és

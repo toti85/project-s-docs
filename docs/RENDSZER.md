@@ -276,8 +276,7 @@ Alapelvek:
   (1 példány) és titkosítva `psmentes:nagy` (6 példány). Azt viszi, ami a napiból hiányzik: `work`, `project-s-dev`, a teljes munkarepó (ügyek
   videókkal), `in-this-town`, `video-shorts`, `RobloxStories`, `project-s-android`, `archivum`, `~/bin`, egységfájlok, Claude-memória. Kimarad: titkok,
   bejelentkezett böngészőprofilok, `node_modules`/venv, modellsúlyok, `/srv/media`. 60 GB szabad hely alatt nem fut, régi példányt csak igazolt
-  feltöltés után töröl. További kizárás: `~/.config/project-s/mentes-nagy-kizaras.txt`. Kibontás: `zstd -dc --long=31 nagy-….tar.zst | tar -xf - -C <mappa>`. Fejlesztési klón részleges kibontásához
-  a `project-s-workshop/.git` is kell (közös hardlinkek).
+  feltöltés után töröl. További kizárás: `~/.config/project-s/mentes-nagy-kizaras.txt`. Kibontás: `zstd -dc --long=31 nagy-….tar.zst | tar -xf - -C <mappa>`.
 - **Videótár (Jellyfin)** (ügy: `ugyek/media-konyvtar/`): Jellyfin 12.4, 1 TB-os médiakötet `/srv/media`
   (`Mesek/`, `Filmek/`, `Sorozatok/`), csak a Tailscale-címen és helyben figyel (`http://<tailnet-ip>:8096`,
   HTTPS `https://<tailnet-gép>:8920`), a helyi LAN felől nem érhető el. Felhasználók: **Otthon** (jelszó
@@ -536,9 +535,9 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
 - Telegram-belépés (toti; kétlépcsős jelszó kell), Drive-bekötés (toti), MCP-próba ChatGPT-ből az új végrehajtókkal.
 - Videótár: TV Tailscale-be léptetése (toti), a <helyi-ip> mesék átmásolása (`smb-belepes`), panel Média oldal +
   „Lejátszás a TV-n”, hardveres átkódolás (a meghajtó 2026-12-03 óta megvan).
-- **A zár foglalatai (2026-12-24, `b23c4823`):** bwrap-névtér a Landlock előtt: a zárból a docker, a user-systemd és a tmux nem érhető el,
-  a záron kívül is futtatott mappák (pl. `~/.local/bin`) csak olvashatók; három végrehajtóval élőben igazolva. **Maradó rések:** a HP laptop
-  hídja (`/run/project-s-hp-dev/control.sock`) a zárból elérhető (a közvetítő távoligép-lépésénél rendezendő), és a `/run/screen` (ma üres).
+- **A zár ismert rései (2026-12-23):** a zárolt végrehajtó a docker-, a user-systemd- és a tmux-foglalaton át záron kívüli folyamatot
+  indíthat, és írhatja a záron kívül is futtatott mappákat (pl. `~/.local/bin`). A titkok kivétele így nem teljes értékű; a javítás
+  (bwrap-elszigetelés a zárban) elkészült, kapus élesítésre vár.
 - A régi canonical mag (DEV laptop) sorsa; a 09-15-i review kétágú migrációs döntése.
 
 ## 12. Hol mi van (fájltérkép)
