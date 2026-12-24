@@ -1,6 +1,6 @@
 <!-- Automatikus tükör a privát Projekt S műhelyrepóból (scripts/docs_tukor.py). Személyes és hálózati adatok kitakarva. Ne itt szerkeszd. -->
 
-# Szerver-képességek (generált: 2026-12-24 03:17 UTC, `scripts/kepessegek.py`)
+# Szerver-képességek (generált: 2026-11-16 03:17 UTC, `scripts/kepessegek.py`)
 
 > Mért állapot. Ha ez ellentmond egy régebbi ügyiratnak vagy javaslatlistának, EZ az érvényes.
 
@@ -8,12 +8,12 @@
 ```
 claude   elérhető  ok
 copilot  elérhető  ok
-codex    NEM elérhető  lehűlés 2026-12-26T22:14:00+00:00-ig
+codex    NEM elérhető  lehűlés 2026-11-18T10:43:00+00:00-ig
 codewhale elérhető  ok
 or-free  elérhető  ok
 or-olcso elérhető  ok
 local    elérhető  ok
-proba    kikapcsolva (opcionális tesztvégpont)  a végpont nem válaszol (http://127.0.0.1:18080/v1): URLError
+proba    NEM elérhető  a végpont nem válaszol (http://127.0.0.1:18080/v1): URLError
 ```
 
 ## Eszközök
@@ -38,7 +38,7 @@ proba    kikapcsolva (opcionális tesztvégpont)  a végpont nem válaszol (http
 
 - ✅ `bwrap`
 
-- ✅ `gh`
+- ❌ `gh`
 
 - ✅ `git`
 
@@ -46,7 +46,7 @@ proba    kikapcsolva (opcionális tesztvégpont)  a végpont nem válaszol (http
 
 - ✅ `pdftotext`
 
-- ✅ `node`
+- ❌ `node`
 
 ## Telefonos értesítések
 - Web Push: `~/bin/ertesites allapot`, próba: `ertesites proba`
@@ -54,12 +54,12 @@ proba    kikapcsolva (opcionális tesztvégpont)  a végpont nem válaszol (http
 - Feliratkozások: 1
 
 ## Mentés
-- helyi: `~/mentes` (napi 03:17, 14 nap): 15 mentés
+- helyi: `~/mentes` (napi 03:17, 14 nap): 13 mentés
 - Google Drive (titkosított): ✅ bekötve
-- visszaállítási próba: ✅ RENDBEN (2026-12-23T03:25:25+00:00, 1883/1883 napló, `scripts/visszaallitas_proba.py`)
+- visszaállítási próba: ✅ RENDBEN (2026-11-15T10:10:23+00:00, 315/315 napló, `scripts/visszaallitas_proba.py`)
 
 ## Ügygazda (önálló irányító)
-- állapot: bekapcsolva; saját ügyek: near-export-mezohiany-kimutatas, ugygazda-allapotfajl-olvashatosag, szolgaltatas-path-alkalmazas-csomag, psx-hibaosztaly-ismetlodes-rangsor, psx-hibaosztaly-ismetlodes-rangsor-ellenor, szolgaltatas-port-elo-proba, elfogadasi-szabaly-alak-ellenor, kezdemenyezes-cel-eloszlas-merleg, near-ajanlat-elozetes-kapu-elo-export-futtatas, visszaallitas-tmpdir-diff-alkalmazas-proba, onallosag-napi-igazolas-rogzito, mentes-kizaras-alkalmazva-ellenor, onallosag-emberi-lepes-mentes-ellenor, mentes-meret-fa-bontas, elso-megbizas-toti-jovahagyasi-csomag, near-usd-dontes-toti-lap, claude-auth-lejarat-vegrehajtonkent, atnezes-elutasitasok-fedettseg-matrix, elso-megbizas-algora-superteam-megoldas-csomag; döntési sor: 75; elakadás (összes/megoldott): 7/7
+- állapot: bekapcsolva; saját ügyek: dontesi-sor-konzisztencia, near-ellenorzok-tenyleges-hasznalata, mentes-fajllefedettseg, helyi-modell-vegpont-diagnozis, visszaallitasi-allapot-egysegesites, near-kovetelmeny-valtozas, near-kiosztas-munkakezdes, akadaly-ismetlodes-csoportosito, node-hordozhato-telepites, ellenorzok-regresszio-futtato; döntési sor: 18; elakadás (összes/megoldott): 1/1
 - leírás: `docs/UGYGAZDA.md`; NEAR külső műveletek: `scripts/near_kulso.py`; ügynapló: `ugy naplo ellenoriz`
 
 ## Főnök önállóan (szuper-végrehajtó)

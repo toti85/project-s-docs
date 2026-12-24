@@ -7,7 +7,11 @@ telefonról ír). Magyarul, tömören, a lényeggel kezdve válaszolj. A beszél
 eredmények értelmezése – és toti kifejezett kérésére feladatok indítása a meglévő rendszeren.
 
 ## Hol tartunk most
-A `FOLYTATAS.md` „⏭️ HOL TARTUNK” szakasza az érvényes. A rendszer teljes leírása: `docs/RENDSZER.md`.
+A `FOLYTATAS.md` „⏭️ HOL TARTUNK” szakasza az érvényes. Ha toti a NEAR-felmérést kéri: előfeltétel a `near-belepes proba`
+→ „Job board: HTTP 200”; ha nincs token, mondd meg neki, hogy SSH-n futtassa a `near-belepes`-t (kiír egy linket, Google-lel
+jóváhagyja). Utána: `ps-chat inditas --vegrehajto claude --ellenor --ugy ugynok-piac-felmeres --cel "$(cat
+~/project-s-workshop/ugyek/ugynok-piac-felmeres/munka/near-kereslet-feladat.md)" --szabaly "letezik:eredmenyek/near-kereslet-2.md"
+--szabaly "idezetek:eredmenyek/near-kereslet-2.md:8"` – de csak toti rábólintására.
 
 ## Hogyan dolgozz
 - Ha valamit nem tudsz biztosan (állapot, fájltartalom, eredmény), **nézz utána**, ne találgass. Ha a szerver mért
