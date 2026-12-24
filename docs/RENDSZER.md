@@ -364,6 +364,7 @@ Alapelvek:
   `project-s-docs-tukor.timer` szándékosan kikapcsolt (az MCP start/stop vezérli). Titokgyanúnál nem pushol: `tukor_hiba` a
   naplóban + naponta egy push-értesítés (12-21 óta; előtte 12-16–12-21 egy README-sor (jelszófájl útvonala kettősponttal) csendben blokkolta).
 - **HP laptop (hp-dev):** távoli gép a szerverről (`~/bin/hp`, kulcs a szerveren); a végrehajtók három diagnosztikai műveletet, a főnök (tokennel) általános parancsot és teljes sudo-t futtathat a laptopon a hídon át (naplózott, időkorlátos; részletek és a széles hozzáférés dokumentációja: `docs/HP-DEV-HOZZAFERES.md`)
+- **Webkamera (HP laptop, 2026-12-24, toti kérése):** `kamera allapot | kep [fájl] | klip [mp] [fájl]` (`scripts/kamera.sh`, `~/bin/kamera`) – a laptop HP HD Camera-ja (`/dev/video0`, MJPG 1280×720) a `~/bin/hp` kapcsolaton; a felvétel a szerver `~/kamera-kepek/` mappájába kerül (repón kívül), foglalt kameránál (videóhívás) nem vesz fel. A laptopon `v4l-utils` + `ffmpeg` telepítve. A felvétel alatt világít a kameralámpa; a laptopot más is használja, ezért csak kérésre.
   (`/usr/local/lib/project-s/hp_dev.py`); részletek, beállítások, mérések: `docs/HP-DEV-HOZZAFERES.md`.
 - **Képességtár (2026-11-24):** `scripts/kepesseg.py lista | keres | mutat | futtat | tesztel | javasol`; képesség =
   `scripts/kepessegtar/<név>/` (`kepesseg.json` leíró, `fut.py` → JSON, `test_fut.py` unittest). Többek közt: `benchmark-eset-igazolas`,
@@ -469,6 +470,17 @@ tárol. Mérés: `ugyek/s-pilot/eredmenyek/szandek-meres-20261209.md`, `szandek-
 Hang (12-09): `POST /pilot/hang?szal=…[&hangos=0]` nyers hangtörzzsel (webm/ogg/mp4/wav, ≤ 2 MB) → `hang.atalakit` (ffmpeg,
 `-protocol_whitelist file`) → Whisper → ugyanaz a `Pilot.fordulo` → Piper; a bemenet a felismerés után törlődik; `GET /pilot/hang/<id>`
 csak a saját kulccsal, egyszer, 1 óráig. Mért: ~6,5 s/forduló (ebből a szándékmodell ~4 s).
+**A rendszer gyors felülete (P1, 2026-12-24; élesítés után él):** négy fül: Kezdőlap, Beszélgetés, Munkák, Ügyek (`attekintes.py` → `cc_adat`; csak `rendszer-olvaso`
+tárral, különben 403). Az oldal előbb az eszközön tárolt legutóbbi képet mutatja az idejével, aztán frissít. A tulajdonos `rendszer-iro` táras kulcsával az üzenet a
+`kozpont.py` útján megy: személyes parancs (`parancs.py`, felismerés modell nélkül) → ismert kérdés (`gyorsut.py`) → minden más a Főnök háttérköre
+(`beszelgetes.hatterbe_kuld`). **Ez a kulcs a Főnök teljes jogát adja**: `pilot eszkoz uj toti <név> --tar szemelyes,rendszer-olvaso,rendszer-iro`. Minden más kulcs a
+korábbi úton marad, és a Főnökkel összekötött szálat nem látja. A Főnök-szál a forrás, a Pilot-szálba (`<szál>.kozpont.json` köti össze) onnan kerül át minden sor egyszer.
+A küldés és a körlezárás közös fájlzára (`beszelgetes.szal_zar`) miatt a kör végén érkező üzenet sem marad válasz nélkül. Leállítás: `POST /pilot/leallit`.
+A Pilotból (hang vagy szöveg) root-lépés nem hagyható jóvá, csak a panel `/r` lapján; a Főnök jelölve kapja, ha a szöveg beszédfelismerésből jött. A Pilot megerősítő
+kérdésére írt „igen/nem” nem megy a Főnökhöz: a gomb dönt. A `kerelem_id` a szál naplójában rögzül, ezért ismételt küldés újraindítás után sem fut kétszer.
+Ha a válasz elkészül és az app nincs nyitva, egy tartalom nélküli értesítés megy a szálra mutató hivatkozással (`beszelgetes.pilot_ertesit`, napló: a Főnök-szál
+`naplo/ertesites.jsonl` fájlja). `pilot eszkoz visszavon` után a parancs kiírja a Pilotból indított, még futó munkákat (`--leallit`: le is állítja őket).
+Elfogadás és elutasítás a P2-ben jön. Teszt: `scripts/test_panel_pilot_kozpont.py` (képernyőképek: `PILOT_KEPEK=<mappa>`).
 
 ## 10i. dev_*: gazdaoldali Git-hívások altár-bejárás nélkül (2026-12-07)
 
