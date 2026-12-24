@@ -276,8 +276,7 @@ Alapelvek:
   (1 példány) és titkosítva `psmentes:nagy` (6 példány). Azt viszi, ami a napiból hiányzik: `work`, `project-s-dev`, a teljes munkarepó (ügyek
   videókkal), `in-this-town`, `video-shorts`, `RobloxStories`, `project-s-android`, `archivum`, `~/bin`, egységfájlok, Claude-memória. Kimarad: titkok,
   bejelentkezett böngészőprofilok, `node_modules`/venv, modellsúlyok, `/srv/media`. 60 GB szabad hely alatt nem fut, régi példányt csak igazolt
-  feltöltés után töröl. További kizárás: `~/.config/project-s/mentes-nagy-kizaras.txt`. Kibontás: `zstd -dc --long=31 nagy-….tar.zst | tar -xf - -C <mappa>`. Fejlesztési klón részleges kibontásához
-  a `project-s-workshop/.git` is kell (közös hardlinkek).
+  feltöltés után töröl. További kizárás: `~/.config/project-s/mentes-nagy-kizaras.txt`. Kibontás: `zstd -dc --long=31 nagy-….tar.zst | tar -xf - -C <mappa>`.
 - **Videótár (Jellyfin)** (ügy: `ugyek/media-konyvtar/`): Jellyfin 12.4, 1 TB-os médiakötet `/srv/media`
   (`Mesek/`, `Filmek/`, `Sorozatok/`), csak a Tailscale-címen és helyben figyel (`http://<tailnet-ip>:8096`,
   HTTPS `https://<tailnet-gép>:8920`), a helyi LAN felől nem érhető el. Felhasználók: **Otthon** (jelszó
