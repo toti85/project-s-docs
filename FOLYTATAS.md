@@ -39,7 +39,9 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
 - **Edzőterem és a végrehajtók javítása ÉLES** (`docs/VEGREHAJTO.md` 20.): lassú válasz nem ejti ki az egyetlen modellt, önellenőrzés lezárás előtt.
 - **S Pilot P3 ÉLES** (`d625554a`, kapun; S Bridge-szolgáltatás is frissítve, előző: `~/.local/opt/sbridge/sbridge_szerver.py.elozo-20261225`): telefon-kártya, átadás 30/60 percre, modellválasztás, rendezett
   Kezdőlap. Telepíthető a kezdőképernyőre (`e4e1523a`), a fülsor a telepített appban is látszik (`5be1b037`). A Pilotból indított átadás élőben kipróbálva (toti, 12-25 07:28).
-- **Tapasztalat-mérés** (`~/project-s-dev/tapasztalat-bekotes`): az S Emlékezet kivonata nem adott több sikert (10/12 és 10/12), nincs bekötve; a régi `prompt_resz` és a kontroll mérése fut.
+- **Tapasztalat-mérés lezárva, csere ÉLES** (visszaállítás `elozo-kozvetlen-tapasztalat-20261225`): a régi `prompt_resz` nem segített a helyi modellnek (22 pár: 19 → 17 siker), egy feladatot félrevitt; helyette
+  rövid S Emlékezet-kivonat, csak erős találatnál. Az új kivonattól sincs több siker, csak kevesebb keresés. `or-olcso` és `claude` nincs mérve. Jelentés: `ugyek/fable-astra-sprint/eredmenyek/20261225-tapasztalat-meres.md`.
+- **Következő: kész képességek a múltbeli munkákból.** Napi lista: `allapot/kepesseg-javaslatok.md` (a reggeli egység készíti). Ez segíti a gyenge modellt, nem a több olvasnivaló.
 - **Reggeli lap:** az első 06:45-ös lap kész volt, az értesítés elveszett (a systemd kilőtte a háttérfolyamatot); javítva (`773cb960`), napló: `~/.local/state/project-s/reggeli/ertesites.jsonl`.
 - **S Pilot P2 ÉLES** (`f413a694`): elfogadás, elutasítás, leállítás, új kísérlet a telefonról; élő próba hátravan.
 - **Telefon-átadás javítva** (`c9e63479`): a panel a legutóbb regisztrált, néma telefont vette aktívnak. Újraindítás után a Redmin a Shizuku leáll, és az akadálymentesítés kikapcsolhat: ADB-porttal állítható vissza.
