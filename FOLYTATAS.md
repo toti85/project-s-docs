@@ -34,11 +34,9 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
   `https://<tailnet-gép>:8443/pilot`. Élő próba ideiglenes kulccsal: lapok 0,1–0,6 mp, ismert kérdés 0,9 mp, nyugta 0,04 mp, Főnök-válasz 11 mp; telefonon még nem. Totinak új kulcs
   kell a Főnökhöz: `pilot eszkoz uj toti <név> --tar szemelyes,rendszer-olvaso,rendszer-iro` (ő adja ki, a kulcs egyszer látszik). Terv: `ugyek/s-pilot/eredmenyek/pilot-kozpont-terv-20261224.md`.
   **P2** (teendők koppintásra) készül: `~/project-s-dev/pilot-p2`. A szerepcsomag (`nap-pilot-szerep`, `7bdbfe35`) félretéve: a főnök és Katya később, nagyjából mindent láthatnak.
-- **Saját erős modell ÉLES** (`5de45099` kapun, `e80dcfea` gyors úton): Qwen4-35B-A3B CPU-n, ingyen, internet nélkül; 17/21 feladat (a régi 4B: 6/21). `sajat` végrehajtó az alaplánc végén (élő próba:
-  kódjavítás 2,5 perc), és a Főnök-választóban beszélgetésre. Fut: `project-s-sajat-modell` (nincs automatikus indulás újraindítás után). Kapus átnézőnek nem jó. Leírás: `docs/VEGREHAJTO.md` vége.
-- **Edzőterem és a végrehajtók javítása ÉLES** (`docs/VEGREHAJTO.md` 20.): lassú válasz nem ejti ki az egyetlen modellt, önellenőrzés lezárás előtt.
-- **Éjszakai két szál (12-25):** `~/project-s-dev/tapasztalat-bekotes` (S Emlékezet találatai minden feladat promptjába, mérés a saját modellel tapasztalattal és nélküle; ha nem javít, nem marad),
-  `~/project-s-dev/pilot-p3` (telefon-átadás gombja és modellválasztás a Pilotban).
+- **Saját erős modell: mérve, bekötve kikapcsolva** (visszaállítás `elozo-kozvetlen-sajat-modell-20261224`): Qwen4-35B-A3B CPU-n, ingyen, internet nélkül; 17/21 feladat (a mai 4B: 6/21), feladatonként
+  1–11 perc. Tartalék végrehajtónak jó, kapus átnézőnek nem. Indítás kézzel: `systemctl --user start project-s-sajat-modell`; psx-adapter még nincs (kritikus kapu). Leírás: `docs/VEGREHAJTO.md` vége.
+- **Fut még:** edzőterem (mérőeszköz ÉLES: `docs/VEGREHAJTO.md` 20.); a végrehajtók javítása (klón `nap-edzo`, ág `edzo-kapu`) a kapun; a végrehajtó-javítás a saját modell bekötésével együtt (`5de45099`).
 - **S Pilot P2 ÉLES** (`f413a694`, 22:42 UTC): elfogadás, elutasítás, leállítás, új kísérlet a telefonról; élő próba hátravan. Következő: P3 (napi használat, telefon-átadás a Pilotból).
 - **Telefon-átadás javítva** (`c9e63479`): a panel a legutóbb regisztrált, néma telefont vette aktívnak. Újraindítás után a Redmin a Shizuku leáll, és az akadálymentesítés kikapcsolhat: ADB-porttal állítható vissza.
 - **toti-server hálózata 100 Mbit/s-on kapcsolódik** (`eno1`, mérve 12-24): kábel vagy switch/router-port nézendő meg.
