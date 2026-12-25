@@ -140,6 +140,8 @@ lehűlés vége, 7 napos használat/limit/kész/költség, és a `waiting_model`
   környezet (`linux-toti-server`), állapot (`ervenyes`). Tár: `~/.local/state/project-s/tapasztalat/` (0700, repón kívül).
 - **Titokszűrés helyben, modell nélkül:** `scripts/titok_ellenor.kitakar` (API-kulcs-minták + Bearer/JWT, `jelszó=` / `token=`,
   e-mail, IPv4, hosszú hex); ha kitakarás után bármi gyanús marad, a tétel nem kerül be.
+- **Változás (2026-12-25):** az `ugy` promptja a tár helyett az S Emlékezet rövid kivonatát kapja, csak erős találatnál (`emlekezet.prompt_kivonat`); próbánál és idegen tartalomnál
+  semmit. A `hasznalat.jsonl` ezért innen nem bővül. Ok: `ugyek/fable-astra-sprint/eredmenyek/20261225-tapasztalat-meres.md`.
 - **Használat:** `ugy uj` a nyitáskor kiírja és `tapasztalat_nyitaskor` mezőbe menti; minden `ugy inditas|folytat` prompt
   „KORÁBBI TAPASZTALAT” szakaszt kap (más ügyekből, ≤6 tétel, ≤1800 karakter, idf-súlyos szóegyezés; a tételek >12%-ában előforduló általános szavak nem számítanak, ≥2 közös szó és ≥6 pont kell;
   a sikertelen megközelítés jelölve: „ne ismételd vakon”). Kikapcsolás: `UGY_TAPASZTALAT=0`.

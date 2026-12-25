@@ -443,6 +443,8 @@ Ok (toti): az olcsó végrehajtók egyedül gyakran nem fejeztek be semmit. Mér
 ## 20. Edzőterem: az olcsó végrehajtók mérése (2026-12-24)
 - `python3 scripts/edzoterem.py indit <név> [--vegrehajto …] [--mind] [--max-usd …]`, összevetés: `tabla <név…>`. 23 zárt feladat (4 félretett), a várt eredmény a zárból nem olvasható,
   külön psx-példány (`labor/edzo`); 5 USD egyenleg alatt fizetős futás nem indul. Feladat módosítása után: `EDZO_MAGOK=5 python3 scripts/test_edzoterem.py`.
+- **Elkülönítés (12-25):** az alany szűk joggal fut, írni csak a munkakönyvtárába tud; őrszem nézi a hálózati kerülőutat és az élő jóváhagyási sort, találatnál a mérés megáll
+  (`KIJUTAS.json`). A `codewhale` és a `copilot` így nem mérhető. A 12-24-i számok még teljes joggal készültek, az újakkal nem vethetők össze közvetlenül.
 - Mérés 12-24: claude (Sonnet) 23/23, `or-olcso` 43/46, `codewhale` 19/23; összesen 0,96 USD. Fő bukási okok: egy lassú válasz után feladás; a leírás egy szabályának kihagyása.
 
 ## Telefonos értesítések (Web Push)
