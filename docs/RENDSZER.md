@@ -490,6 +490,13 @@ megnézve” áll. A döntés helyei állandók: balra a lezáró, jobbra a tov�
 követel a munka címével és a következménnyel (szólista nem dönt); elutasításnál a kötelező indoklás a második lépés. Olvasó kulcs a munka állapotát látja, a tartalmát nem. Minden
 szöveg a vágás előtt kerül kitakarásra. A panel indulásakor `muvelet.potlas` beírja az ügyiratba azt a Pilot-döntést, amely a leállás miatt kimaradt belőle (`dontes.psx_seq`). Root-lépésre váró feladat a Pilotból nem folytatható, a kártya a `/r` lapra visz. Eredményfájl csak a feladat szabályaiban vagy az ügy
 bejegyzésében megnevezett, a munkakönyvtáron belüli fájl lehet, titokszűréssel. A döntésre váró feladat értesítése tartalom nélküli, és a kártyára visz (`dontes-<id>`).
+**Telefon és modellválasztás (P3, 2026-12-25; élesítés után él):** a Kezdőlap Telefon-kártyája (`executor/pilot/telefon.py`) az S Bridge állapotából mutatja, él-e a telefon, az akkut, és hogy mi hiányzik a
+vezérléshez, a teendővel (régi jel, akadálymentesítés, Shizuku, vészleállító, leállított app vagy szolgáltatás). A Shizuku állapota nincs a rendszeres jelben: a legutóbbi rendszerszintű feladat eredményéből látszik, az
+„Ellenőrzés” gomb frissen megkérdezi (`rendszer_allapot`). „Átadás 30 / 60 percre” és „Átadás vége”: `POST /pilot/telefon-jegy` → `POST /pilot/telefon`, a látott állapothoz kötött egyszeri jeggyel; a művelet a Control
+Center `sbridge_tavvezerles`, illetve `sbridge_jovahagyas_visszavon` művelete (`cc.vegrehajt`, a naplóban `forras: Pilot (<eszköz>)`). Csak toti `rendszer-iro` kulcsával, csak gombbal; üzenetből, hangból és modell felől
+nincs hozzá út. Eszközkulcs visszavonása a már élő átadást nem zárja le. Új beszélgetésnél választható: Főnök (alap) vagy „Saját modell” (`modell: "sajat"`, eszközök nélkül, 1–3 perc); a szál később nem vált modellt.
+A személyes parancs és az ismert kérdés a saját modell szálában is a megszokott gyors úton megy. A Kezdőlapon elöl a munkát megállító tételek (rendszerlépés, kérdés, böngészőlap), utánuk az elfogadások és az üzleti
+teendők; az ügyekben rögzített közvetlen munkák a lap alján, összecsukva. Teszt: `scripts/test_panel_pilot_telefon.py`.
 Teszt: `scripts/test_panel_pilot_muvelet.py`. A P1 tesztje: `scripts/test_panel_pilot_kozpont.py` (képernyőképek: `PILOT_KEPEK=<mappa>`).
 
 ## 10i. dev_*: gazdaoldali Git-hívások altár-bejárás nélkül (2026-12-07)
