@@ -609,6 +609,7 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
 | `install/` | systemd-unitok (`systemd-user/`, `systemd/project-s-rc.service`), root-telepítő |
 | `ugyek/` · `kozos/` | ügyek · közös munkatér (bejovo/kimeno/jegyzetek) |
 | `/srv/media` | videótár (Jellyfin-könyvtárak) |
+| `/srv/gyar-vm` | gyári virtuális gépek (tükrözött 2×480 GB SSD, 2026-12-25); libvirt-háló `gyar-proba` elszigetelve + `gyar-vendeg-zar.service`; leírás: `ugyek/gyari-szerver-migracio/eredmenyek/elokeszites-20261225.md` |
 | `~/.local/state/project-s/` | psx-feladatok, beszélgetések, rendszerlépés-napló (nem repó) |
 | `~/.config/project-s/` | titkok (nem repó) |
 

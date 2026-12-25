@@ -32,6 +32,7 @@ bárki (Claude Code, ChatGPT, Főnök, más ember) innen tudja folytatni bármel
   (3) kamerák rendbetétele + kazánház-kamera; (4) termelésmérés, webshop – ráér. Reggeli jelentés első közös eleme: helyi váltók árfolyama; később hírösszefoglaló (Telegram: `ata/`).
 - **Kész a reggeli jelentéshez (12-23):** `scripts/gyar/arfolyam.py` – az ukrán jegybank hivatalos középárfolyama (USD, EUR, HUF); időzítő és kiküldés nincs,
   a PrivatBank és a Monobank tisztázatlan feltételek miatt kikapcsolva, a helyi váltók árfolyama még nincs meg. Leírás: `scripts/gyar/REGGEL.md` 6.
+- **Szervermigráció előkészítve (12-25):** virtualizáció, tükrözött tárhely és elszigetelt próbaháló kész; következő: értékelő Windows (toti elfogadja a feltételeket) és Miroslav válaszai → `ugyek/gyari-szerver-migracio/eredmenyek/elokeszites-20261225.md`.
 - **Totira vár:** a Light adatai (címke, fotó, kiszerelés, ár; előnézetre vagy éles oldalra); Windows Server 2022 értékelő telepítő + igen a próbavendégre; Miroslav megkeresése
   (támogatott Windows/SQL, licenckötés, kliens Windows 7-en); a váltók és pénznempárok, a reggeli jelentés időpontja; hozzáférések (Deye megfigyelő, kamerarögzítő címe + megtekintő
   felhasználó, Wialon); NAS bekötése után a címe; a programterv 8 nyitott kérdése.
