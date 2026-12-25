@@ -37,9 +37,11 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
 - **Saját erős modell ÉLES** (`5de45099` kapun, `e80dcfea` gyors úton): Qwen4-35B-A3B CPU-n, ingyen, internet nélkül; 17/21 feladat (a régi 4B: 6/21). `sajat` végrehajtó az alaplánc végén (élő próba:
   kódjavítás 2,5 perc), és a Főnök-választóban beszélgetésre. Fut: `project-s-sajat-modell` (nincs automatikus indulás újraindítás után). Kapus átnézőnek nem jó. Leírás: `docs/VEGREHAJTO.md` vége.
 - **Edzőterem és a végrehajtók javítása ÉLES** (`docs/VEGREHAJTO.md` 20.): lassú válasz nem ejti ki az egyetlen modellt, önellenőrzés lezárás előtt.
-- **Éjszakai két szál (12-25):** `~/project-s-dev/tapasztalat-bekotes` (S Emlékezet találatai minden feladat promptjába, mérés a saját modellel tapasztalattal és nélküle; ha nem javít, nem marad),
-  `~/project-s-dev/pilot-p3` (telefon-átadás gombja és modellválasztás a Pilotban).
-- **S Pilot P2 ÉLES** (`f413a694`, 22:42 UTC): elfogadás, elutasítás, leállítás, új kísérlet a telefonról; élő próba hátravan. Következő: P3 (napi használat, telefon-átadás a Pilotból).
+- **S Pilot P3 ÉLES** (`d625554a`, kapun; S Bridge-szolgáltatás is frissítve, előző: `~/.local/opt/sbridge/sbridge_szerver.py.elozo-20261225`): telefon-kártya, átadás 30/60 percre, modellválasztás, rendezett
+  Kezdőlap. Telepíthető a kezdőképernyőre (`e4e1523a`), a fülsor a telepített appban is látszik (`5be1b037`). A Pilotból indított átadás élőben kipróbálva (toti, 12-25 07:28).
+- **Tapasztalat-mérés** (`~/project-s-dev/tapasztalat-bekotes`): az S Emlékezet kivonata nem adott több sikert (10/12 és 10/12), nincs bekötve; a régi `prompt_resz` és a kontroll mérése fut.
+- **Reggeli lap:** az első 06:45-ös lap kész volt, az értesítés elveszett (a systemd kilőtte a háttérfolyamatot); javítva (`773cb960`), napló: `~/.local/state/project-s/reggeli/ertesites.jsonl`.
+- **S Pilot P2 ÉLES** (`f413a694`): elfogadás, elutasítás, leállítás, új kísérlet a telefonról; élő próba hátravan.
 - **Telefon-átadás javítva** (`c9e63479`): a panel a legutóbb regisztrált, néma telefont vette aktívnak. Újraindítás után a Redmin a Shizuku leáll, és az akadálymentesítés kikapcsolhat: ADB-porttal állítható vissza.
 - **toti-server hálózata 100 Mbit/s-on kapcsolódik** (`eno1`, mérve 12-24): kábel vagy switch/router-port nézendő meg.
 - **Megbízhatóság és reggeli lap ÉLES** (`fb9d78ae`, visszaállítás `elozo-kozvetlen-megbizhatosag-20261224`): az igazolás-szolgáltatás és a `test_ugy_commit` ingadozása javítva;
