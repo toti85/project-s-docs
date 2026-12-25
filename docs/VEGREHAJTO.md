@@ -569,7 +569,7 @@ nem hamis; az elérhető oldalon hiányzó idézet „nincs az oldalon (most)”
   Indok: a make.fun-beadásokat (11-29 éjjel) a tartalékolás miatt a DeepSeek végezte – claim kód a jelentésben, másolt kód beadva, hibás táblázat.
   A védettséget csak a szerveroldali beküldési út adhatja (a spec `tartalek_bekuldes` mezőjét a psx.submit eldobja).
 
-## Saját erős modell (2026-12-24, KIKAPCSOLVA – tartalék végrehajtó, ha az OpenRouter-egyenleg vagy az internet kiesik)
+## Saját erős modell (látással 2026-12-25 óta: `mmproj`, S Pilot kamera; 2026-12-24, KIKAPCSOLVA – tartalék végrehajtó, ha az OpenRouter-egyenleg vagy az internet kiesik)
 - Qwen4-35B-A3B Q4_K_M (Apache 2.0) llama.cpp b13683-mal, CPU-n: `scripts/sajat-modell-indit.sh` → 127.0.0.1:11440; profil: `sajat`
   (`executor/modellek.json`); egység-tervezet: `install/systemd-user/project-s-sajat-modell.service` (`[Install]` nélkül, magától nem indul).
 - **Mért minőség (21 feladat, 1 futás):** 17/21; kódjavítás rejtett teszttel 5/6 (95–650 s), a mai 4B modell 6/21 és 0/6. Sebesség CPU-n

@@ -14,6 +14,7 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
 > **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
 
 ## ⏭️ HOL TARTUNK (2026-12-24 06:30 UTC) – ZÁR-CSOMAG ÉLES, KÖZVETÍTŐ KÉSZÜL
+- **S Pilot kamera** (12-25, toti kérése; nem kritikus, közvetlen; visszaállítás: `elozo-kozvetlen-pilot-kamera-20261225`): a telefon kameráján át lát a Pilot, Gyors / Privát / Élő mód (`docs/RENDSZER.md` 10l).
 - **Webkamera használható** (12-24, toti kérése): `kamera kep` / `kamera klip 5` – a HP laptop kamerája a szerverről, képek a `~/kamera-kepek/`-ben (`docs/RENDSZER.md`).
 - **FUT: fejlesztési nap 12-25 reggelig** (toti kérése, Claude Code egyedül), négy szál külön klónban: `ugyek/sebesseg-sprint/eredmenyek/fejlesztesi-nap-terv-20261224.md`.
   Klónok: `~/project-s-dev/{kozvetito-github,nap-gyorsut,nap-pilot-szerep,nap-megbizhatosag}`.

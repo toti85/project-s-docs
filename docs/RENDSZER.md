@@ -470,6 +470,11 @@ tárol. Mérés: `ugyek/s-pilot/eredmenyek/szandek-meres-20261209.md`, `szandek-
 Hang (12-09): `POST /pilot/hang?szal=…[&hangos=0]` nyers hangtörzzsel (webm/ogg/mp4/wav, ≤ 2 MB) → `hang.atalakit` (ffmpeg,
 `-protocol_whitelist file`) → Whisper → ugyanaz a `Pilot.fordulo` → Piper; a bemenet a felismerés után törlődik; `GET /pilot/hang/<id>`
 csak a saját kulccsal, egyszer, 1 óráig. Mért: ~6,5 s/forduló (ebből a szándékmodell ~4 s).
+**Kamera (12-25, toti kérése):** a beszélgetés beviteli mezőjében és a kezdőlapon kameragomb; élő kép, fotó + kérdés (írva vagy hangban), felolvasott válasz.
+`POST /pilot/kep` → `executor/pilot/latas.py`. **Gyors:** Qwen4-35B az OpenRouteren (~2 mp, ~0,0001 USD/kép, adatgyűjtés nélküli szolgáltató; tartalék GLM Flash).
+**Privát:** ugyanez a modell a saját szerveren (`project-s-sajat-modell`, képfeldolgozóval; 20–50 mp), hibánál sem megy felhőbe. **Élő:** pár másodpercenként néz,
+csak újdonságnál szól, 5 perc után leáll. Toti bármely `rendszer-olvaso` kulcsával; 30 kép/perc, 1500/nap; a képet a szerver nem menti, a kamera az app háttérbe kerülésekor
+leáll, távolról nem indítható. A képen olvasott szöveg nem jut magától a Főnökhöz (csak az „Átadom a Főnöknek” gomb + küldés után). Mérés: `ugyek/s-pilot/eredmenyek/latas-meres-20261225.md`.
 **A rendszer gyors felülete (P1, 2026-12-24; élesítés után él):** négy fül: Kezdőlap, Beszélgetés, Munkák, Ügyek (`attekintes.py` → `cc_adat`; csak `rendszer-olvaso`
 tárral, különben 403). Az oldal előbb az eszközön tárolt legutóbbi képet mutatja az idejével, aztán frissít. A tulajdonos `rendszer-iro` táras kulcsával az üzenet a
 `kozpont.py` útján megy: személyes parancs (`parancs.py`, felismerés modell nélkül) → ismert kérdés (`gyorsut.py`) → minden más a Főnök háttérköre
