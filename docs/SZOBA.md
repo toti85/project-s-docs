@@ -56,6 +56,8 @@ python3 scripts/szoba_szolg.py sor indit MAPPA --munkater MAPPA [--elso fable] [
 python3 scripts/szoba_szolg.py sor allapot | sor allit | sor lep | sor fut
 ```
 
+A résztvevők modellje indításkor adható meg: `SZOBA_FABLE_MODELL=claude-sonnet-5-5 python3 scripts/szoba_szolg.py sor indit …` (a sor és a szoba egysége is megkapja; ugyanígy `SZOBA_ASTRA_MODELL`, `SZOBA_FABLE_PLAFON_USD`). Az alap a két egyenrangú társ: Fable 5.2 + Astra 6.3 (toti, 12-26: ez volt a leghatékonyabb).
+
 ### Folytatás
 
 A megállt szoba nem indul újra (a mag szerződése változatlan: bizonytalan kör után új mappa kell). A `folytat NÉV` ezt az új szobát hozza létre `<gyökér>-2`, `-3` … néven:
