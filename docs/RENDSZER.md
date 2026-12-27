@@ -289,7 +289,7 @@ Alapelvek:
   fájlt magától felveszi. Az asszisztens a helyi API-n át kezeli. Tartalmat toti választ; zárt warez-tracker automatizálása nincs.
 - **Telefonos értesítés** (`scripts/ertesites.py`, Web Push): a panel főoldalán bekapcsolható; értesít a feladat
   needs_acceptance/accepted/rejected/failed/waiting_human állapotánál és új rendszerlépés-kérésnél (csak azonosító, rövid cím,
-  állapot). VAPID-kulcs: `~/.config/project-s/ertesites/` (600). `ertesites proba|allapot`.
+  állapot). Szolgáltatásból küldve külön systemd-egység viszi (12-27: a háttérfolyamatot a systemd a hívó végén kilőtte, 0/20 → 20/20); napló cím nélkül: `~/.local/state/project-s/ertesites/kuldes.jsonl`. VAPID-kulcs: `~/.config/project-s/ertesites/` (600). `ertesites proba|allapot`.
 - **Feltöltés** (panel `/fel`): több fájl egyszerre, haladásjelzővel, fájlonként ≤60 GB, a szerver darabonként a lemezre írja.
   Célok: videótár (Mesék/Filmek/Sorozatok), `.torrent` → letöltés a választott kategóriába, `kozos/bejovo`, bármely ügy
   `munka/feltoltes/` mappája. Azonos nevet nem ír felül.
