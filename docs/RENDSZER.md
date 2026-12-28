@@ -574,7 +574,7 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
   és `kepesseg futtat rendszer-pillanat` modell nélkül adja egy ügy, illetve a rendszer állapotát.
 - **Reggeli lap (2026-12-24, `scripts/reggeli_lap.py`):** naponta 06:45-től (Europe/Budapest) árfolyam, szerver, mentések, éjszakai fejlesztések, totira váró tételek;
   panel: `/reggeli`. Az ügygazda köre készíti, biztosíték a `project-s-reggeli.timer`. Elavult vagy hiányzó adatnál szám helyett ezt írja. Az értesítésben tartalom nincs.
-- **Napi igazolás (`project-s-igazolas.service`):** a mentés épségét és az 5000 MB-os riasztási határt nézi; a 300 MB-os mérföldkő csak a `sikeres_nap` mezőbe számít.
+- **Napi igazolás (`project-s-igazolas.service`):** a mentés épségét és az 5000 MB-os riasztási határt nézi; a 2 GB-os mérföldkő csak a `sikeres_nap` mezőbe számít.
 - **Tanulás a sikerből (2026-12-24):** `scripts/kepesseg_tanulas.py ismetlodik | szemle | keszit <eset.json> --ki <mappa>`. Elfogadott, csak olvasó szkriptből képességjavaslatot
   készít, ha legalább két elfogadott feladat gépi szabálya igazolja, a visszajátszás az elfogadott eredményt adja, és eltérő paraméterrel is működik. A tanult képesség írás és
   kulcs nélküli névtérben fut (`scripts/kepesseg_homokozo.py`); az átvétel külön lépés. Így készült: `bounty-programok` (Immunefi), `mentes-valtozas` (miért nőtt a napi mentés).
