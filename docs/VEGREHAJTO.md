@@ -587,7 +587,7 @@ nem hamis; az elérhető oldalon hiányzó idézet „nincs az oldalon (most)”
   modell viszi a Főnököt (`sajat-fonok`), az ügygazda tervezését és a psx-lépéseket; az internet visszatértekor magától kilép. `be`: internet mellett is, a kifejezetten megadott végrehajtó marad.
   Soha nem kerül hozzá: átnézés, külső beadás, kutatás, idegen tartalom, `tartalek: false` lépés; ezek megvárják az internetet. Új ügyet ügyeletben az ügygazda nem nyit, és a toti döntésére váró ügyet
   nem tervezi tovább. Ügyeleti végrehajtók: `szabalyzat.json` `ugyeleti_vegrehajtok`.
-- **`sajat-fonok`:** kézzel is választható a beszélgetéseknél. Eszközei: parancs, fájl, művelet; a teljes hozzáférésű Főnökkel szemben MINDIG zárban fut, kulcsok nélküli környezettel, csak `sajat`
+- **`sajat-fonok`:** kézzel is választható a beszélgetéseknél. Eszközei: parancs, fájl, művelet; a teljes hozzáférésű Főnökkel szemben MINDIG zárban fut, kulcsok nélküli környezettel, saját klónban (`~/project-s-dev/<szál>-sajat`; kódváltozása nem megy magától átnézésre és élesítésre), csak `sajat`
   feladatot indíthat, root-lépést csak kérhet. A válasz alján géppel írt sor mutatja a tényleges eszközhívásokat (egy próbában eszköz nélkül állította, hogy titkot olvasott).
 - **Egyszerre egy `sajat` feladat indul** (négy párhuzamosan 13–17 perc volt darabonként, egyesével 3–8).
 - Mérés újra: `kozos/munka/sajat-modell/` (`letolt.sh qwen4`, `meres.py`, `osszesit.py`; nyers adat: `eredmenyek/`).
