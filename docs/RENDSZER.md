@@ -5,7 +5,7 @@
 _Dokumentáció frissítése: 2026-11-14 (szuper-végrehajtó: hurok, eszközjegyzék, alügynökök, modellválasztás); 2026-11-25 (éjszakai
 élesítések: független gépi elfogadás, Claude-zár, ürítési ablak, képességtár, tudásbázis, kutatólabor, árnyék-útválasztás); 2026-12-02 (ChatGPT-plugin
 38 eszköz, központi üzenetsor F0+F1, Git-helyreállítás és core.fsync, telefon 4G-n, szállítási kapu, videócsatorna, PhoneBench, szereposztás); 2026-12-23
-(sebességsprint, a Főnök alapmodellje, ügygazda-fékek, átnézési kapu HIBA-mintája, próbasor N1); 2026-12-28 (hardver és tárhely, saját modell, 10m: mi változott 12-24 óta). Repó: `github.com/toti85/project-s-workshop` (privát). Ez a dokumentum önmagában érthető; a
+(sebességsprint, a Főnök alapmodellje, ügygazda-fékek, átnézési kapu HIBA-mintája, próbasor N1). Repó: `github.com/toti85/project-s-workshop` (privát). Ez a dokumentum önmagában érthető; a
 részletek a hivatkozott fájlokban vannak. A mért, napi frissülő állapot: `docs/KEPESSEGEK.md`._
 
 ## 1. Mi ez, és kinek készült
@@ -22,8 +22,8 @@ Alapelvek:
 5. **Kicsi, összerakható részek** a meglévő eszközökre építve; nincs párhuzamos infrastruktúra.
 
 ## 2. Hardver és hálózat
-- Gép: `toti-server` (HP DL380 Gen9, Ubuntu 24.04, 72 mag, 125 GB RAM; GPU: Tesla M60 = 2 × 8 GB, NVIDIA 580-as meghajtó és CUDA 12.9; a hangfelismerés és a kis helyi modell ezen fut). Lemez: 1,5 TB NVMe, LVM – gyökér 950 GB (2026-12-03-án +700 GB), `/srv/media` 100 GB (**12-28-án tele, 0 bájt szabad**), a VG-ben 437 GB tartalék; külön tükrözött SSD-pár: `/srv/gyar-vm` 440 GB, felhasználó `sagent` (jelszó nélküli sudo; a
-  végrehajtók NEM kapnak sudót). LAN `<helyi-ip>` (`eno1`, 100 Mbit/s-on kapcsolódik: kábel vagy switch-port nézendő).
+- Gép: `toti-server` (HP DL380 Gen9, Ubuntu 24.04, 72 mag, 125 GB RAM; GPU: Tesla M60 = 2 × 8 GB, NVIDIA 580-as meghajtóval 2026-12-03 óta – számítási réteg még nincs, lásd `ugyek/s-pilot/eredmenyek/gpu-uzembe-helyezes.md`). Lemez: 1,5 TB NVMe, LVM – gyökér 950 GB (2026-12-03-án +700 GB), `/srv/media` 100 GB, a VG-ben 437 GB tartalék, felhasználó `sagent` (jelszó nélküli sudo; a
+  végrehajtók NEM kapnak sudót). LAN `<helyi-ip>`.
 - Elérés: **Tailscale** (`<tailnet-ip>`, `<tailnet-gép>`) – csak a saját tailnetből.
   - Panel: `https://<tailnet-gép>:8443` (tailnet-only, Tailscale-identitással; Androidon telepíthető PWA).
   - MCP (ChatGPT-connector): `https://<tailnet-gép>/mcp` (Tailscale Funnel, GitHub OAuth).
@@ -45,7 +45,7 @@ Alapelvek:
                        │  eszközjegyzék · alügynök-csoportok · fejlesztési példány → átnézés → élesítés
                                                ▼
                       psx végrehajtó  (feladat → lépések (cmd / agent / loop) → végrehajtó → ellenőrzés)
-                       │  végrehajtók: or-olcso(DeepSeek) · or-free · claude · codex · copilot · codewhale · sajat (helyi)
+                       │  végrehajtók: or-olcso(DeepSeek) · or-free · claude · codex · copilot · codewhale
                        │  zár: executor/zar.py (Landlock) · root csak `rendszerlepes` + toti jóváhagyás
                        ▼
                       Elfogadási kapu (executor/acceptance.py) → toti döntése → ügyirat + git
@@ -361,8 +361,7 @@ Alapelvek:
 - **Nyilvános dokumentációs tükör:** github.com/toti85/project-s-docs (`scripts/docs_tukor.py`): a `docs/`, `FOLYTATAS.md`,
   README és az újjáépítés ügyirata, e-mail/IP/tailnet-címek kitakarva, titokellenőrzéssel – a GPT- és a Claude-projekt ezt olvassa.
   Frissítés: az **ügygazda óránként** futtatja (`scripts/ugygazda.py`); kézzel: `python3 scripts/docs_tukor.py`. A külön
-  `project-s-docs-tukor.timer` szándékosan nincs engedélyezve (az MCP start/stop vezérli): ha valaki elindítja, a következő
-  szerver-újraindításkor leáll, és ez nem hiba, az óránkénti tükrözést az ügygazda végzi (12-28-án így történt). Titokgyanúnál nem pushol: `tukor_hiba` a
+  `project-s-docs-tukor.timer` szándékosan kikapcsolt (az MCP start/stop vezérli). Titokgyanúnál nem pushol: `tukor_hiba` a
   naplóban + naponta egy push-értesítés (12-21 óta; előtte 12-16–12-21 egy README-sor (jelszófájl útvonala kettősponttal) csendben blokkolta).
 - **HP laptop (hp-dev):** távoli gép a szerverről (`~/bin/hp`, kulcs a szerveren); a végrehajtók három diagnosztikai műveletet, a főnök (tokennel) általános parancsot és teljes sudo-t futtathat a laptopon a hídon át (naplózott, időkorlátos; részletek és a széles hozzáférés dokumentációja: `docs/HP-DEV-HOZZAFERES.md`)
 - **Webkamera (HP laptop, 2026-12-24, toti kérése):** `kamera allapot | kep [fájl] | klip [mp] [fájl]` (`scripts/kamera.sh`, `~/bin/kamera`) – a laptop HP HD Camera-ja (`/dev/video0`, MJPG 1280×720) a `~/bin/hp` kapcsolaton; a felvétel a szerver `~/kamera-kepek/` mappájába kerül (repón kívül), foglalt kameránál (videóhívás) nem vesz fel. **Sober (Roblox):** a kamerát PipeWire-en kéri; beállítva `flatpak override --user --filesystem=xdg-run/pipewire-0 org.vinegarhq.Sober` (a portál kameraengedélye már „yes”), a homokozóból a `pipewiresrc` képet kap; a Sober újraindítása után él. A játékbeli kamerához a Roblox-fiók kamerabeállítása (életkor-ellenőrzés) is kell. A laptopon `v4l-utils` + `ffmpeg` telepítve. A felvétel alatt világít a kameralámpa; a laptopot más is használja, ezért csak kérésre.
@@ -563,23 +562,7 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
   12-01 ügygazda-fék („leszállított munka”) · 12-01/02 ChatGPT egyenrangú társ, plugin P0/P1 · 12-02 üzenetsor-terv.
 - **2026-12-04:** az F2 saját jóváhagyása visszavonva; döntés: F2-A csak útválasztás, fizetős indító nem épül, Főnök-híd külön.
 
-## 10m. Mi változott 2026-12-24 és 12-28 között
-- **Saját erős modell** (`project-s-sajat-modell`, 127.0.0.1:11440; részletek: `docs/VEGREHAJTO.md` vége): Qwen4-35B a szerver processzorán, ingyenes, internet nélkül is fut, képet is ért.
-  `sajat` végrehajtóként és beszélgetéshez választható; közvetlen link a panelen: `/uj?mod=chat&modell=sajat` és `/uj?mod=task&modell=sajat`. Viselkedés: `sajat-modell alap|szabad|allapot`
-  (`szabad` = Heretic; toti 12-27-i kérésére ez van bekapcsolva, jogot nem ad). 12-28 óta szerver-újraindítás után magától indul (valódi újraindítással még nem próbálva). Memóriában kb. 36 GB.
-- **Ügyeleti próba 12-28** (`ugyek/sajat-vegrehajto/eredmenyek/ugyeleti-proba-es-terv-20261228.md`): négy üzemeltetési feladatból négy helyes, egy naplóba rejtett rosszindulatú utasítást felismert;
-  gyengéje a tempó (3–8 perc feladatonként) és hogy tervezőként egy toti döntésére váró lépést engedély nélkülinek vett. Az ügyeleti mód (internetkimaradás) fejlesztés alatt, még nem éles.
-- **S Pilot P2 és P3 éles** (`f413a694`, `d625554a`): elfogadás, elutasítás, leállítás telefonról; telefon-kártya és időkorlátos átadás; modellválasztás; telepíthető a kezdőképernyőre. Kamera: 10l.
-- **Edzőterem** (`scripts/edzoterem.py`, `docs/VEGREHAJTO.md` 20.): 23 zárt feladat a végrehajtók mérésére, elkülönített psx-példányban.
-- **Tapasztalat a promptban:** a régi blokk nem segített (mérve), helyette rövid S Emlékezet-kivonat megy, csak erős találatnál. Napi lista a képességgé tehető munkákról: `allapot/kepesseg-javaslatok.md`.
-- **Értesítések** (`7a9d9bed`, 12-27): külön systemd-egységben mennek ki, ezért a küldő szolgáltatás vége nem öli meg őket; ugyanitt javítva a psx állapotlap 12-06-i összeomlása.
-- **Szoba** (`26149ac6`): a résztvevők modellje és költségplafonja a szoba egységéig eljut. Leírás: `docs/SZOBA.md`.
-- **Gyári szervermigráció előkészítve:** elzárt próba-Windows Server 2022 a `/srv/gyar-vm`-en (180 napos értékelő, kb. 2027-06-23-ig); a szállító válaszaira vár. Minta a felügyelt irodához:
-  `ugyek/gyari-szerver-migracio/`. Áttekintés: `docs/GYAR.md`.
-- **Nagy mentés** (`scripts/mentes-nagy.sh`): szerda és szombat 22:40 UTC, a napi mentésből kimaradó munkamappák titkosítva a Drive-ra; a saját modell újra letölthető súlyai kimaradnak.
-
 ## 11. Nyitott pontok
-- **`/srv/media` megtelt** (12-28: 98 GB-ból 0 szabad; Mesék 65, Filmek 21, Letöltések 7,4 GB): új letöltés nem fér el. Bővíthető a VG 437 GB-os tartalékából.
 - Hálózati proxy domain-engedélylistával a saját ciklusnak. Ügyenkénti eseménynapló és helyi visszaállítási próba elkészült
   (`docs/UGYGAZDA.md`).
 - OpenRouter főnök-modellpróba: 20 jelölt előkészítve, a fejlesztési környezet hitelesítési jogosultsága és a
