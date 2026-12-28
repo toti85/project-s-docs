@@ -580,7 +580,4 @@ nem hamis; az elérhető oldalon hiányzó idézet „nincs az oldalon (most)”
 - **Bekötés (kritikus kapu, két átnéző):** `executor/psx.py` ADAPTERS: `LoopAdapter("sajat", "sajat")`, GYARTO: `"sajat": "alibaba"`;
   `executor/kapacitas.py` költségtípus: `"sajat": "ingyenes"`. Csak kifejezett `providers`-szel vagy a lánc utolsó elemeként, egyszerre egy feladat.
 - **GPU-s mód** (`PS_SAJAT_MOD=gpu`): 5,2 GB az 1. GPU-n a Whisper mellett; a Whisper lassulása nincs mérve, ezért nem alap.
-- **Viselkedés váltása (12-27, toti kérése):** `sajat-modell szabad` | `alap` | `allapot` (`scripts/sajat_modell.py`), újraindítás nélkül, tartósan. `szabad` = OS-Software Heretic-v3 LoRA
-  (Apache 2.0, 200 MB, rögzített összeg): nem tagad meg kérést. Minden `sajat` út ezt kapja (S Pilot, Főnök-választó, psx, kamera Privát). **Jogot nem ad:** a zár, a titkok, a közvetítő és a kapu
-  változatlan. Idegen tartalmat (web, levél) feldolgozó feladatot `szabad` módban ne kapjon. Minőségmérés még nincs; egy próbában angol szavak keveredtek a magyar válaszba.
 - Mérés újra: `kozos/munka/sajat-modell/` (`letolt.sh qwen4`, `meres.py`, `osszesit.py`; nyers adat: `eredmenyek/`).
