@@ -2,7 +2,7 @@
 
 # Folytatás – hol tartunk
 
-_Utolsó frissítés: 2026-12-28 21:30 UTC (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
+_Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
 
 > **A teljes rendszer leírása: `docs/RENDSZER.md`.** **Új munkamenet:** a `CLAUDE.md` automatikusan betöltődik. Utána: `ugy lista`, majd a kért ügy
 > (`ugy allapot <ügy>`, `ugy folytat <ügy>`). Rendszerellenőrzés: `systemctl status project-s-rc`,
@@ -13,17 +13,7 @@ _Utolsó frissítés: 2026-12-28 21:30 UTC (Claude Code) – a legfrissebb „HO
 > **Nyitott stratégiai javaslat (toti, 2026-12-17; a stabilitási javítás és a verseny UTÁN):** a „meglévőt előbb” munkamód ne csak a Claude Code-é legyen, hanem minden végrehajtóé, modelltől függetlenül; új modul nélkül, előbb feltárás. Gyorsfelmérés 12-17: (1) a Főnök-szál promptja kapja az ASSZISZTENS.md-t, a FOLYTATAS.md első 12 000 karakterét és a KEPESSEGEK.md-t, a RENDSZER.md-t és a CLAUDE.md-t nem; az `ugy inditas` feladata az ügyiratot + tapasztalati blokkot kap, rendszerismeretet nem; a közvetlen psx-feladat semmit (`executor/beszelgetes.py` ~324, `scripts/ugy.py` 255–280). (2) a tapasztalati keresés (`scripts/tapasztalat.py prompt_resz`) automatikus az `ugy inditas`-nál, a Főnök-szálnál és a közvetlen psx-nél nem; a 12-06-i felülvizsgálat szerint a végrehajtók 0/1070-szer használták. (3) az élesítési kapu (`scripts/elesites.py`) nem ellenőrzi a dokumentáció frissülését; csak az MCP-eszköztábla teszt létezik. „Az érettséget az mutatja, mennyire megbízhatóan használja, amit már tud.”
 > **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
 
-## ⏭️ HOL TARTUNK (2026-12-28 20:10 UTC) – SAJÁT MODELL ÜGYELETESNEK, 1. CSOMAG JAVÍTÁS ALATT
-- **Cél (toti, 12-28, „Mehet”):** internetkimaradáskor – vagy kézi választásra internet mellett is – a saját modell vigye a Főnök, az ügygazda és a végrehajtó szerepét. Jogkör: rögzített, naplózott
-  műveletek, minden másra engedélykérés; korlátlan root nincs. Terv és mérés: `ugyek/sajat-vegrehajto/eredmenyek/ugyeleti-proba-es-terv-20261228.md`.
-- **1. csomag: NEM ÉLES, az 5. átnézési körön** (klón: `~/project-s-dev/ugyelet`, ág `ugyelet-1` @ `3243a1a0`, GitHubon is; a 4. kör három hibája javítva; átnézések: t20261228-212453-9febce + t20261228-212453-7193cf).
-  **Teljes átadás bármelyik végrehajtónak: `ugyek/sajat-vegrehajto/eredmenyek/ATADAS-ugyelet-20261228.md`** (leletek, javítások, pontos következő lépés). Folytatás, ha Claude kerete elfogyott:
-  `psx submit ugyek/sajat-vegrehajto/munka/folytatas-ugyelet.json` (codex → codewhale → sajat). Élesítés csak a kétátnézős kapun.
-- **Utána:** közvetítő bővítése (több szolgáltatás, hálózat, lemez) → panel elérése internet nélkül (nyitott tételek az ügyben) → főpróba (10 hiba, legalább 9 megoldva, kár nélkül).
-- **12-28-i újraindítás:** a saját modell nem indult magától, javítva. A docs-tükör időzítője is leállt: ez szándékos beállítás, az ügygazda óránként tükröz.
-- **Figyelni:** `/srv/media` tele van.
-
-## Korábban (2026-12-24 06:30 UTC) – ZÁR-CSOMAG ÉLES, KÖZVETÍTŐ KÉSZÜL
+## ⏭️ HOL TARTUNK (2026-12-24 06:30 UTC) – ZÁR-CSOMAG ÉLES, KÖZVETÍTŐ KÉSZÜL
 - **Gyári szervermigráció:** a próba-Windows (Server 2022, elzárva, 180 nap) fut a toti-serveren (`ugyek/gyari-szerver-migracio/eredmenyek/proba-windows-20261225.md`); vár: Miroslav válaszai.
 - **S Pilot kamera** (12-25, toti kérése; nem kritikus, közvetlen; visszaállítás: `elozo-kozvetlen-pilot-kamera-20261225`): a telefon kameráján át lát a Pilot, Gyors / Privát / Élő mód (`docs/RENDSZER.md` 10l).
 - **Webkamera használható** (12-24, toti kérése): `kamera kep` / `kamera klip 5` – a HP laptop kamerája a szerverről, képek a `~/kamera-kepek/`-ben (`docs/RENDSZER.md`).
