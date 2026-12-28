@@ -585,7 +585,8 @@ nem hamis; az elérhető oldalon hiányzó idézet „nincs az oldalon (most)”
   változatlan. Idegen tartalmat (web, levél) feldolgozó feladatot `szabad` módban ne kapjon. Minőségmérés még nincs; egy próbában angol szavak keveredtek a magyar válaszba.
 - **Ügyeleti mód (toti, 2026-12-28):** `ugyelet allapot|auto|be|ki` (`executor/ugyelet.py`). `auto` (alap): ha legalább 2 perce egyik külső szolgáltató sem érhető el, a saját
   modell viszi a Főnököt (`sajat-fonok`), az ügygazda tervezését és a psx-lépéseket; az internet visszatértekor magától kilép. `be`: internet mellett is, a kifejezetten megadott végrehajtó marad.
-  Soha nem kerül hozzá: átnézés, külső beadás, kutatás, idegen tartalom, `tartalek: false` lépés; ezek megvárják az internetet. Új ügyet ügyeletben az ügygazda nem nyit, és a toti döntésére váró ügyet
+  Magától soha nem kerül hozzá: átnézés, külső beadás, kutatás, idegen tartalom; ügyeleti átvétellel `tartalek: false` lépés sem; ezek megvárják az internetet. Ha valaki egyedül a
+  `sajat` végrehajtót kéri, az a kérés él. A munkáját kérésre más gyártójú, előfizetéses ellenőr nézi meg. Új ügyet ügyeletben az ügygazda nem nyit, és a toti döntésére váró ügyet
   nem tervezi tovább. Ügyeleti végrehajtók: `szabalyzat.json` `ugyeleti_vegrehajtok`.
 - **`sajat-fonok`:** kézzel is választható a beszélgetéseknél. Eszközei: parancs, fájl, művelet; a teljes hozzáférésű Főnökkel szemben MINDIG zárban fut, kulcsok nélküli környezettel, saját klónban (`~/project-s-dev/<szál>-sajat`; kódváltozása nem megy magától átnézésre és élesítésre), csak `sajat`
   feladatot indíthat, root-lépést csak kérhet. A válasz alján géppel írt sor mutatja a tényleges eszközhívásokat (egy próbában eszköz nélkül állította, hogy titkot olvasott).
