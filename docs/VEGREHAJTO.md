@@ -569,9 +569,9 @@ nem hamis; az elérhető oldalon hiányzó idézet „nincs az oldalon (most)”
   Indok: a make.fun-beadásokat (11-29 éjjel) a tartalékolás miatt a DeepSeek végezte – claim kód a jelentésben, másolt kód beadva, hibás táblázat.
   A védettséget csak a szerveroldali beküldési út adhatja (a spec `tartalek_bekuldes` mezőjét a psx.submit eldobja).
 
-## Saját erős modell (látással 2026-12-25 óta: `mmproj`, S Pilot kamera; 2026-12-24, KIKAPCSOLVA – tartalék végrehajtó, ha az OpenRouter-egyenleg vagy az internet kiesik)
+## Saját erős modell (látással 2026-12-25 óta: `mmproj`, S Pilot kamera; 2026-12-24; 12-28 óta magától indul – tartalék végrehajtó, ha az OpenRouter-egyenleg vagy az internet kiesik)
 - Qwen4-35B-A3B Q4_K_M (Apache 2.0) llama.cpp b13683-mal, CPU-n: `scripts/sajat-modell-indit.sh` → 127.0.0.1:11440; profil: `sajat`
-  (`executor/modellek.json`); egység-tervezet: `install/systemd-user/project-s-sajat-modell.service` (`[Install]` nélkül, magától nem indul).
+  (`executor/modellek.json`); egység: `install/systemd-user/project-s-sajat-modell.service` (12-28 óta újraindítás után magától indul, kb. 1,5 perc betöltés).
 - **Mért minőség (21 feladat, 1 futás):** 17/21; kódjavítás rejtett teszttel 5/6 (95–650 s), a mai 4B modell 6/21 és 0/6. Sebesség CPU-n
   MTP-vel kb. 63–75 be / 10–12 ki token/s, az 1. GPU-val 167 / 18; 20 ezer tokenes bemenet 320 s, illetve 124 s.
 - **Átnézésre korlátozottan:** 6 hibás diffből 4-et talált meg. Ha a gondolkodási keret (3000 token) elfogy, jellemzően „ELFOGADHATO”-t ír:
@@ -580,4 +580,7 @@ nem hamis; az elérhető oldalon hiányzó idézet „nincs az oldalon (most)”
 - **Bekötés (kritikus kapu, két átnéző):** `executor/psx.py` ADAPTERS: `LoopAdapter("sajat", "sajat")`, GYARTO: `"sajat": "alibaba"`;
   `executor/kapacitas.py` költségtípus: `"sajat": "ingyenes"`. Csak kifejezett `providers`-szel vagy a lánc utolsó elemeként, egyszerre egy feladat.
 - **GPU-s mód** (`PS_SAJAT_MOD=gpu`): 5,2 GB az 1. GPU-n a Whisper mellett; a Whisper lassulása nincs mérve, ezért nem alap.
+- **Viselkedés váltása (12-27, toti kérése):** `sajat-modell szabad` | `alap` | `allapot` (`scripts/sajat_modell.py`), újraindítás nélkül, tartósan. `szabad` = OS-Software Heretic-v3 LoRA
+  (Apache 2.0, 200 MB, rögzített összeg): nem tagad meg kérést. Minden `sajat` út ezt kapja (S Pilot, Főnök-választó, psx, kamera Privát). **Jogot nem ad:** a zár, a titkok, a közvetítő és a kapu
+  változatlan. Idegen tartalmat (web, levél) feldolgozó feladatot `szabad` módban ne kapjon. Minőségmérés még nincs; egy próbában angol szavak keveredtek a magyar válaszba.
 - Mérés újra: `kozos/munka/sajat-modell/` (`letolt.sh qwen4`, `meres.py`, `osszesit.py`; nyers adat: `eredmenyek/`).
