@@ -37,7 +37,7 @@ _Utolsó frissítés: 2026-12-24 01:30 UTC (Claude Code) – a legfrissebb „HO
   kell a Főnökhöz: `pilot eszkoz uj toti <név> --tar szemelyes,rendszer-olvaso,rendszer-iro` (ő adja ki, a kulcs egyszer látszik). Terv: `ugyek/s-pilot/eredmenyek/pilot-kozpont-terv-20261224.md`.
   **P2** (teendők koppintásra) készül: `~/project-s-dev/pilot-p2`. A szerepcsomag (`nap-pilot-szerep`, `7bdbfe35`) félretéve: a főnök és Katya később, nagyjából mindent láthatnak.
 - **Saját erős modell ÉLES** (`5de45099` kapun, `e80dcfea` gyors úton): Qwen4-35B-A3B CPU-n, ingyen, internet nélkül; 17/21 feladat (a régi 4B: 6/21). `sajat` végrehajtó az alaplánc végén (élő próba:
-  kódjavítás 2,5 perc), és a Főnök-választóban beszélgetésre. Fut: `project-s-sajat-modell` (nincs automatikus indulás újraindítás után). Kapus átnézőnek nem jó. Leírás: `docs/VEGREHAJTO.md` vége.
+  kódjavítás 2,5 perc), és a Főnök-választóban beszélgetésre. Fut: `project-s-sajat-modell` (12-28 óta magától indul újraindítás után, a választott móddal; visszaállítás: `elozo-kozvetlen-sajat-modell-autostart-20261228`). Kapus átnézőnek nem jó. Leírás: `docs/VEGREHAJTO.md` vége.
 - **Edzőterem és a végrehajtók javítása ÉLES** (`docs/VEGREHAJTO.md` 20.): lassú válasz nem ejti ki az egyetlen modellt, önellenőrzés lezárás előtt.
 - **S Pilot P3 ÉLES** (`d625554a`, kapun; S Bridge-szolgáltatás is frissítve, előző: `~/.local/opt/sbridge/sbridge_szerver.py.elozo-20261225`): telefon-kártya, átadás 30/60 percre, modellválasztás, rendezett
   Kezdőlap. Telepíthető a kezdőképernyőre (`e4e1523a`), a fülsor a telepített appban is látszik (`5be1b037`). A Pilotból indított átadás élőben kipróbálva (toti, 12-25 07:28).
