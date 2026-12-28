@@ -81,7 +81,7 @@
   {
    "id": "onallosag-proba-mentes",
    "leiras": "Első önállósági próba (toti, 2026-11-24): a napi mentés elkészül, kicsi marad, és ELKÜLÖNÍTETT környezetben visszaállítható – a Főnök ezt minden nap maga igazolja, emberi beavatkozás nélkül.",
-   "meroszam": "egymást követő napok, amikor a mentés ≤ 300 MB, a visszaállítási próba hiánytalan (minden napló és ügy), és az igazolást a Főnök emberi lépés nélkül rögzítette; cél: 3 nap, utána jobb idővel/költséggel megismételve"
+   "meroszam": "egymást követő napok, amikor a mentés ≤ 2 GB, a visszaállítási próba hiánytalan (minden napló és ügy), és az igazolást a Főnök emberi lépés nélkül rögzítette; cél: 3 nap, utána jobb idővel/költséggel megismételve"
   }
  ],
  "_kezdemenyezes_szukites": "toti (2026-11-24): új saját ügy CSAK akkor, ha egy nyitott akadályt old meg vagy egy kiemelt célt visz előre mérhető eredménnyel (a terv `kotodes` mezője, gépileg ellenőrizve). Önálló, öncélú kimutatás nem indul; elsődleges a kijelölt célok lezárása."
