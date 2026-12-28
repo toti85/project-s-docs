@@ -583,11 +583,4 @@ nem hamis; az elérhető oldalon hiányzó idézet „nincs az oldalon (most)”
 - **Viselkedés váltása (12-27, toti kérése):** `sajat-modell szabad` | `alap` | `allapot` (`scripts/sajat_modell.py`), újraindítás nélkül, tartósan. `szabad` = OS-Software Heretic-v3 LoRA
   (Apache 2.0, 200 MB, rögzített összeg): nem tagad meg kérést. Minden `sajat` út ezt kapja (S Pilot, Főnök-választó, psx, kamera Privát). **Jogot nem ad:** a zár, a titkok, a közvetítő és a kapu
   változatlan. Idegen tartalmat (web, levél) feldolgozó feladatot `szabad` módban ne kapjon. Minőségmérés még nincs; egy próbában angol szavak keveredtek a magyar válaszba.
-- **Ügyeleti mód (toti, 2026-12-28):** `ugyelet allapot|auto|be|ki` (`executor/ugyelet.py`). `auto` (alap): ha legalább 2 perce egyik külső szolgáltató sem érhető el, a saját
-  modell viszi a Főnököt (`sajat-fonok`), az ügygazda tervezését és a psx-lépéseket; az internet visszatértekor magától kilép. `be`: internet mellett is, a kifejezetten megadott végrehajtó marad.
-  Soha nem kerül hozzá: átnézés, külső beadás, kutatás, idegen tartalom, `tartalek: false` lépés; ezek megvárják az internetet. Új ügyet ügyeletben az ügygazda nem nyit, és a toti döntésére váró ügyet
-  nem tervezi tovább. Ügyeleti végrehajtók: `szabalyzat.json` `ugyeleti_vegrehajtok`.
-- **`sajat-fonok`:** kézzel is választható a beszélgetéseknél. Eszközei: parancs, fájl, művelet; a teljes hozzáférésű Főnökkel szemben MINDIG zárban fut, kulcsok nélküli környezettel, csak `sajat`
-  feladatot indíthat, root-lépést csak kérhet. A válasz alján géppel írt sor mutatja a tényleges eszközhívásokat (egy próbában eszköz nélkül állította, hogy titkot olvasott).
-- **Egyszerre egy `sajat` feladat indul** (négy párhuzamosan 13–17 perc volt darabonként, egyesével 3–8).
 - Mérés újra: `kozos/munka/sajat-modell/` (`letolt.sh qwen4`, `meres.py`, `osszesit.py`; nyers adat: `eredmenyek/`).
