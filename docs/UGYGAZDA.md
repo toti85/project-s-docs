@@ -216,7 +216,7 @@ Az elakadt saját ügy nem foglalja a kezdeményezési helyet; `sajat-elakadt:<�
 - **Kötődés:** új saját ügy terve `kotodes` mezőt kér (`tipus`: `akadaly` | `kiemelt_cel`, `hivatkozas`, `meroszam`); a
   `kotodes_hiba` elutasítja, ha a hivatkozás nem nyitott akadály (meg nem oldott elakadás, döntési tétel vagy `elakadt` ügy), nem
   `kiemelt_celok`-beli cél, vagy nincs mérőszám (`ugygazda/szabalyzat.json` `_kezdemenyezes_szukites`).
-- **Kiemelt cél:** `onallosag-proba-mentes` – a napi mentés ≤ 2 GB, elkülönítetten hiánytalanul visszaállítható, és ezt a Főnök
+- **Kiemelt cél:** `onallosag-proba-mentes` – a napi mentés ≤ 300 MB, elkülönítetten hiánytalanul visszaállítható, és ezt a Főnök
   emberi lépés nélkül igazolja; mérőszám: egymást követő ilyen napok, cél 3 nap (`szabalyzat.json` `kiemelt_celok`).
 - **Képességtár a tervezőben:** a kezdeményező tervező bemenete a `kepessegtar` (`_kepessegtar`: tesztelt képességek) – ami megvan,
   azt ne építse újra.
