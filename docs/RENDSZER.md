@@ -568,8 +568,10 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
   `sajat` végrehajtóként és beszélgetéshez választható; közvetlen link a panelen: `/uj?mod=chat&modell=sajat` és `/uj?mod=task&modell=sajat`. Viselkedés: `sajat-modell alap|szabad|allapot`
   (`szabad` = Heretic; toti 12-27-i kérésére ez van bekapcsolva, jogot nem ad). 12-28 óta szerver-újraindítás után magától indul (valódi újraindítással még nem próbálva). Memóriában kb. 36 GB.
 - **Ügyeleti próba 12-28** (`ugyek/sajat-vegrehajto/eredmenyek/ugyeleti-proba-es-terv-20261228.md`): négy üzemeltetési feladatból négy helyes, egy naplóba rejtett rosszindulatú utasítást felismert;
-  gyengéje a tempó (3–8 perc feladatonként) és hogy tervezőként egy toti döntésére váró lépést engedély nélkülinek vett. Az ügyeleti mód (`ugyelet auto|be|ki`,
-  internetkimaradásra) fejlesztés alatt, **még nem éles**; állása és átadása: `ugyek/sajat-vegrehajto/eredmenyek/ATADAS-ugyelet-20261228.md`.
+  gyengéje a tempó (3–8 perc feladatonként) és hogy tervezőként egy toti döntésére váró lépést engedély nélkülinek vett. **Az ügyeleti mód 12-29 óta éles** (`0ec67fdf`,
+  visszaállítás: `elozo-20261229-080254`): `ugyelet auto|be|ki|allapot`; legalább 2 perces, ismételten mért internetkimaradáskor a saját modell viszi a Főnököt, az ügygazda tervezését és a rutinmunkát,
+  utána magától visszavált; `be`: internet mellett is. Főnökként kézzel is választható (`/uj?mod=chat&modell=sajat-fonok`), mindig zárban. Részletek: `docs/VEGREHAJTO.md` vége. Valódi kimaradásban még
+  nem próbáltuk, a hálózatot és a panelt még nem tudja helyreállítani.
 - **S Pilot P2 és P3 éles** (`f413a694`, `d625554a`): elfogadás, elutasítás, leállítás telefonról; telefon-kártya és időkorlátos átadás; modellválasztás; telepíthető a kezdőképernyőre. Kamera: 10l.
 - **Edzőterem** (`scripts/edzoterem.py`, `docs/VEGREHAJTO.md` 20.): 23 zárt feladat a végrehajtók mérésére, elkülönített psx-példányban.
 - **Tapasztalat a promptban:** a régi blokk nem segített (mérve), helyette rövid S Emlékezet-kivonat megy, csak erős találatnál. Napi lista a képességgé tehető munkákról: `allapot/kepesseg-javaslatok.md`.
