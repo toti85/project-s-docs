@@ -2,7 +2,7 @@
 
 # Szoba v1 – szerződés
 
-A panel AI-csevegés és Szoba nézetében az „Új páros szoba” név és cél alapján két külön Git-klónt készít a szerver repójából (git clone --shared, a szobák .munkater mappájában). Fable kezd, legfeljebb 6 kör, körönként 900 másodperc. A „Futtató indítása” indítja a munkát. Az „Új csevegés a saját modellel” a külön beszélgetésindítót nyitja a sajat modellel.
+A panel AI-csevegés és Szoba nézetében az „Új páros szoba” név és cél alapján két külön Git-klónt készít a szerver repójából (git clone --local --dissociate, a szobák .munkater mappájában). Fable kezd, legfeljebb 6 kör, körönként 900 másodperc. A „Futtató indítása” indítja a munkát. Az „Új csevegés a saját modellel” a külön beszélgetésindítót nyitja a sajat modellel.
 
 Egy külön, privát állapotmappa szobánként. A két munkafa alapból a mappa szülőjének `astra/` és `fable/` alkönyvtára. Indításkor felülírhatók. A mappa megbízható, szerveroldali beállítás. A panel ne fogadjon útvonalat, munkamenet-azonosítót vagy adaptert az üzenetből.
 
