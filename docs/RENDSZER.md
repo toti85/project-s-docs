@@ -576,6 +576,7 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
 - **Edzőterem** (`scripts/edzoterem.py`, `docs/VEGREHAJTO.md` 20.): 23 zárt feladat a végrehajtók mérésére, elkülönített psx-példányban.
 - **Tapasztalat a promptban:** a régi blokk nem segített (mérve), helyette rövid S Emlékezet-kivonat megy, csak erős találatnál. Napi lista a képességgé tehető munkákról: `allapot/kepesseg-javaslatok.md`.
 - **Értesítések** (`7a9d9bed`, 12-27): külön systemd-egységben mennek ki, ezért a küldő szolgáltatás vége nem öli meg őket; ugyanitt javítva a psx állapotlap 12-06-i összeomlása.
+- **Új csevegés és új páros szoba a panelről** (12-29, `331a0970`, Codex írta; visszaállítás: `elozo-kozvetlen-szoba-panel-20261229`): Control Center → Beszélgetések (AI). A szoba munkája külön indul.
 - **Szoba** (`26149ac6`): a résztvevők modellje és költségplafonja a szoba egységéig eljut. Leírás: `docs/SZOBA.md`.
 - **Gyári szervermigráció előkészítve:** elzárt próba-Windows Server 2022 a `/srv/gyar-vm`-en (180 napos értékelő, kb. 2027-06-23-ig); a szállító válaszaira vár. Minta a felügyelt irodához:
   `ugyek/gyari-szerver-migracio/`. Áttekintés: `docs/GYAR.md`.
