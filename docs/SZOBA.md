@@ -103,16 +103,20 @@ A **Beszélgetések (AI) → Új csevegőszoba** útvonalon név és legalább e
 
 ### Modellpróba
 
-A szerveren a repó gyökerében az üzemeltető futtatja a `python3 scripts/cseveges.py proba` parancsot. **Élő hívásokat indít**, a fizetős modellek költségét a próba külön méri. A `beszelgetes.panel_agyak` által elérhető, önálló szöveges adapterrel rendelkező modellek kapnak magyar próbakérdést. Az OpenRouter azonosítók egyszer szerepelnek, a Főnök és a CodeWhale nem szöveges adapterek. A választóban látható az árkategória és a kizárás oka. Elérhetőség vagy modell változásakor ismételd meg a próbát.
+A szerveren a repó gyökerében az üzemeltető futtatja a `python3 scripts/cseveges.py proba` parancsot. **Élő hívásokat indít**, a fizetős modellek költségét a próba külön méri. A `beszelgetes.panel_agyak` által elérhető, önálló szöveges adapterrel rendelkező modellek kapnak magyar próbakérdést. Az OpenRouter-azonosítók egyszer szerepelnek. A Saját-Főnök és a CodeWhale beszélgetési próbája az alapmodelljüket használja, a munkaút jogosultságait ez a próba nem ellenőrzi. A választóban látható az árkategória és a kizárás oka. Elérhetőség vagy modell változásakor ismételd meg a próbát.
 
 A `$PS_STATE_DIR/cseveges` (alapból `~/.local/state/project-s/cseveges`) könyvtárban a `probak.json` tartalmazza az eredményt, a magyar köszönés ellenőrzését, az időt és az USD-költséget. A teljes próbaválasz nincs benne. A szobák külön JSON-fájlok, íráskor fájlzárral és atomikus cserével. Az archívum megőrzi a beszélgetést.
 
 ### Válaszok és költség
 
-A szerver minden címzettnek külön `ps-csevego-*.service` egységet indít. A modell a kérdésig rögzített beszélgetés utolsó 24 000 karakterét kapja. A hibasorokat kihagyjuk. A válaszok érkezési sorrendben kerülnek a naplóba. Az eltávolítás, leállítás és archiválás érvényteleníti a függő válaszokat és leállítást kér az egységektől. Másik rendszerindítás vagy 500 másodperc után a megmaradt függő sor félbeszakadtként jelenik meg. Újrapróbálni kézzel lehet, az eredeti kérdésig látott előzményekkel.
+A Küldés gombbal a szerver minden címzettnek külön `ps-csevego-*.service` egységet indít. A modell a kérdésig rögzített beszélgetés utolsó 24 000 karakterét kapja. A hibasorokat kihagyjuk. A válaszok érkezési sorrendben kerülnek a naplóba. Az eltávolítás, leállítás és archiválás érvényteleníti a függő válaszokat és leállítást kér az egységektől. Másik rendszerindítás vagy 500 másodperc után a megmaradt függő sor félbeszakadtként jelenik meg. Újrapróbálni kézzel lehet, az eredeti kérdésig látott előzményekkel.
 
-Az adapterek (`scripts/csevego_modell.py`) csak szöveget adnak vissza. A helyi modell és az OpenRouter üres eszközlistát kap, a saját modell helyét várakozás nélkül foglaljuk. A Claude és a Copilot üres eszközkészlettel fut, a Codex olvasási módban, szűk zárral és letiltott shell-, web-, alkalmazás- és többügynökös funkciókkal. A szerver a modell szövegét nem értelmezi műveletként.
+A Küldés és a reakciókör szöveges adapterei (`scripts/csevego_modell.py`) csak szöveget adnak vissza. A helyi modell és az OpenRouter üres eszközlistát kap, a saját modell helyét várakozás nélkül foglaljuk. A Claude és a Copilot üres eszközkészlettel fut, a Codex olvasási módban, szűk zárral és letiltott shell-, web-, alkalmazás- és többügynökös funkciókkal. A szerver a modell szövegét nem értelmezi műveletként.
 
-Szobánként 0,50 USD a fizetős keret. Küldés előtt a szerver a bemenet UTF-8 mérete, 512 token ráhagyás, 1536 kimeneti token és a szolgáltatóhoz is továbbított árplafon alapján foglal. A válasz után a ténylegesen jelentett összeg számít. Ismeretlen költségnél a lefoglalt összeg zárolva marad, külön látszik. Az előfizetéses és ingyenes válaszokat a dollárkeret nem tiltja le.
+A fizetős keret alapból szobánként 0,50 USD, a Résztvevők alatt módosítható. Szöveges küldés előtt a szerver a bemenet UTF-8 mérete, 512 token ráhagyás, 1536 kimeneti token és a szolgáltatóhoz is továbbított árplafon alapján foglal. A válasz után a ténylegesen jelentett összeg számít. Ismeretlen költségnél a lefoglalt összeg zárolva marad, külön látszik. Az előfizetéses és ingyenes válaszokat a dollárkeret nem tiltja le.
 
 Offline ellenőrzés álmodellekkel és 393 px széles Chromium-ablakban a `python3 scripts/test_cseveges.py` paranccsal végezhető.
+
+### Oldjátok meg
+
+A [soros munkamenet](CSEVEGO-MUNKA.md) a meglévő Főnök-agyakat használja. A közös munkapéldányt egy résztvevő írhatja egyszerre. A saját Főnök a külön `-sajat` klónjában marad. A szoba hat átadás vagy résztvevőnként két kör után megáll.
