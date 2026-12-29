@@ -107,3 +107,15 @@ A „Beszélgetések (AI)” nézet tetején (külön menüpont nincs; `#/szobak
 A Ma képernyőről nyíló `#/dontesek` a `GET /cc/api/dontesek` pillanatképét mutatja. A forrás az ügygazda `allapot.json` fájljának `dontesi_sor` mezője. Az összesítés és a nézet csak olvas. A panel a nyers parancsokat elhagyja, a szöveget szűri. Csoporton belül ügyenként nyithatók meg az eredeti tételek. Az „Az ügy összes tétele” gomb a többi csoportban is erre az ügyre szűr.
 
 A sorrend típusalapú. A figyelők és az időzítőhibák külön műszaki blokkba kerülnek, a motor függő darabszáma ezeket is tartalmazza. Az érintett nyitott ügyek száma az újratervezés lehetséges akadályát jelzi, egy ügy több csoportban is szerepelhet. A valószínűleg már nem aktuális tételeknél látható az állapot vagy a kapcsolódó naplóesemény. Egy másik feladat elfogadása önmagában nem elég az átsoroláshoz.
+
+## Csevegőszobák
+
+A **Beszélgetések (AI)** lap tetején az **Új csevegőszoba** gombbal adj nevet, majd pipáld ki a résztvevőket. Szürke modellnél a választó mutatja az okot. A [szobapróba és az adapterek leírása](SZOBA.md) tartalmazza az üzemeltetési lépéseket.
+
+- A **Résztvevők** gombbal válasz közben is módosítható a tagság. Az új tag a következő megszólításakor megkapja az előzmények végét. A kilépés után a korábbi válaszok olvashatók maradnak.
+- A **Küldés** gombbal alapesetben mindenki válaszol. A név előtti pipa vagy az üzenetben az `@Claude` alak szűkíti a kört. Együtt használva mindkét módon megjelölt címzettek megkapják a kérdést.
+- A **Reagáljanak egymásra** gomb egyszer kér választ minden tagtól. A **Leállítás** az összes futó választ megszakítja. Az **Újrapróbálom** csak az érintett modellhez küldi újra a kérdést. Archiválás után a szoba a lista Archívum részéből olvasható.
+
+A nézet útvonala `#/cseveges/<id>`, kódja `cc-cseveges.js`. A `/cc/api/csevegesek`, `/cc/api/cseveges?id=…` és `/cc/api/csevego_modellek` adatokat olvas. A jeggyel védett `/cc/api/muvelet` végponton a `cseveges` művelet `mit` mezője lehet `uj`, `tagok`, `megold`, `kuld`, `reakcio`, `stop`, `ujra` vagy `archiv`. A név és az üzenet a műveletnaplóból kizárt `tartalom` mezőben érkezik. A szoba a futó válaszok alatt 1,5 másodpercenként frissül.
+
+Az **Oldjátok meg** a szoba egészéből választ végrehajtót, a címzettpipák a **Küldés** gombra vonatkoznak. A munka a meglévő Főnök-jogokkal zajlik, egyszerre egy modell dolgozik. A rendszer az átadásokat, a megállás okát és az utolsó eredményt megőrzi. A válasz mellett a futási idő, a dollárköltség és ha mérhető, az eszközhívások száma jelenik meg. Az előfizetéses használat a szoba dollárkeretéből 0 USD-t von le. A **Résztvevők** alatt a keret módosítható, 0 USD-vel a fizetős hívások letilthatók. A már elindult hívások díja meghaladhatja a beállított összeget.
