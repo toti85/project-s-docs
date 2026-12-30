@@ -29,6 +29,8 @@ Alapelvek:
   - MCP (ChatGPT-connector): `https://<tailnet-gép>/mcp` (Tailscale Funnel, GitHub OAuth).
   - SSH: `toti@<tailnet-ip>`, onnan a parancsok (`ugy`, `psx`, `ata`, …) a `sagent` fiók alatt futnak.
   - Claude Code Remote Control: `project-s-rc.service` (tmux `toti-server-tmux`) – ezen keresztül beszél toti Claude-dal.
+- **iLO 4** (távoli bekapcsolás, akkor is él, ha a gép ki van kapcsolva): `https://<helyi-ip>`, csak a helyi hálózatról; 12-30-ig a szerver címén (.89) volt, ütközés miatt áttéve. Korlátozott
+  felhasználó a telefonhoz: `~/.config/project-s/ilo-telefon.env` (csak belépés és táp). Internetre nem nyitható; távolról az új router VPN-jén át lesz elérhető.
 - Minden szolgáltatás újraindítás után magától indul (systemd; user-unitok `Linger=yes`).
 
 ## 3. Rétegek áttekintése
