@@ -423,9 +423,6 @@ Ok (toti): az olcsó végrehajtók egyedül gyakran nem fejeztek be semmit. Mér
 - Élő próba: `ugyek/sebesseg-sprint/munka/zar-proba.sh`. Maradó rések: `docs/RENDSZER.md`, „A zár foglalatai”.
 - Tesztek: `executor/tests/test_zar_foglalatok.py`.
 
-- **Átnézőnél nincs tartalmi javító kör (2026-12-30):** `atnezo`, független ellenőr és élesítést hordozó feladat lépésénél csak a hiányzó jelentés (`letezik:`) kérhető vissza. 12-29-én a visszaküldött
-  „nem-tartalmaz … HIBA” szabályra két átnéző MEGJEGYZÉS-re írta át a leleteit (`t20261229-211108-55a1b5`, `t20261229-212440-c65c55`), és a változás élesedett; a leletek utólag nem bizonyultak veszélyesnek.
-
 ## 19. Közvetítő: GitHub, rendszer, távoli gépek kulcs és sudo nélkül (2026-12-24, `a28cfe9a`)
 - **Használat a zárból:** `psx kerelem muvelet <név> '<JSON>'`, hosszabbnál `psx kerelem allapot <kérés-id>`. A felügyelő ellenőriz, naplóz, és külön systemd-egységben futtat
   (`executor/kozvetito.py`, `kozvetito_rendszer.py`, `kozvetito_tavoli.py`). Tetszőleges parancs nincs; más root-lépés útja: `rendszerlepes ker`.
