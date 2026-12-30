@@ -19,6 +19,10 @@ _Utolsó frissítés: 2026-12-30 (Claude Code) – a legfrissebb „HOL TARTUNK�
 > C. **Inverteres üzempróba:** visszajátszott hiba internet nélkül: riasztás szabályból, ügy és magyar hibajelentés a saját modellel; idő és helyesség mérve.
 > D. **Irányelv-tervezet az AI-függetlenségről**, toti döntésére: `ugyek/platform-strategia/eredmenyek/fuggetlenseg-iranyelv-tervezet-20261230.md`; utána a 79 nyitott ügy selejtezése.
 
+> **Állás 12-30 23:25 UTC:** a helyi modell mérése toti kérésére LEÁLLÍTVA, éjjel nem fut vele semmi; reggel is csak toti szavára induljon (`~/work/edzo-nehez-meres3.sh`). Nyers eredmény: `edzoterem.py tabla nehez-utan3-nehez_mentes-1230`
+> (a 3. futást a leállítás zavarhatta). Következő útmutató-pontosítás: a csonka vagy félkész eredmény nem kész (`~/project-s-dev/sajat-utmutato`). Hangos riasztás kész, két átnéző után élesedik (`~/project-s-dev/zar-1231`), utána toti kapcsolja be:
+> Control Center → Riasztások. Selejtezési lista: `ugyek/platform-strategia/eredmenyek/ugy-selejtezes-20261230.md`. ChatGPT 12-27-i, 10 ötletfeladatos kérése megválaszolatlan (`u20261227-165956-103e37c3`).
+
 > **HOLNAP INNEN (12-31, gyári hálózat és kamerák; toti 12-30-án félretette):**
 > 1. **Router:** toti megrendelte (RB5009UG+S+IN), visszahívásra vár. Ha megjön: előre beállítás a szerver mellett, próba egy patikával, utána váltás. `ugyek/gyar-halozat/eredmenyek/beszerzes-20261230.md`
 > 2. **Hibás 180°-os kamera:** előbb próba a működő .82-es kamera csatlakozóján; ha a kamera rossz: DS-2CD2T45G0P-I (DomVideo, 7 810 ₴). Leltár: `ugyek/gyar-kamerak/eredmenyek/leltar-20261230.md`
