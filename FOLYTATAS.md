@@ -20,7 +20,7 @@ _Utolsó frissítés: 2026-12-30 (Claude Code) – a legfrissebb „HOL TARTUNK�
 > 4. **Elosztó** a két szervernek (16 A, földelt, 6–8 aljzat; a két táp külön: szünetmentes + fal). **iLO:** új címen él, a telefonos bekapcsolás a gyári hálózatról megy; toti írja fel a `toti-tel` jelszavát.
 > 5. A .71-es kamera órája rossz: a kamerák belépése kell hozzá.
 > 6. **GitHub Copilot Pro+ lemondva** (toti, 12-30): 2027-01-21-ig él, plusz keret 0 USD. 01-21 előtt kivenni a láncokból (`kapacitas.py`, `llm_json.py`, `kerelem.py` átnézők, `beszelgetes.py` TARTALEK, `szabalyzat.json`).
-> 7. **Saját modell mérése:** az öt alapfeladat kész: szabad 25/25, alap 25/25. **Fut** (`edzo-nehez-meres`): öt nehezebb feladat a mostani és az új útmutatóval; eredmény: `python3 scripts/edzoterem.py tabla nehez-elott-1230 nehez-utan-1230` a `~/project-s-dev/edzo-sajat` klónból. Ha az új útmutató nem rosszabb: teljes tesztsor, majd élesítés a gyors úton (`~/project-s-dev/sajat-utmutato`, ág `sajat-utmutato`) és az `edzo-sajat` ág.
+> 7. **Saját modell mérése:** alapfeladatok 25/25 mindkét módban; nehezebbek a régi útmutatóval 9/21. **Fut** (`edzo-nehez-meres2`): ugyanaz az új útmutatóval; eredmény a `~/project-s-dev/edzo-sajat` klónból: `python3 scripts/edzoterem.py tabla nehez-elott-1230 nehez-utan-1230 nehez-utan-zar-1230`. Ha jobb: tesztsor, majd élesítés (`sajat-utmutato` és `edzo-sajat` ág). Utána a kritikus tétel: `ugyek/sajat-vegrehajto/eredmenyek/tesztesetek-sajat-hibai-20261228.md` vége.
 > A szerver 12-30-án új helyre került, minden szolgáltatás él.
 
 ## ⏭️ HOL TARTUNK (2026-12-29 08:20 UTC) – SAJÁT MODELL ÜGYELETESNEK, 1. CSOMAG ÉLES
