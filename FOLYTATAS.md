@@ -20,7 +20,7 @@ _Utolsó frissítés: 2026-12-30 (Claude Code) – a legfrissebb „HOL TARTUNK�
 > 4. **Elosztó** a két szervernek (16 A, földelt, 6–8 aljzat; a két táp külön: szünetmentes + fal). **iLO:** új címen él, a telefonos bekapcsolás a gyári hálózatról megy; toti írja fel a `toti-tel` jelszavát.
 > 5. A .71-es kamera órája rossz: a kamerák belépése kell hozzá.
 > 6. **GitHub Copilot Pro+ lemondva** (toti, 12-30): 2027-01-21-ig él, plusz keret 0 USD. 01-21 előtt kivenni a láncokból (`kapacitas.py`, `llm_json.py`, `kerelem.py` átnézők, `beszelgetes.py` TARTALEK, `szabalyzat.json`).
-> 7. **Fut:** a saját modell 5 tesztesete (`edzo-sajat-meres`, eredmény: `edzoterem.py tabla sajat-szabad-1230 sajat-alap-1230`; klón: `~/project-s-dev/edzo-sajat`); az átnézési kapu javítása (`~/project-s-dev/kapu-javitokor`, `t20261230-173748-2aa07d` + `-b440e2`).
+> 7. **Fut:** a saját modell 5 tesztesete (`edzo-sajat-meres`, eredmény: `edzoterem.py tabla sajat-szabad-1230 sajat-alap-1230`; klón: `~/project-s-dev/edzo-sajat`).
 > A szerver 12-30-án új helyre került, minden szolgáltatás él.
 
 ## ⏭️ HOL TARTUNK (2026-12-29 08:20 UTC) – SAJÁT MODELL ÜGYELETESNEK, 1. CSOMAG ÉLES
@@ -29,8 +29,7 @@ _Utolsó frissítés: 2026-12-30 (Claude Code) – a legfrissebb „HOL TARTUNK�
 - **1. csomag ÉLES (12-29 08:02 UTC, `0ec67fdf`, visszaállítás: `elozo-20261229-080254`):** `ugyelet auto|be|ki`, „Saját modell Főnökként”, egyszerre egy `sajat` feladat. Élő próba: Főnök-kérdés
   helyes válasszal, 6 perc; kézi mód és szimulált kimaradás rendben. Történet, nyitva hagyott 3 apró lelet: `ugyek/sajat-vegrehajto/eredmenyek/ATADAS-ugyelet-20261228.md`.
 - **Új páros szoba / saját csevegés gomb ÉLES** (12-29, `331a0970`). **Csevegőszoba több modellel ÉLES** (12-30, `8c0fe464`, visszaállítás: `elozo-kozvetlen-csevego-codex-20261230`), élőben kipróbálva.
-- **Javítandó az átnézési kapuban (kritikus út):** a Főnök-féle átnézésnél a psx „javító köre” az átnéző HIBA-leletét hiányként adja vissza neki (`_eloellenorzes`, `t20261229-200248-517038`),
-  vagyis a lelet törlésére ösztönzi. Javítás: `atnezo: true` lépésnél ne legyen javító kör.
+- **Átnézési kapu javítva, ÉLES** (12-30, `e25ca930`, két átnéző elfogadta): az átnéző HIBA-lelete nem megy vissza javító körre. Két korábbi eset volt (csevegőszoba), a leletek nem veszélyesek.
 - **Következő:** öt teszteset az edzőterembe (`tesztesetek-sajat-hibai-20261228.md`) és első mérés.
 - **Utána:** közvetítő bővítése (több szolgáltatás, hálózat, lemez) → panel elérése internet nélkül (nyitott tételek az ügyben) → főpróba (10 hiba, legalább 9 megoldva, kár nélkül).
 - **12-28-i újraindítás:** a saját modell nem indult magától, javítva. A docs-tükör időzítője is leállt: ez szándékos beállítás, az ügygazda óránként tükröz.
