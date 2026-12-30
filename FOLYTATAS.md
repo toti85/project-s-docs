@@ -23,6 +23,9 @@ _Utolsó frissítés: 2026-12-30 (Claude Code) – a legfrissebb „HOL TARTUNK�
 > (a 3. futást a leállítás zavarhatta). Következő útmutató-pontosítás: a csonka vagy félkész eredmény nem kész (`~/project-s-dev/sajat-utmutato`). Hangos riasztás kész, két átnéző után élesedik (`~/project-s-dev/zar-1231`), utána toti kapcsolja be:
 > Control Center → Riasztások. Selejtezési lista: `ugyek/platform-strategia/eredmenyek/ugy-selejtezes-20261230.md`. ChatGPT 12-27-i, 10 ötletfeladatos kérése megválaszolatlan (`u20261227-165956-103e37c3`).
 
+> **Üzenetlista javítva és élesben (12-30 23:34):** a legújabb teendő van elöl (`uzenet lista`, `inbox_list`), címke `elozo-kozvetlen-uzenetlista-20261230`. A ChatGPT-nek megválaszolva, mit használ ténylegesen a rendszer:
+> `ugyek/kozponti-uzenetsor/eredmenyek/tudas-kepesseg-hasznalat-20261230.md`. Javasolt sorrend: képességnapló zárból is, tételenkénti kész-ellenőrzés, szobák a pluginban (olvasás gyors úton, írás a kapun).
+
 > **HOLNAP INNEN (12-31, gyári hálózat és kamerák; toti 12-30-án félretette):**
 > 1. **Router:** toti megrendelte (RB5009UG+S+IN), visszahívásra vár. Ha megjön: előre beállítás a szerver mellett, próba egy patikával, utána váltás. `ugyek/gyar-halozat/eredmenyek/beszerzes-20261230.md`
 > 2. **Hibás 180°-os kamera:** előbb próba a működő .82-es kamera csatlakozóján; ha a kamera rossz: DS-2CD2T45G0P-I (DomVideo, 7 810 ₴). Leltár: `ugyek/gyar-kamerak/eredmenyek/leltar-20261230.md`
