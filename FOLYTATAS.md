@@ -2,7 +2,7 @@
 
 # Folytatás – hol tartunk
 
-_Utolsó frissítés: 2026-12-29 08:20 UTC (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
+_Utolsó frissítés: 2026-12-30 (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
 
 > **A teljes rendszer leírása: `docs/RENDSZER.md`.** **Új munkamenet:** a `CLAUDE.md` automatikusan betöltődik. Utána: `ugy lista`, majd a kért ügy
 > (`ugy allapot <ügy>`, `ugy folytat <ügy>`). Rendszerellenőrzés: `systemctl status project-s-rc`,
@@ -13,7 +13,13 @@ _Utolsó frissítés: 2026-12-29 08:20 UTC (Claude Code) – a legfrissebb „HO
 > **Nyitott stratégiai javaslat (toti, 2026-12-17; a stabilitási javítás és a verseny UTÁN):** a „meglévőt előbb” munkamód ne csak a Claude Code-é legyen, hanem minden végrehajtóé, modelltől függetlenül; új modul nélkül, előbb feltárás. Gyorsfelmérés 12-17: (1) a Főnök-szál promptja kapja az ASSZISZTENS.md-t, a FOLYTATAS.md első 12 000 karakterét és a KEPESSEGEK.md-t, a RENDSZER.md-t és a CLAUDE.md-t nem; az `ugy inditas` feladata az ügyiratot + tapasztalati blokkot kap, rendszerismeretet nem; a közvetlen psx-feladat semmit (`executor/beszelgetes.py` ~324, `scripts/ugy.py` 255–280). (2) a tapasztalati keresés (`scripts/tapasztalat.py prompt_resz`) automatikus az `ugy inditas`-nál, a Főnök-szálnál és a közvetlen psx-nél nem; a 12-06-i felülvizsgálat szerint a végrehajtók 0/1070-szer használták. (3) az élesítési kapu (`scripts/elesites.py`) nem ellenőrzi a dokumentáció frissülését; csak az MCP-eszköztábla teszt létezik. „Az érettséget az mutatja, mennyire megbízhatóan használja, amit már tud.”
 > **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
 
-> **Szerverleállítás 2026-12-30:** indítás utáni ellenőrzés és a pontos folytatás: `kozos/ATADAS-leallitas-20261230.md`.
+> **HOLNAP INNEN (12-31, gyári hálózat és kamerák; toti 12-30-án félretette):**
+> 1. **Router:** toti megrendelte (RB5009UG+S+IN), visszahívásra vár. Ha megjön: előre beállítás a szerver mellett, próba egy patikával, utána váltás. `ugyek/gyar-halozat/eredmenyek/beszerzes-20261230.md`
+> 2. **Hibás 180°-os kamera:** előbb próba a működő .82-es kamera csatlakozóján; ha a kamera rossz: DS-2CD2T45G0P-I (DomVideo, 7 810 ₴). Leltár: `ugyek/gyar-kamerak/eredmenyek/leltar-20261230.md`
+> 3. **Két kép kell totitól:** a kameradoboz matricája; a kamerákat tápláló switch(ek). Ezen múlik: CRS326 vagy CRS328-24P.
+> 4. **Elosztó** a két szervernek (16 A, földelt, 6–8 aljzat; a két táp külön: szünetmentes + fal). **iLO:** új címen él, a telefonos bekapcsolás a gyári hálózatról megy; toti írja fel a `toti-tel` jelszavát.
+> 5. A .71-es kamera órája rossz: a kamerák belépése kell hozzá.
+> A szerver 12-30-án új helyre került, minden szolgáltatás él.
 
 ## ⏭️ HOL TARTUNK (2026-12-29 08:20 UTC) – SAJÁT MODELL ÜGYELETESNEK, 1. CSOMAG ÉLES
 - **Cél (toti, 12-28, „Mehet”):** internetkimaradáskor – vagy kézi választásra internet mellett is – a saját modell vigye a Főnök, az ügygazda és a végrehajtó szerepét. Jogkör: rögzített, naplózott
