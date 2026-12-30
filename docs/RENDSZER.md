@@ -590,6 +590,9 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
 - **Hőmérséklet- és tápfigyelő (12-30, `scripts/hardver.py`, `project-s-hardver.timer`):** 2 percenként méri a levegőt, a processzorokat, a videokártyát, a tápokat és a ventilátorokat; a Control Center
   Rendszer oldalán látszik. Két egymást követő rossz mérésnél telefonos értesítés (levegő ≥35, processzor ≥80, videokártya ≥85 °C, kiesett táp vagy ventilátor, hibás vagy olvashatatlan érzékelő). Csak olvas.
 
+- **Gyári inverterek (12-30, `scripts/energia.py`, `project-s-energia.timer`, Control Center → Több → Energia):** a négy Deye hibrid inverter 3 percenkénti, csak olvasó felügyelete a helyi hálózaton, felhő
+  nélkül. Értesítés: áramszünet, akku ≤20%, inverterhiba, vagy egy inverter három mérés óta nem elérhető; a megszűnését is jelzi. Eszközlista a repón kívül: `~/.config/project-s/energia.json`.
+
 ## 11. Nyitott pontok
 - **`/srv/media` megtelt** (12-28: 98 GB-ból 0 szabad; Mesék 65, Filmek 21, Letöltések 7,4 GB): új letöltés nem fér el. Bővíthető a VG 437 GB-os tartalékából.
 - Hálózati proxy domain-engedélylistával a saját ciklusnak. Ügyenkénti eseménynapló és helyi visszaállítási próba elkészült
