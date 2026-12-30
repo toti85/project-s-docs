@@ -592,12 +592,9 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
 
 - **Gyári inverterek (12-30, `scripts/energia.py`, `project-s-energia.timer`, Control Center → Több → Energia):** a négy Deye hibrid inverter 3 percenkénti, csak olvasó felügyelete a helyi hálózaton, felhő
   nélkül. Értesítés: áramszünet, akku ≤20%, inverterhiba, vagy egy inverter három mérés óta nem elérhető; a megszűnését is jelzi. Eszközlista a repón kívül: `~/.config/project-s/energia.json`.
-- **Hangos riasztás (12-31, `scripts/riasztas.py`, Control Center → Több → Riasztások):** sürgős bajnál (áramszünet, inverterhiba, túlmelegedés, kiesett táp vagy ventilátor) a telefon az S Bridge-en
-  át ébresztőhangon, lenémítva is csenget; két egymást követő mérés kell hozzá, nyugtázásig ismétlődik (tízszer 2–3 percenként, utána 10 percenként). Minden más csendes értesítés marad. A két figyelő
-  hívja, külön időzítő, modell és internet nem kell. Csak toti kapcsolhatja be, egy telefonra: a kiadott jóváhagyás kizárólag `csenget` és `ebreszt` típusra szól, bármikor visszavonható.
 
 ## 11. Nyitott pontok
-- **`/srv/media` megtelt** (12-28: 98 GB-ból 0 szabad; Mesék 65, Filmek 21, Letöltések 7,4 GB): új letöltés nem fér el. Toti döntése (12-29): nem bővítjük, ő töröl filmeket.
+- **`/srv/media` megtelt** (12-28: 98 GB-ból 0 szabad; Mesék 65, Filmek 21, Letöltések 7,4 GB): új letöltés nem fér el. Bővíthető a VG 437 GB-os tartalékából.
 - Hálózati proxy domain-engedélylistával a saját ciklusnak. Ügyenkénti eseménynapló és helyi visszaállítási próba elkészült
   (`docs/UGYGAZDA.md`).
 - OpenRouter főnök-modellpróba: 20 jelölt előkészítve, a fejlesztési környezet hitelesítési jogosultsága és a
