@@ -19,6 +19,8 @@ _Utolsó frissítés: 2026-12-30 (Claude Code) – a legfrissebb „HOL TARTUNK�
 > 3. **Két kép kell totitól:** a kameradoboz matricája; a kamerákat tápláló switch(ek). Ezen múlik: CRS326 vagy CRS328-24P.
 > 4. **Elosztó** a két szervernek (16 A, földelt, 6–8 aljzat; a két táp külön: szünetmentes + fal). **iLO:** új címen él, a telefonos bekapcsolás a gyári hálózatról megy; toti írja fel a `toti-tel` jelszavát.
 > 5. A .71-es kamera órája rossz: a kamerák belépése kell hozzá.
+> 6. **GitHub Copilot Pro+ lemondva** (toti, 12-30): 2027-01-21-ig él, plusz keret 0 USD. 01-21 előtt kivenni a láncokból (`kapacitas.py`, `llm_json.py`, `kerelem.py` átnézők, `beszelgetes.py` TARTALEK, `szabalyzat.json`).
+> 7. **Fut:** a saját modell 5 tesztesete (`edzo-sajat-meres`, eredmény: `edzoterem.py tabla sajat-szabad-1230 sajat-alap-1230`; klón: `~/project-s-dev/edzo-sajat`); az átnézési kapu javítása (`~/project-s-dev/kapu-javitokor`, `t20261230-173748-2aa07d` + `-b440e2`).
 > A szerver 12-30-án új helyre került, minden szolgáltatás él.
 
 ## ⏭️ HOL TARTUNK (2026-12-29 08:20 UTC) – SAJÁT MODELL ÜGYELETESNEK, 1. CSOMAG ÉLES
