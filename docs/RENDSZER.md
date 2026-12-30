@@ -577,6 +577,9 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
 - **Tapasztalat a promptban:** a régi blokk nem segített (mérve), helyette rövid S Emlékezet-kivonat megy, csak erős találatnál. Napi lista a képességgé tehető munkákról: `allapot/kepesseg-javaslatok.md`.
 - **Értesítések** (`7a9d9bed`, 12-27): külön systemd-egységben mennek ki, ezért a küldő szolgáltatás vége nem öli meg őket; ugyanitt javítva a psx állapotlap 12-06-i összeomlása.
 - **Új csevegés és új páros szoba a panelről** (12-29, `331a0970`, Codex írta; visszaállítás: `elozo-kozvetlen-szoba-panel-20261229`): Control Center → Beszélgetések (AI). A szoba munkája külön indul.
+- **Csevegőszoba több modellel ÉLES** (12-29/30, `b50b7b56` + `8c0fe464`, Codex írta a Szoba-banda alapján; leírás: `docs/SZOBA.md`): vegyes résztvevők, menet közben cserélhetők, cél és feladat nélkül.
+  „Küldés”: mindenki vagy a @megszólított válaszol; „Oldjátok meg”: a legolcsóbb kezd, a meglévő végrehajtói jogokkal, legfeljebb 6 átadással. Élő próba: 51 elérhető modellből 43 megfelelt (kb. 0,03 USD);
+  a Copilot havi kerete elfogyott. Új próba: `python3 scripts/cseveges.py proba`.
 - **Szoba** (`26149ac6`): a résztvevők modellje és költségplafonja a szoba egységéig eljut. Leírás: `docs/SZOBA.md`.
 - **Gyári szervermigráció előkészítve:** elzárt próba-Windows Server 2022 a `/srv/gyar-vm`-en (180 napos értékelő, kb. 2027-06-23-ig); a szállító válaszaira vár. Minta a felügyelt irodához:
   `ugyek/gyari-szerver-migracio/`. Áttekintés: `docs/GYAR.md`.

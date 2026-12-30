@@ -18,7 +18,7 @@ _Utolsó frissítés: 2026-12-29 08:20 UTC (Claude Code) – a legfrissebb „HO
   műveletek, minden másra engedélykérés; korlátlan root nincs. Terv és mérés: `ugyek/sajat-vegrehajto/eredmenyek/ugyeleti-proba-es-terv-20261228.md`.
 - **1. csomag ÉLES (12-29 08:02 UTC, `0ec67fdf`, visszaállítás: `elozo-20261229-080254`):** `ugyelet auto|be|ki`, „Saját modell Főnökként”, egyszerre egy `sajat` feladat. Élő próba: Főnök-kérdés
   helyes válasszal, 6 perc; kézi mód és szimulált kimaradás rendben. Történet, nyitva hagyott 3 apró lelet: `ugyek/sajat-vegrehajto/eredmenyek/ATADAS-ugyelet-20261228.md`.
-- **Új páros szoba / saját csevegés gomb ÉLES** (12-29, `331a0970`).
+- **Új páros szoba / saját csevegés gomb ÉLES** (12-29, `331a0970`). **Csevegőszoba több modellel ÉLES** (12-30, `8c0fe464`, visszaállítás: `elozo-kozvetlen-csevego-codex-20261230`), élőben kipróbálva.
 - **Javítandó az átnézési kapuban (kritikus út):** a Főnök-féle átnézésnél a psx „javító köre” az átnéző HIBA-leletét hiányként adja vissza neki (`_eloellenorzes`, `t20261229-200248-517038`),
   vagyis a lelet törlésére ösztönzi. Javítás: `atnezo: true` lépésnél ne legyen javító kör.
 - **Következő:** öt teszteset az edzőterembe (`tesztesetek-sajat-hibai-20261228.md`) és első mérés.
