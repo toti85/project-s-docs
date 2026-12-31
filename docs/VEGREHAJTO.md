@@ -430,6 +430,8 @@ Ok (toti): az olcsó végrehajtók egyedül gyakran nem fejeztek be semmit. Mér
   Szűk módban a teljes gép ilyen a munkamappán kívül; külön csatolt írható mappák között az átnevezés másolássá válik (EXDEV). Zárból indított zárnál a metaadatokra a külső zár csatolásai érvényesek, ezt a zár a hibakimenetre kiírja.
   Külső zárnak csak az számít, amelyben az élő kód bizonyítottan csak olvasható csatoláson van; különben a belső zár 126-tal leáll. Ezért az élesítésig (régi külső zárban) a beágyazott zárat indító tesztek pirosak.
 
+- **Copilot pihentetve (2026-12-31):** az előfizetés lemondva, 12-23 óta minden feladata hibás volt. A meglévő szolgáltatói állapot (`providers.json`) tartja kívül minden láncon és az átnézésből; visszakapcsolás: `psx providers --clear copilot`.
+
 ## 19. Közvetítő: GitHub, rendszer, távoli gépek kulcs és sudo nélkül (2026-12-24, `a28cfe9a`)
 - **Használat a zárból:** `psx kerelem muvelet <név> '<JSON>'`, hosszabbnál `psx kerelem allapot <kérés-id>`. A felügyelő ellenőriz, naplóz, és külön systemd-egységben futtat
   (`executor/kozvetito.py`, `kozvetito_rendszer.py`, `kozvetito_tavoli.py`). Tetszőleges parancs nincs; más root-lépés útja: `rendszerlepes ker`.
