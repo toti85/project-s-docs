@@ -1,13 +1,13 @@
 <!-- Automatikus tükör a privát Projekt S műhelyrepóból (scripts/docs_tukor.py). Személyes és hálózati adatok kitakarva. Ne itt szerkeszd. -->
 
-# Szerver-képességek (generált: 2026-12-31 06:52 UTC, `scripts/kepessegek.py`)
+# Szerver-képességek (generált: 2026-12-31 19:12 UTC, `scripts/kepessegek.py`)
 
 > Mért állapot. Ha ez ellentmond egy régebbi ügyiratnak vagy javaslatlistának, EZ az érvényes.
 
 ## Végrehajtók (`psx providers`)
 ```
 claude   elérhető  ok
-copilot  elérhető  ok
+copilot  NEM elérhető  lehűlés 2036-12-28T17:26:50+00:00-ig
 codex    elérhető  ok
 codewhale elérhető  ok
 or-free  elérhető  ok
@@ -55,12 +55,12 @@ proba    kikapcsolva (opcionális tesztvégpont)  a végpont nem válaszol (http
 - Feliratkozások: 1
 
 ## Mentés
-- helyi: `~/mentes` (napi 03:17, 14 nap): 15 mentés
+- helyi: `~/mentes` (napi 03:17, 14 nap): 16 mentés
 - Google Drive (titkosított): ✅ bekötve
-- visszaállítási próba: ✅ RENDBEN (2026-12-31T03:30:34+00:00, 2081/2081 napló, `scripts/visszaallitas_proba.py`)
+- visszaállítási próba: ✅ RENDBEN (2026-12-31T06:57:47+00:00, 2081/2081 napló, `scripts/visszaallitas_proba.py`)
 
 ## Ügygazda (önálló irányító)
-- állapot: bekapcsolva; saját ügyek: elso-megbizas-toti-jovahagyasi-csomag; döntési sor: 101; elakadás (összes/megoldott): 7/7
+- állapot: bekapcsolva; saját ügyek: elso-megbizas-toti-jovahagyasi-csomag; döntési sor: 105; elakadás (összes/megoldott): 7/7
 - leírás: `docs/UGYGAZDA.md`; NEAR külső műveletek: `scripts/near_kulso.py`; ügynapló: `ugy naplo ellenoriz`
 
 ## Főnök önállóan (szuper-végrehajtó)

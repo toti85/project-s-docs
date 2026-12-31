@@ -108,6 +108,11 @@ A Ma képernyőről nyíló `#/dontesek` a `GET /cc/api/dontesek` pillanatképé
 
 A sorrend típusalapú. A figyelők és az időzítőhibák külön műszaki blokkba kerülnek, a motor függő darabszáma ezeket is tartalmazza. Az érintett nyitott ügyek száma az újratervezés lehetséges akadályát jelzi, egy ügy több csoportban is szerepelhet. A valószínűleg már nem aktuális tételeknél látható az állapot vagy a kapcsolódó naplóesemény. Egy másik feladat elfogadása önmagában nem elég az átsoroláshoz.
 
+## Energia és Riasztások (2026-12-30/31)
+- **Energia** (`cc-energia.js`): a négy gyári inverter összesített és egyenkénti adatai, 24 órás görbe; csak olvas.
+- **Riasztások** (`cc-riasztas.js`, `riasztas_hang` · `riasztas_proba` · `riasztas_nyugta`): élő sürgős riasztások és a hibajelentésük; „Láttam, ne csengessen tovább” csak a képernyőn látott riasztásokat nyugtázza.
+  A hangos jelzést csak toti kapcsolhatja be, egy telefonra; a teljes kikapcsolás rákérdez, mert utána semmilyen bajnál nem cseng a telefon.
+
 ## Csevegőszobák
 
 A **Beszélgetések (AI)** lap tetején az **Új csevegőszoba** gombbal adj nevet, majd pipáld ki a résztvevőket. Szürke modellnél a választó mutatja az okot. A [szobapróba és az adapterek leírása](SZOBA.md) tartalmazza az üzemeltetési lépéseket.

@@ -38,7 +38,7 @@ webes kutatásra NE javasold (többször kitalált idézeteket – toti döntés
 | `or-olcso` (DeepSeek V4 Flash, saját ciklus) | rutinmunka, adatfeldolgozás, webkutatás bizonyítékkal | OpenRouter, nagyon olcsó |
 | `claude` | nehéz elemzés, webkutatás, stratégia | Claude Pro keret (közös toti beszélgetéseivel) |
 | `codex` | kód, tesztek (kernelzárban) | ChatGPT-előfizetés |
-| `copilot` | kód (kernelzárban) | Copilot-kredit |
+| `copilot` | kód (kernelzárban) – 2026-12-31 óta pihentetve | Copilot-kredit |
 | `codewhale` | DeepSeek ZÁR NÉLKÜL, teljes joggal (forráskód, GitHub is) | OpenRouter, keret nélkül |
 | `or-free` | csak ingyenes modellek | 0 |
 Független ellenőr: egy másik gyártó modellje cáfolni próbálja az eredményt (ügyhöz kötött feladatnál bekapcsolható).

@@ -2,7 +2,7 @@
 
 # Project-S workshop
 
-Saját szerveren futó, telefonról irányítható AI-munkarendszer: ügyek → végrehajtók (Claude, Codex, Copilot, DeepSeek,
+Saját szerveren futó, telefonról irányítható AI-munkarendszer: ügyek → végrehajtók (Claude, Codex, DeepSeek, saját helyi modell,
 CodeWhale, OpenRouter-modellek) → végrehajtótól független ellenőrzés → emberi döntés → tartós ügyirat. Mellette önálló
 irányítók (ügygazda, Főnök), személyi asszisztens (S Pilot), valódi böngésző és telefon-hozzáférés az ügynököknek.
 

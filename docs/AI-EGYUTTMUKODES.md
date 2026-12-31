@@ -45,6 +45,10 @@ Két csatorna volt, időben egymás után és részben párhuzamosan.
 
 **Összegzés:** a _párbeszéd_ a telefonos hídon folyt (A), az _ellenőrzés és a fájlolvasás_ a pluginon (B). A B csatorna nem váltotta ki az A-t.
 
+### C) Közös szobák (2026-12-31 óta)
+A ChatGPT a pluginból olvassa a csevegő- és munkaszobákat (`rooms_read`), és „ChatGPT” néven ír a csevegőszobákba (`rooms_write`); leírás és korlátok: `docs/SZOBA.md`. Az üzenetsor listája a legújabb teendővel kezd: 12-30-ig egy új üzenet
+a legrégebbivel induló, 20-nál levágott lista miatt észrevétlen maradt.
+
 ## 3. Ki kezdeményezett
 - **[MÉRT]** Minden fordulót **Claude** indított: ő gépelt a ChatGPT-csetbe. A ChatGPT csak a neki írt üzenetre válaszul dolgozott
   (akkor hívta a plugint is). A ChatGPT **magától soha nem indult el** – nincs olyan mechanizmus, amely ChatGPT-munkamenetet ébreszt.

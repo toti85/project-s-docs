@@ -5,7 +5,7 @@
 _Dokumentáció frissítése: 2026-11-14 (szuper-végrehajtó: hurok, eszközjegyzék, alügynökök, modellválasztás); 2026-11-25 (éjszakai
 élesítések: független gépi elfogadás, Claude-zár, ürítési ablak, képességtár, tudásbázis, kutatólabor, árnyék-útválasztás); 2026-12-02 (ChatGPT-plugin
 38 eszköz, központi üzenetsor F0+F1, Git-helyreállítás és core.fsync, telefon 4G-n, szállítási kapu, videócsatorna, PhoneBench, szereposztás); 2026-12-23
-(sebességsprint, a Főnök alapmodellje, ügygazda-fékek, átnézési kapu HIBA-mintája, próbasor N1); 2026-12-28 (hardver és tárhely, saját modell, 10m: mi változott 12-24 óta). Repó: `github.com/toti85/project-s-workshop` (privát). Ez a dokumentum önmagában érthető; a
+(sebességsprint, a Főnök alapmodellje, ügygazda-fékek, átnézési kapu HIBA-mintája, próbasor N1); 2026-12-28 (hardver és tárhely, saját modell, 10m: mi változott 12-24 óta); 2026-12-31 (riasztás, zár, ChatGPT-szobák, saját modell mérése, 10n). Repó: `github.com/toti85/project-s-workshop` (privát). Ez a dokumentum önmagában érthető; a
 részletek a hivatkozott fájlokban vannak. A mért, napi frissülő állapot: `docs/KEPESSEGEK.md`._
 
 ## 1. Mi ez, és kinek készült
@@ -84,7 +84,7 @@ Alapelvek:
   | `or-free` | ugyanez, csak ingyenes modellekkel | 0 | Landlock |
   | `claude` | Claude Code headless (`claude -p`) | toti Claude Pro kerete (közös a beszélgetéseivel) | Landlock (2026-11-24; `PSX_CLAUDE_ZAR=0` kikapcsolja) |
   | `codex` | OpenAI Codex CLI (`codex exec`) | toti ChatGPT-előfizetése | Landlock (a teljes folyamat) |
-  | `copilot` | GitHub Copilot CLI | Copilot-kredit | Landlock |
+  | `copilot` | GitHub Copilot CLI – **pihentetve 2026-12-31 óta** (előfizetés lemondva; `psx providers --clear copilot` kapcsolná vissza) | Copilot-kredit | Landlock |
   | `codewhale` | CodeWhale (DeepSeek), `exec --auto` | OpenRouter, keret NEM érvényesül | **nincs** (toti döntése) |
 - **Saját ciklus eszközei:** fájl listázás/olvasás/keresés/írás/szerkesztés, `run` (shell, csővezeték), `web_search`,
   `web_fetch` (urllib vagy Playwright-böngésző) **pillanatképpel**, szándékrekord + helyreállítás, titokszűrés,
@@ -536,8 +536,8 @@ A napi mentés (`scripts/mentes.sh`) a `psx/tasks/*/work/kozos` KÖVETETT, VÁLT
 (`ugyek/mentes-1204-meretnovekedes-tagok/eredmenyek/mentes-b-eles-proba-20261207.md`). Kikapcsolás: `MENTES_B_KI=1`.
 
 ## 10g. Független átnézők és saját jóváhagyás (2026-12-06)
-- Kapu-átnézők (`executor/kerelem.py` ATNEZOK): Codex (openai), Copilot `gemini-4-argon` (google; toti jóváhagyása 12-06), GLM és DeepSeek
-  OpenRouteren, ingyenes tartalékok. A Copilot-modell gyártója `psx.copilot_gyarto` (gpt/o* → openai, gemini → google, grok → xai,
+- Kapu-átnézők (`executor/kerelem.py` ATNEZOK): Codex (openai), GLM és DeepSeek OpenRouteren, ingyenes tartalékok; a Copilot-tétel (`gemini-4-argon`, google) a listában van,
+  de 2026-12-31 óta pihen, így nem választható. A Copilot-modell gyártója `psx.copilot_gyarto` (gpt/o* → openai, gemini → google, grok → xai,
   kimi → moonshot, claude/üres → anthropic, ismeretlen → fail-closed). A szerző minden futott lépésének gyártója kizárva (pótlásnál is).
 - toti (12-06): saját mérlegelésű jóváhagyás engedélyezve; próba mód a nem élő munkára; a ChatGPT élesedés után maga is átnézi.
 - **Ellenőrzési munkamód (toti, 12-07: „a sok ellenőrzésen van a fennakadás és a költség – hozzuk helyre”):** (1) besorolás előbb – ami
@@ -598,8 +598,21 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
   hívja, külön időzítő, modell és internet nem kell. Csak toti kapcsolhatja be, egy telefonra: a kiadott jóváhagyás kizárólag `csenget` és `ebreszt` típusra szól, bármikor visszavonható.
   Új riasztásnál külön egységben magyar hibajelentés készül (`scripts/hibajelentes.py`): a mért adatokat és az első teendőt a program írja, a szöveget a helyi modell (nélküle is kész). Helye: Riasztások nézet és az `uzemi-hibak` ügy.
 
+## 10n. Mi változott 2026-12-30 és 12-31 között
+- **Riasztás teljes lánca él:** két rossz mérés → csengetés a telefonon szabályból (modell és internet nélkül) → nyugtázás a telefonról (S Bridge 3.0.18, „Láttam”) vagy a Control Centerből → hibajelentés az `uzemi-hibak` ügybe.
+  Toti 12-31-én bekapcsolta és kipróbálta; valódi áramszünet vagy inverterhiba még nem volt. Üzempróba: `ugyek/gyar-energia/eredmenyek/uzemproba-20261231.md`.
+- **Zár:** a zárolt végrehajtó a nem írható fájlok jogosultságát, idejét és tulajdonosát sem módosíthatja (`docs/VEGREHAJTO.md` 18.).
+- **Saját modell:** állandó szabályokat kap (`agent.SAJAT_SZABALYOK`); mérés: alapfeladatok 24/25, nehezek 16/25 (`docs/VEGREHAJTO.md` vége). Mentés vagy másolás „kész” ítéletét program mondja ki: `kepesseg.py futtat tetel-ellenorzes`.
+- **ChatGPT-plugin:** olvassa a szobákat (`rooms_read`), és saját nevén ír a csevegőszobákba (`rooms_write`; korlátok: `docs/SZOBA.md`). Az üzenetlista (`inbox_list`, `uzenet lista`) a legújabb teendővel kezd, és jelzi a levágást.
+- **Mért használat:** `ugyek/kozponti-uzenetsor/eredmenyek/tudas-kepesseg-hasznalat-20261230.md`; a képességhasználat 12-31 óta a zárolt feladatokból is naplózott (`kepesseg.py hasznalat`).
+- **Irányelv az AI-függetlenségről** (toti jóváhagyta): `docs/AI-FUGGETLENSEG.md`. Az ismétlődő, szabállyal leírható munkából program lesz; kritikus dolog nem várhat modellre.
+- **Ügyek selejtezve:** 79 nyitottból 27 maradt; a lezártak hátraléka: `ugyek/platform-strategia/eredmenyek/hatralek-lezart-ugyekbol-20261231.md`. A Roblox-játékok egy ügyben: `roblox-jatekok`.
+- **Napi mentés:** 2405 → 846 MB, próbamaradványok archiválva (`~/archivum/mentesbol-kivett-20261231/`, erről nem készül mentés). Ügy: `mentes-meret`.
+
 ## 11. Nyitott pontok
-- **`/srv/media` megtelt** (12-28: 98 GB-ból 0 szabad; Mesék 65, Filmek 21, Letöltések 7,4 GB): új letöltés nem fér el. Toti döntése (12-29): nem bővítjük, ő töröl filmeket.
+- **2026-12-31-i nyitott tételek:** valódi internetkimaradás és valódi riasztás próbája; szobaírás két apró lelete (a kvóta minden szobát beolvas; elutasított kérés azonosítója nem használható újra);
+  három apró lelet az ügyeleti módban (`ugyek/sajat-vegrehajto/eredmenyek/ATADAS-ugyelet-20261228.md`).
+- **`/srv/media` megtelt volt** (12-28), azóta toti törölt: 12-31-én 17 GB szabad (83%). Toti döntése (12-29): nem bővítjük.
 - Hálózati proxy domain-engedélylistával a saját ciklusnak. Ügyenkénti eseménynapló és helyi visszaállítási próba elkészült
   (`docs/UGYGAZDA.md`).
 - OpenRouter főnök-modellpróba: 20 jelölt előkészítve, a fejlesztési környezet hitelesítési jogosultsága és a
@@ -641,6 +654,8 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
 | `executor/` | `psx.py` (végrehajtó), `agent.py` (saját ciklus), `modell.py` (OpenRouter/helyi modellfelület), `acceptance.py`, `web.py`, `bongeszo.py`, `zar.py` (Landlock), `beszelgetes.py`, `tests/` |
 | `scripts/` | `ugy.py`, `rendszerlepes.py`, `kepessegek.py`, `mentes*.sh`, `drive-belepes.sh`, `titok_ellenor.py`, `project-s-rc.sh` |
 | `scripts/kepesseg.py` · `scripts/kepessegtar/` · `scripts/tapasztalat.py` · `scripts/modell_kutatas.py` | képességtár · képességek · tapasztalat/tudásbázis · modellkutatás, benchmark, árnyék-visszaállás |
+| `scripts/riasztas.py` · `scripts/hibajelentes.py` · `scripts/hardver.py` · `scripts/energia.py` | hangos riasztás · automatikus hibajelentés · szerver- és inverterfigyelő |
+| `scripts/cseveges.py` · `mcp/cc_szoba.py` | csevegőszoba (külső résztvevő: `kulso_uj`, `kulso_szol`) · szobák nézete és plugin-hídja |
 | `mcp/` | `panel.py` (panel), `server.py` (MCP), régi `jobs.py`/`runner.py` (az MCP előtti végrehajtó, ma nem ezt használjuk) |
 | `ata/` | Telegram-kliens és kutatási tároló |
 | `install/` | systemd-unitok (`systemd-user/`, `systemd/project-s-rc.service`), root-telepítő |

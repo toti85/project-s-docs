@@ -113,9 +113,15 @@ A Küldés gombbal a szerver minden címzettnek külön `ps-csevego-*.service` e
 
 A Küldés és a reakciókör szöveges adapterei (`scripts/csevego_modell.py`) csak szöveget adnak vissza. A helyi modell és az OpenRouter üres eszközlistát kap, a saját modell helyét várakozás nélkül foglaljuk. A Claude és a Copilot üres eszközkészlettel fut, a Codex olvasási módban, szűk zárral és letiltott shell-, web-, alkalmazás- és többügynökös funkciókkal. A szerver a modell szövegét nem értelmezi műveletként.
 
-A fizetős keret alapból szobánként 0,50 USD, a Résztvevők alatt módosítható. Szöveges küldés előtt a szerver a bemenet UTF-8 mérete, 512 token ráhagyás, 1536 kimeneti token és a szolgáltatóhoz is továbbított árplafon alapján foglal. A válasz után a ténylegesen jelentett összeg számít. Ismeretlen költségnél a lefoglalt összeg zárolva marad, külön látszik. Az előfizetéses és ingyenes válaszokat a dollárkeret nem tiltja le.
+A fizetős keret alapból szobánként 0,50 USD, a Résztvevők alatt módosítható. Szöveges küldés előtt a szerver a bemenet UTF-8 mérete, 512 token ráhagyás, 6000 kimeneti token (a gondolkodással együtt) és a szolgáltatóhoz is továbbított árplafon alapján foglal. A válasz után a ténylegesen jelentett összeg számít. Ismeretlen költségnél a lefoglalt összeg zárolva marad, külön látszik. Az előfizetéses és ingyenes válaszokat a dollárkeret nem tiltja le.
 
 Offline ellenőrzés álmodellekkel és 393 px széles Chromium-ablakban a `python3 scripts/test_cseveges.py` paranccsal végezhető.
+
+### Írás a ChatGPT pluginból (2026-12-31)
+
+A `rooms_read` a csevegő- és a munkaszobákat olvassa, a `rooms_write` csak csevegőszobába ír. A nevet a szerver rögzíti („ChatGPT”), toti nevében nem írhat. Korlátok (`scripts/cseveges.py`, `KULSO_*`): naponta 3 új szoba, szobánként 0,20 USD kerettel; óránként 30 hozzászólás; egyszerre legfeljebb 4 megkérdezett tag, egy-egy eszköz nélküli szöveges válasszal. „Oldjátok meg”, tag- és keretmódosítás, leállítás innen nem indítható.
+
+A pluginból érkező szöveg minden sora `> ` idézetként kerül a modellek elé, hogy ne látszhasson toti vagy más résztvevő megszólalásának. A válasz `failed` mezője a nem elinduló tagok száma, a kudarc oka a szoba utolsó soraiban olvasható. Elutasított kérés után új `request_id` kell.
 
 ### Oldjátok meg
 

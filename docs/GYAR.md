@@ -40,6 +40,12 @@ bárki (Claude Code, ChatGPT, Főnök, más ember) innen tudja folytatni bármel
 **Gyár-program (toti döntése, 2026-12-20):** a gyár minden eleme az S-en + S Pilot a gyár embereinek (toti, főnök, könyvelő) – ernyőügy: `gyar-program`,
 kiindulás: `ugyek/gyar-program/eredmenyek/kiindulas-20261220.md`. Új területek: termelés, könyvelés (ügy még nincs). A fenti táblázat 12-09/10-i állapot.
 
+## Állás 2026-12-31
+- **Inverterek:** a négy gyári Deye inverter a helyi hálózaton, felhő nélkül, 3 percenként, csak olvasva figyelve (`scripts/energia.py`, Control Center → Több → Energia). A fenti táblázat Deye Cloud-sora 12-09/10-i.
+- **Riasztás:** áramszünetnél, inverterhibánál a telefon lenémítva is csenget, nyugtázásig (Control Center → Riasztások); hibajelentés: `uzemi-hibak` ügy.
+- **Szerver:** 12-30 óta új helyen; hőmérséklet- és tápfigyelővel, iLO a helyi hálózatról.
+- **Vár:** router megérkezése (`gyar-halozat`), hibás kamera próbája és a kameradoboz, switchek fényképe (`gyar-kamerak`), a szállító válaszai (`gyari-szerver-migracio`).
+
 ## Hogyan folytasd (bárki)
 1. `ugy allapot <ügy>` – hol tart, mi a következő lépés.
 2. Az ügy `eredmenyek/` mappája – mit mértünk, mit döntöttünk.

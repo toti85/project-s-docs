@@ -11,7 +11,7 @@ ugy inditas <ügy> "<feladat>" [--elvart …] [--ellenorzes …]     scripts/ugy
   │  prompt: ügy célja, következő lépés, legutóbbi eredmények, olvasható források, kötelező jelentésszerkezet
   ▼
 psx feladat (executor/psx.py) – lépés: munka [+ ellenor: másik gyártó modellje]
-  │  végrehajtó: or-olcso | claude | codex | copilot | codewhale | or-free; zár, keret, folytathatóság
+  │  végrehajtó: or-olcso | claude | codex | codewhale | sajat | or-free (copilot pihen); zár, keret, folytathatóság
   ▼
 elfogadási kapu (letezik, tartalmaz…, idezetek, nem-tartalmaz CÁFOLT) → hook: ugy _psx_szinkron
   │  eredmenyek/<id>.md, allapot.json (vegrehajtva → elfogadva | elfogadasra_var | hianyos), UGY.md; commit+push

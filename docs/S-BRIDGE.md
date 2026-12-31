@@ -2,6 +2,8 @@
 
 # S Bridge 3.0 – a telefon hídja
 
+_Legfrissebb app: 3.0.18 (2026-12-31, riasztási képernyővel). Forrás: `~/project-s-android/s-bridge-3`, ág: `riasztas-elhallgat`._
+
 A telefonon futó S Bridge app **maga kérdezi le** a szervert (pull, tailneten, eszköztokennel); a szerver nem nyit
 kapcsolatot a telefon felé. Szerver: `scripts/sbridge_szerver.py` (`project-s-sbridge.service`, 127.0.0.1:8841,
 kívülről `tailscale serve` :8840, tailnet only). App: `~/project-s-android/s-bridge-3` (ág: `sbridge-3.0`), telepíthető

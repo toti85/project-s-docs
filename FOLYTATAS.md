@@ -2,7 +2,7 @@
 
 # Folytatás – hol tartunk
 
-_Utolsó frissítés: 2026-12-30 (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
+_Utolsó frissítés: 2026-12-31 (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
 
 > **A teljes rendszer leírása: `docs/RENDSZER.md`.** **Új munkamenet:** a `CLAUDE.md` automatikusan betöltődik. Utána: `ugy lista`, majd a kért ügy
 > (`ugy allapot <ügy>`, `ugy folytat <ügy>`). Rendszerellenőrzés: `systemctl status project-s-rc`,
@@ -13,37 +13,23 @@ _Utolsó frissítés: 2026-12-30 (Claude Code) – a legfrissebb „HOL TARTUNK�
 > **Nyitott stratégiai javaslat (toti, 2026-12-17; a stabilitási javítás és a verseny UTÁN):** a „meglévőt előbb” munkamód ne csak a Claude Code-é legyen, hanem minden végrehajtóé, modelltől függetlenül; új modul nélkül, előbb feltárás. Gyorsfelmérés 12-17: (1) a Főnök-szál promptja kapja az ASSZISZTENS.md-t, a FOLYTATAS.md első 12 000 karakterét és a KEPESSEGEK.md-t, a RENDSZER.md-t és a CLAUDE.md-t nem; az `ugy inditas` feladata az ügyiratot + tapasztalati blokkot kap, rendszerismeretet nem; a közvetlen psx-feladat semmit (`executor/beszelgetes.py` ~324, `scripts/ugy.py` 255–280). (2) a tapasztalati keresés (`scripts/tapasztalat.py prompt_resz`) automatikus az `ugy inditas`-nál, a Főnök-szálnál és a közvetlen psx-nél nem; a 12-06-i felülvizsgálat szerint a végrehajtók 0/1070-szer használták. (3) az élesítési kapu (`scripts/elesites.py`) nem ellenőrzi a dokumentáció frissülését; csak az MCP-eszköztábla teszt létezik. „Az érettséget az mutatja, mennyire megbízhatóan használja, amit már tud.”
 > **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
 
-> **12-31-I SORREND (toti jóváhagyta 12-30 este):**
-> A. A saját modell mérésének eredménye, élesítés, ha jobb; utána a kritikus tétel az ügyből (`ugyek/sajat-vegrehajto/`, két átnézővel).
-> B. **Hangos riasztás:** két szint. Sürgős (áramszünet, túlmelegedés, kiesett táp, inverterhiba): hangos, némításon át is, nyugtázásig ismétlődő; a többi marad csendes. A saját telefonos appunk (S Bridge) tud csengetni; előbb azt nézni, ne új szolgáltatást. Modell nélkül működjön.
-> C. **Inverteres üzempróba:** visszajátszott hiba internet nélkül: riasztás szabályból, ügy és magyar hibajelentés a saját modellel; idő és helyesség mérve.
-> D. **Irányelv-tervezet az AI-függetlenségről**, toti döntésére: `ugyek/platform-strategia/eredmenyek/fuggetlenseg-iranyelv-tervezet-20261230.md`; utána a 79 nyitott ügy selejtezése.
+## ⏭️ HOL TARTUNK (2026-12-31 19:30 UTC) – RIASZTÁS, ZÁR, CHATGPT-SZOBÁK ÉLES
+Összefoglaló: `docs/RENDSZER.md` 10n. A 12-31-i sorrend (A saját modell és zár, B riasztás, C üzempróba, D irányelv és selejtezés) **kész**.
+- **Élesben:** hangos riasztás telefonos nyugtázással (toti bekapcsolta; S Bridge 3.0.18), automatikus hibajelentés (`uzemi-hibak`), a zár metaadat-védelme, a saját modell szabályai, `tetel-ellenorzes` és `kepesseg.py hasznalat`,
+  ChatGPT `rooms_read` + `rooms_write`, üzenetlista a legújabbal elöl, Copilot pihentetve. Kapus visszaállítási címkék: `elozo-20261231-002429` (zár), `elozo-20261231-185540` (szobaírás); a többi: `git tag -l 'elozo-kozvetlen-*2026123*'`.
+- **Fut:** a ChatGPT tíz ötletfeladata a helyi modellen (`otletek-1231` egység; `ugyek/sajat-vegrehajto/munka/otletek-1231/valaszok.jsonl`, 60 válasz; megszakadás után a `futtat.py` folytatja). Utána vak pontozás két másik modellel, eredmény totinak és
+  a ChatGPT-nek (`u20261227-165956-103e37c3`). A tizedik téma hardveradata téves (28 mag, 24 GB; valódi: 72 mag, 2×8 GB), minden beállításnál azonosan.
+- **Következő:** 01-01 03:17-es mentés mérete (`mentes-meret`, várható kb. 440 MB); szobaírás két apró lelete; valódi internetkimaradás próbája.
+- **Totira vár:** 9 kérdés az ügyekről (`ugyek/platform-strategia/eredmenyek/ugy-selejtezes-20261230.md`); melyik Roblox-játékkal folytassuk (`roblox-jatekok`); a lenti gyári tételek.
 
-> **Állás 12-30 23:25 UTC:** a helyi modell mérése toti kérésére LEÁLLÍTVA, éjjel nem fut vele semmi; reggel is csak toti szavára induljon (`~/work/edzo-nehez-meres3.sh`). Nyers eredmény: `edzoterem.py tabla nehez-utan3-nehez_mentes-1230`
-> (a 3. futást a leállítás zavarhatta). Következő útmutató-pontosítás: a csonka vagy félkész eredmény nem kész (`~/project-s-dev/sajat-utmutato`). Hangos riasztás kész, két átnéző után élesedik (`~/project-s-dev/zar-1231`), utána toti kapcsolja be:
-> Control Center → Riasztások. Selejtezési lista: `ugyek/platform-strategia/eredmenyek/ugy-selejtezes-20261230.md`. ChatGPT 12-27-i, 10 ötletfeladatos kérése megválaszolatlan (`u20261227-165956-103e37c3`).
-
-> **Üzenetlista javítva és élesben (12-30 23:34):** a legújabb teendő van elöl (`uzenet lista`, `inbox_list`), címke `elozo-kozvetlen-uzenetlista-20261230`. A ChatGPT-nek megválaszolva, mit használ ténylegesen a rendszer:
-> `ugyek/kozponti-uzenetsor/eredmenyek/tudas-kepesseg-hasznalat-20261230.md`. Javasolt sorrend: képességnapló zárból is, tételenkénti kész-ellenőrzés, szobák a pluginban (olvasás gyors úton, írás a kapun).
-
-> **Állás 12-31 hajnal:** a zár metaadat-védelme és a hangos riasztás ÉLES (jegyzőkönyv: `ugyek/sajat-vegrehajto/eredmenyek/zar-es-riasztas-elesites-20261231.md`). A riasztás KIKAPCSOLVA, toti kapcsolja be és próbálja ki: Control Center → Riasztások.
-> Hátravan: saját modell útmutatója (csak toti szavára futhat), inverteres üzempróba 2. fele (modell írta hibajelentés), selejtezés és irányelv toti igenjére, Copilot kivétele az átnézőkből (a Gemini-modellje már nem érhető el).
-
-> **Állás 12-31 délelőtt:** a saját modell szabályai, a tételenkénti ellenőrző (`kepesseg.py futtat tetel-ellenorzes`), a teljes képességnapló (`kepesseg.py hasznalat`) és a ChatGPT szobaolvasója (`rooms_read`) ÉLES. 79 ügyből 27 maradt nyitva;
-> irányelv elfogadva (`docs/AI-FUGGETLENSEG.md`). Mérés: `ugyek/sajat-vegrehajto/eredmenyek/meres-20261231.md`; üzempróba: `ugyek/gyar-energia/eredmenyek/uzemproba-20261231.md`; mentés 2,4 GB → 0,85 GB (`mentes-meret`).
-> Következő: hibajelentés automatikus bekötése riasztáskor; szobába írás a pluginból (két átnéző); Copilot kivétele az átnézőkből; a 01-01-i mentés mérete.
-
-> **Állás 12-31 19:00 UTC:** ÉLES: hangos riasztás (toti bekapcsolta, telefonon kipróbálta; S Bridge 3.0.18 riasztási képernyővel), automatikus hibajelentés (`uzemi-hibak`), ChatGPT írása a csevegőszobákba (`rooms_write`, `elo-20261231-185540`),
-> Copilot pihentetve. Fut: a ChatGPT tíz ötletfeladata a helyi modellen (`otletek-1231` egység, `ugyek/sajat-vegrehajto/munka/otletek-1231/`), utána vak pontozás. Két apró lelet nyitva a szobaírásban: kvóta minden szobát olvas; elutasított kérés azonosítója nem újrahasználható.
-
-> **HOLNAP INNEN (12-31, gyári hálózat és kamerák; toti 12-30-án félretette):**
+> **GYÁRI HÁLÓZAT ÉS KAMERÁK (toti 12-30-án félretette):**
 > 1. **Router:** toti megrendelte (RB5009UG+S+IN), visszahívásra vár. Ha megjön: előre beállítás a szerver mellett, próba egy patikával, utána váltás. `ugyek/gyar-halozat/eredmenyek/beszerzes-20261230.md`
 > 2. **Hibás 180°-os kamera:** előbb próba a működő .82-es kamera csatlakozóján; ha a kamera rossz: DS-2CD2T45G0P-I (DomVideo, 7 810 ₴). Leltár: `ugyek/gyar-kamerak/eredmenyek/leltar-20261230.md`
 > 3. **Két kép kell totitól:** a kameradoboz matricája; a kamerákat tápláló switch(ek). Ezen múlik: CRS326 vagy CRS328-24P.
 > 4. **Elosztó** a két szervernek (16 A, földelt, 6–8 aljzat; a két táp külön: szünetmentes + fal). **iLO:** új címen él, a telefonos bekapcsolás a gyári hálózatról megy; toti írja fel a `toti-tel` jelszavát.
 > 5. A .71-es kamera órája rossz: a kamerák belépése kell hozzá.
-> 6. **GitHub Copilot Pro+ lemondva** (toti, 12-30): 2027-01-21-ig él, plusz keret 0 USD. 01-21 előtt kivenni a láncokból (`kapacitas.py`, `llm_json.py`, `kerelem.py` átnézők, `beszelgetes.py` TARTALEK, `szabalyzat.json`).
-> 7. **Saját modell mérése:** alapfeladatok 25/25 mindkét módban; nehezebbek a régi útmutatóval 9/21. **Fut** (`edzo-nehez-meres2`): ugyanaz az új útmutatóval; eredmény a `~/project-s-dev/edzo-sajat` klónból: `python3 scripts/edzoterem.py tabla nehez-elott-1230 nehez-utan-1230 nehez-utan-zar-1230`. Ha jobb: tesztsor, majd élesítés (`sajat-utmutato` és `edzo-sajat` ág). Utána a kritikus tétel: `ugyek/sajat-vegrehajto/eredmenyek/tesztesetek-sajat-hibai-20261228.md` vége.
+> 6. **GitHub Copilot Pro+ lemondva** (toti, 12-30): 2027-01-21-ig él, plusz keret 0 USD; 12-31 óta minden láncból kivéve (pihentetve).
+> 7. **Saját modell mérése:** kész, `ugyek/sajat-vegrehajto/eredmenyek/meres-20261231.md`.
 > A szerver 12-30-án új helyre került, minden szolgáltatás él.
 
 ## ⏭️ HOL TARTUNK (2026-12-29 08:20 UTC) – SAJÁT MODELL ÜGYELETESNEK, 1. CSOMAG ÉLES
