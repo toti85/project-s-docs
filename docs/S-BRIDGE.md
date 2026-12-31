@@ -28,7 +28,7 @@ APK: `~/project-s-android/kiadas/`. Kezelőfelület: Control Center → Telefon 
   ébresztő újraindítják a kapcsolatot, ha a rendszer kilőtte a folyamatot (csak ha a felhasználó nem állította le).
 - A 2.0-s app változatlanul működik (ping, állapot, értesítés); a szerver új mezőit figyelmen kívül hagyja.
 
-- **Hangos riasztás** (`scripts/riasztas.py`): a Control Center „Riasztások” nézetében toti által kiadott, `cc-riasztas-…` nevű, csak `csenget` és `ebreszt` típusra szóló, egy telefonhoz kötött jóváhagyás.
+- **Hangos riasztás** (`scripts/riasztas.py`): a Control Center „Riasztások” nézetében toti által kiadott, `cc-riasztas-…` nevű, csak `csenget` és `ebreszt` típusra szóló, egy telefonhoz kötött jóváhagyás. A 3.0.17-es apptól a csengés értesítésében „Elhallgat” és „Megnyitás” gomb van; az elhallgatás nem nyugtázás.
 
 ## Telepítés a telefonra
 Control Center → Telefon → „APK letöltése a telefonra” → megnyitás (frissíti a meglévő `.dev` csomagot, azonos
