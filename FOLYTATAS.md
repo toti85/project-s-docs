@@ -20,8 +20,13 @@ _Utolsó frissítés: 2026-12-31 (Claude Code) – a legfrissebb „HOL TARTUNK�
 - **Kész mérések (12-31 este):** ötletfeladatok vak pontozással (`eredmenyek/otletfeladatok-20261231.md`: a kreatív beállítás kétszer újszerűbb, kevésbé megvalósítható); Zárt döntés 1. próba (`eredmenyek/zart-dontes-proba1-20261231.md`:
   megbukott egy félreérthető űrlapmező miatt; 2. próba olyan feladaton, ahol a modell ma hibázik). Mindkettő: `ugyek/sajat-vegrehajto/`. A helyi modellen most semmi nem fut. „💡 Ötletelj” gomb a csevegőszobáknál (toti: nem fontos, marad).
 - **Teendő:** a 22 képességjavaslat selejtezése (`allapot/kepesseg-javaslatok.json`).
-- **Jóváhagyott irány:** „Zárt döntés” (a kis modell észrevételt ad ellenőrizhető idézettel, a döntést program mondja ki); első próba megvolt, lásd fent. A szoba hat nagy ötlete toti döntésére PARKOL.
-  Később: a helyi modell megtanulja a gyári dolgokat; a személyes asszisztens az S Pilot. `ugyek/sajat-vegrehajto/eredmenyek/szoba-okosabb-modell-20261231.md`
+- **HOLNAP INNEN (01-01, toti: „Igen, holnap folytasd a hibakódokkal”):** Deye inverter-hibakódok a helyi modellnek.
+  1. Típus azonosítása (toti adattábla-fotója segít; a négy gyári egység háromfázisú, nagyfeszültségű hibrid, `ugyek/gyar-energia/eredmenyek/inverterek-20261230.md`), hivatalos kézikönyv keresése a neten.
+  2. Hibakód-táblázat kinyerése oldalszámmal; a négy hibaregiszter (555–558) és a kézikönyv kódjainak megfeleltetése – ezt igazolni kell, nem feltételezni.
+  3. `scripts/hibajelentes.py`: magyar magyarázat + első teendő, mellette idézet és oldalszám; az idézet meglétét program ellenőrzi, egyezés nélkül marad a mai „nézd meg a kézikönyvben”.
+  4. Próba visszajátszott hibával. Csak olvasás, az inverterekhez nem nyúlunk.
+- **Irány (toti, 12-31):** a helyi modell sok mindent felügyel majd a gyárban. Szereposztás: program figyel és riaszt, a modell magyaráz és keres, toti dönt. Később ugyanígy: kamerák, hálózat, szerver, korábbi hibák megoldásai.
+  A Zárt döntés külön kutatásként nem folytatódik (2. próba elmarad), az idézet-ellenőrzés elve a hibakódoknál él tovább. A szoba nagy ötletei parkolnak; a személyes asszisztens az S Pilot.
 - **Következő:** 01-01 03:17-es mentés mérete (`mentes-meret`, várható kb. 440 MB); szobaírás két apró lelete; valódi internetkimaradás próbája.
 - **Totira vár:** 9 kérdés az ügyekről (`ugyek/platform-strategia/eredmenyek/ugy-selejtezes-20261230.md`); melyik Roblox-játékkal folytassuk (`roblox-jatekok`); a lenti gyári tételek.
 
