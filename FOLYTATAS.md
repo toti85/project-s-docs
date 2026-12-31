@@ -19,6 +19,8 @@ _Utolsó frissítés: 2026-12-31 (Claude Code) – a legfrissebb „HOL TARTUNK�
   ChatGPT `rooms_read` + `rooms_write`, üzenetlista a legújabbal elöl, Copilot pihentetve. Kapus visszaállítási címkék: `elozo-20261231-002429` (zár), `elozo-20261231-185540` (szobaírás); a többi: `git tag -l 'elozo-kozvetlen-*2026123*'`.
 - **Fut:** a ChatGPT tíz ötletfeladata a helyi modellen (`otletek-1231` egység; `ugyek/sajat-vegrehajto/munka/otletek-1231/valaszok.jsonl`, 60 válasz; megszakadás után a `futtat.py` folytatja). Utána vak pontozás két másik modellel, eredmény totinak és
   a ChatGPT-nek (`u20261227-165956-103e37c3`). A tizedik téma hardveradata téves (28 mag, 24 GB; valódi: 72 mag, 2×8 GB), minden beállításnál azonosan.
+- **Jóváhagyott irány:** „Zárt döntés” (a kis modell észrevételt ad ellenőrizhető idézettel, a döntést program mondja ki); első próba: rejtett utasítás levélben, 30 páros eset. A szoba hat nagy ötlete toti döntésére PARKOL.
+  Később: a helyi modell megtanulja a gyári dolgokat; a személyes asszisztens az S Pilot. `ugyek/sajat-vegrehajto/eredmenyek/szoba-okosabb-modell-20261231.md`
 - **Következő:** 01-01 03:17-es mentés mérete (`mentes-meret`, várható kb. 440 MB); szobaírás két apró lelete; valódi internetkimaradás próbája.
 - **Totira vár:** 9 kérdés az ügyekről (`ugyek/platform-strategia/eredmenyek/ugy-selejtezes-20261230.md`); melyik Roblox-játékkal folytassuk (`roblox-jatekok`); a lenti gyári tételek.
 
