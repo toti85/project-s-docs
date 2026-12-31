@@ -29,6 +29,10 @@ _Utolsó frissítés: 2026-12-30 (Claude Code) – a legfrissebb „HOL TARTUNK�
 > **Állás 12-31 hajnal:** a zár metaadat-védelme és a hangos riasztás ÉLES (jegyzőkönyv: `ugyek/sajat-vegrehajto/eredmenyek/zar-es-riasztas-elesites-20261231.md`). A riasztás KIKAPCSOLVA, toti kapcsolja be és próbálja ki: Control Center → Riasztások.
 > Hátravan: saját modell útmutatója (csak toti szavára futhat), inverteres üzempróba 2. fele (modell írta hibajelentés), selejtezés és irányelv toti igenjére, Copilot kivétele az átnézőkből (a Gemini-modellje már nem érhető el).
 
+> **Állás 12-31 délelőtt:** a saját modell szabályai, a tételenkénti ellenőrző (`kepesseg.py futtat tetel-ellenorzes`), a teljes képességnapló (`kepesseg.py hasznalat`) és a ChatGPT szobaolvasója (`rooms_read`) ÉLES. 79 ügyből 27 maradt nyitva;
+> irányelv elfogadva (`docs/AI-FUGGETLENSEG.md`). Mérés: `ugyek/sajat-vegrehajto/eredmenyek/meres-20261231.md`; üzempróba: `ugyek/gyar-energia/eredmenyek/uzemproba-20261231.md`; mentés 2,4 GB → 0,85 GB (`mentes-meret`).
+> Következő: hibajelentés automatikus bekötése riasztáskor; szobába írás a pluginból (két átnéző); Copilot kivétele az átnézőkből; a 01-01-i mentés mérete.
+
 > **HOLNAP INNEN (12-31, gyári hálózat és kamerák; toti 12-30-án félretette):**
 > 1. **Router:** toti megrendelte (RB5009UG+S+IN), visszahívásra vár. Ha megjön: előre beállítás a szerver mellett, próba egy patikával, utána váltás. `ugyek/gyar-halozat/eredmenyek/beszerzes-20261230.md`
 > 2. **Hibás 180°-os kamera:** előbb próba a működő .82-es kamera csatlakozóján; ha a kamera rossz: DS-2CD2T45G0P-I (DomVideo, 7 810 ₴). Leltár: `ugyek/gyar-kamerak/eredmenyek/leltar-20261230.md`
