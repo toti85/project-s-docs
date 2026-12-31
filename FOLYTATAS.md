@@ -33,6 +33,9 @@ _Utolsó frissítés: 2026-12-30 (Claude Code) – a legfrissebb „HOL TARTUNK�
 > irányelv elfogadva (`docs/AI-FUGGETLENSEG.md`). Mérés: `ugyek/sajat-vegrehajto/eredmenyek/meres-20261231.md`; üzempróba: `ugyek/gyar-energia/eredmenyek/uzemproba-20261231.md`; mentés 2,4 GB → 0,85 GB (`mentes-meret`).
 > Következő: hibajelentés automatikus bekötése riasztáskor; szobába írás a pluginból (két átnéző); Copilot kivétele az átnézőkből; a 01-01-i mentés mérete.
 
+> **Állás 12-31 19:00 UTC:** ÉLES: hangos riasztás (toti bekapcsolta, telefonon kipróbálta; S Bridge 3.0.18 riasztási képernyővel), automatikus hibajelentés (`uzemi-hibak`), ChatGPT írása a csevegőszobákba (`rooms_write`, `elo-20261231-185540`),
+> Copilot pihentetve. Fut: a ChatGPT tíz ötletfeladata a helyi modellen (`otletek-1231` egység, `ugyek/sajat-vegrehajto/munka/otletek-1231/`), utána vak pontozás. Két apró lelet nyitva a szobaírásban: kvóta minden szobát olvas; elutasított kérés azonosítója nem újrahasználható.
+
 > **HOLNAP INNEN (12-31, gyári hálózat és kamerák; toti 12-30-án félretette):**
 > 1. **Router:** toti megrendelte (RB5009UG+S+IN), visszahívásra vár. Ha megjön: előre beállítás a szerver mellett, próba egy patikával, utána váltás. `ugyek/gyar-halozat/eredmenyek/beszerzes-20261230.md`
 > 2. **Hibás 180°-os kamera:** előbb próba a működő .82-es kamera csatlakozóján; ha a kamera rossz: DS-2CD2T45G0P-I (DomVideo, 7 810 ₴). Leltár: `ugyek/gyar-kamerak/eredmenyek/leltar-20261230.md`
