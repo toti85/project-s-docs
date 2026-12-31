@@ -123,6 +123,10 @@ A `rooms_read` a csevegő- és a munkaszobákat olvassa, a `rooms_write` csak cs
 
 A pluginból érkező szöveg minden sora `> ` idézetként kerül a modellek elé, hogy ne látszhasson toti vagy más résztvevő megszólalásának. A válasz `failed` mezője a nem elinduló tagok száma, a kudarc oka a szoba utolsó soraiban olvasható. Elutasított kérés után új `request_id` kell.
 
+### Ötletelj (2026-12-31)
+
+A **Beszélgetések (AI) → 💡 Ötletelj** gomb új szobát nyit: a saját modell kreatív beállítással (1,1-es hőmérséklet, „bátor feltaláló” szerep) három ötletet ad, utána egy másik modell (Codex, tartalékként GLM vagy Claude) megmondja, melyik csinálható meg, és kijavítja a magyarságát. A szobában a **💡 Új ötletek** a beírt kéréssel folytatja. Ok: vak mérésben a kreatív beállítás kétszer újszerűbb, de kevésbé megvalósítható ötleteket adott (`ugyek/sajat-vegrehajto/eredmenyek/otletfeladatok-20261231.md`).
+
 ### Oldjátok meg
 
 A [soros munkamenet](CSEVEGO-MUNKA.md) a meglévő Főnök-agyakat használja. A közös munkapéldányt egy résztvevő írhatja egyszerre. A saját Főnök a külön `-sajat` klónjában marad. A szoba hat átadás vagy résztvevőnként két kör után megáll.
