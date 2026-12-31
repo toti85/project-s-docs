@@ -596,6 +596,7 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
 - **Hangos riasztás (12-31, `scripts/riasztas.py`, Control Center → Több → Riasztások):** sürgős bajnál (áramszünet, inverterhiba, túlmelegedés, kiesett táp vagy ventilátor) a telefon az S Bridge-en
   át ébresztőhangon, lenémítva is csenget; két egymást követő mérés kell hozzá, nyugtázásig ismétlődik (tízszer 2–3 percenként, utána 10 percenként). Minden más csendes értesítés marad. A két figyelő
   hívja, külön időzítő, modell és internet nem kell. Csak toti kapcsolhatja be, egy telefonra: a kiadott jóváhagyás kizárólag `csenget` és `ebreszt` típusra szól, bármikor visszavonható.
+  Új riasztásnál külön egységben magyar hibajelentés készül (`scripts/hibajelentes.py`): a mért adatokat és az első teendőt a program írja, a szöveget a helyi modell (nélküle is kész). Helye: Riasztások nézet és az `uzemi-hibak` ügy.
 
 ## 11. Nyitott pontok
 - **`/srv/media` megtelt** (12-28: 98 GB-ból 0 szabad; Mesék 65, Filmek 21, Letöltések 7,4 GB): új letöltés nem fér el. Toti döntése (12-29): nem bővítjük, ő töröl filmeket.
