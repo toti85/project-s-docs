@@ -508,6 +508,10 @@ A saját modell szálában a gyors út nem fut (a háttérkörben sem), a szemé
 teendők; az ügyekben rögzített közvetlen munkák a lap alján, összecsukva. Teszt: `scripts/test_panel_pilot_telefon.py`.
 Teszt: `scripts/test_panel_pilot_muvelet.py`. A P1 tesztje: `scripts/test_panel_pilot_kozpont.py` (képernyőképek: `PILOT_KEPEK=<mappa>`).
 
+**Gyár a Kezdőlapon (2027-01-01):** sürgős riasztásnál a lap tetején kártya (mióta, fennáll-e, nyugtázva-e, hibajelentés), nyugtázás a Control Centerben vagy a telefon „Láttam” gombjával. A „Gyár” kártya az inverterek
+utolsó mérését mutatja (fogyasztás, napelem, akku, hálózat, inverterenként), 15 percnél régebbi mérésnél jelzi, hogy régi; kiírja, ha a hangos riasztás ki van kapcsolva. Forrás: `cc_adat.riasztas()` és `cc_adat.energia()`
+(`attekintes.riasztasok`, `attekintes.energia`), csak `rendszer-olvaso` tárral, művelet nincs. Teszt: `scripts/test_panel_pilot_gyar.py`.
+
 ## 10i. dev_*: gazdaoldali Git-hívások altár-bejárás nélkül (2026-12-07)
 
 A `dev_exec` homokozójában futó program beágyazott Git-tárat hozhat létre (követett gitlink útvonalán is) saját konfigurációval
@@ -623,7 +627,8 @@ Két korábbi Claude Code-munkamenet (11-03 → 12-02) feldolgozásából; rész
 - **Azonnali visszaigazolás és olvasó képességek (2026-12-24):** a panel a küldés után kiírja, hogy az üzenet megérkezett; `kepesseg futtat ugy-allapot --ugy=…`
   és `kepesseg futtat rendszer-pillanat` modell nélkül adja egy ügy, illetve a rendszer állapotát.
 - **Reggeli lap (2026-12-24, `scripts/reggeli_lap.py`):** naponta 06:45-től (Europe/Budapest) árfolyam, szerver, mentések, éjszakai fejlesztések, totira váró tételek;
-  panel: `/reggeli`. Az ügygazda köre készíti, biztosíték a `project-s-reggeli.timer`. Elavult vagy hiányzó adatnál szám helyett ezt írja. Az értesítésben tartalom nincs.
+  panel: `/reggeli`. Árfolyam (2027-01-01): elöl a money24 huszti fiókjának vételi és eladási ára (USD, EUR, HUF) a lekérés idejével – az oldal a jegyzés idejét nem közli –,
+  utána a jegybanki középárfolyam a hatálynappal; forrásjegyzék: `scripts/gyar/arfolyam_forrasok.json`. Az ügygazda köre készíti, biztosíték a `project-s-reggeli.timer`. Elavult vagy hiányzó adatnál szám helyett ezt írja. Az értesítésben tartalom nincs.
 - **Napi igazolás (`project-s-igazolas.service`):** a mentés épségét és az 5000 MB-os riasztási határt nézi; a 300 MB-os mérföldkő csak a `sikeres_nap` mezőbe számít.
 - **Tanulás a sikerből (2026-12-24):** `scripts/kepesseg_tanulas.py ismetlodik | szemle | keszit <eset.json> --ki <mappa>`. Elfogadott, csak olvasó szkriptből képességjavaslatot
   készít, ha legalább két elfogadott feladat gépi szabálya igazolja, a visszajátszás az elfogadott eredményt adja, és eltérő paraméterrel is működik. A tanult képesség írás és

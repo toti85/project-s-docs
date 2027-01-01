@@ -2,7 +2,7 @@
 
 # Folytatás – hol tartunk
 
-_Utolsó frissítés: 2026-12-31 (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
+_Utolsó frissítés: 2027-01-01 (Claude Code) – a legfrissebb „HOL TARTUNK” szakasz mindig legfelül áll_
 
 > **A teljes rendszer leírása: `docs/RENDSZER.md`.** **Új munkamenet:** a `CLAUDE.md` automatikusan betöltődik. Utána: `ugy lista`, majd a kért ügy
 > (`ugy allapot <ügy>`, `ugy folytat <ügy>`). Rendszerellenőrzés: `systemctl status project-s-rc`,
@@ -12,6 +12,11 @@ _Utolsó frissítés: 2026-12-31 (Claude Code) – a legfrissebb „HOL TARTUNK�
 > **ÉPÍTÉS ELŐTT KÖTELEZŐ (toti, 2026-12-17):** mielőtt új mechanizmust tervezel vagy megbízást adsz rá, keresd meg, mi létezik már: `git log --format="%h %ad %s" --date=short | grep -iE "<kulcsszó>"`, `docs/RENDSZER.md`, `docs/KEPESSEGEK.md`, az érintett fájl tesztjei. A megbízásba írd bele a meglévő megoldást (commit, fájl, függvény), és csak a mért hiányt javítsd. Eset: 12-16/17 a Főnök tartós állapotát és visszacsatolását újraírattuk, holott a 11-23-i checkpoint/folytatás (b11e2579) és a 12-07-i Főnök-híd (51558990) már megvolt.
 > **Nyitott stratégiai javaslat (toti, 2026-12-17; a stabilitási javítás és a verseny UTÁN):** a „meglévőt előbb” munkamód ne csak a Claude Code-é legyen, hanem minden végrehajtóé, modelltől függetlenül; új modul nélkül, előbb feltárás. Gyorsfelmérés 12-17: (1) a Főnök-szál promptja kapja az ASSZISZTENS.md-t, a FOLYTATAS.md első 12 000 karakterét és a KEPESSEGEK.md-t, a RENDSZER.md-t és a CLAUDE.md-t nem; az `ugy inditas` feladata az ügyiratot + tapasztalati blokkot kap, rendszerismeretet nem; a közvetlen psx-feladat semmit (`executor/beszelgetes.py` ~324, `scripts/ugy.py` 255–280). (2) a tapasztalati keresés (`scripts/tapasztalat.py prompt_resz`) automatikus az `ugy inditas`-nál, a Főnök-szálnál és a közvetlen psx-nél nem; a 12-06-i felülvizsgálat szerint a végrehajtók 0/1070-szer használták. (3) az élesítési kapu (`scripts/elesites.py`) nem ellenőrzi a dokumentáció frissülését; csak az MCP-eszköztábla teszt létezik. „Az érettséget az mutatja, mennyire megbízhatóan használja, amit már tud.”
 > **Történeti döntések és szerepek (11-03 → 12-02, forrásokkal):** `ugyek/kozponti-uzenetsor/eredmenyek/elozmenyek-kivonat-20261204.md` (röviden: RENDSZER.md 10f; 12-06: + ChatGPT-oldali előzmények, forrásjelöléssel).
+
+## ⏭️ HOL TARTUNK (2027-01-01 20:10 UTC) – S PILOT
+- **Kész:** toti telefonja a napló szerint teljes jogú kulccsal lépett be (`telefon3`, 19:40); a Pilot kezdőlapján riasztások és a gyári inverterek. Visszaállítás: `elozo-kozvetlen-pilot-gyar-20270101`.
+- **Totira vár:** (1) a régi kulcsok (`telefon2`, `toti-telefon`) visszavonása; (2) első teljes próba: Főnök-kérdés, egy jóváhagyás, telefon-átadás, kamera; (3) a hangos riasztás ma 11:49 óta ki van kapcsolva (az ő fiókjából): így marad-e.
+- **Következő:** egyszerűbb beléptetés a Control Centerből (jogosultság, tehát kritikus: két átnéző), `ugyek/s-pilot/eredmenyek/ATADAS-20270101.md`. A Deye-hibakódok sorrendje lent változatlan.
 
 ## ⏭️ HOL TARTUNK (2026-12-31 19:30 UTC) – RIASZTÁS, ZÁR, CHATGPT-SZOBÁK ÉLES
 Összefoglaló: `docs/RENDSZER.md` 10n. A 12-31-i sorrend (A saját modell és zár, B riasztás, C üzempróba, D irányelv és selejtezés) **kész**.
