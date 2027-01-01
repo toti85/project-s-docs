@@ -25,6 +25,10 @@ _Utolsó frissítés: 2026-12-31 (Claude Code) – a legfrissebb „HOL TARTUNK�
   2. Hibakód-táblázat kinyerése oldalszámmal; a négy hibaregiszter (555–558) és a kézikönyv kódjainak megfeleltetése – ezt igazolni kell, nem feltételezni.
   3. `scripts/hibajelentes.py`: magyar magyarázat + első teendő, mellette idézet és oldalszám; az idézet meglétét program ellenőrzi, egyezés nélkül marad a mai „nézd meg a kézikönyvben”.
   4. Próba visszajátszott hibával. Csak olvasás, az inverterekhez nem nyúlunk.
+  5. Utána: egyoldalas, nyomtatható „Mit tegyek, ha…” lap AI nélkül (áramszünet, leállt szerver, nincs internet, inverterhiba), hogy más is használhassa.
+  6. **Lyuk a riasztásban:** áramszünetnél csak akkor csenget a telefon, ha a szerver, a switch, a router és a szolgáltató doboza is áram alatt marad. Toti megnézi a gyárban: melyik van szünetmentesen vagy inverteres (akkus) ágon, és megy-e a net áramszünetkor.
+     Ettől függ: router szünetmentesre, vagy külső figyelő a gyáron kívül, amely a szerver elhallgatására szól (gép és hely: toti döntése).
+  7. Toti képe az inverter adattáblájáról vagy az appból a teljes típusnévvel; ha nincs, olvasás az inverterből. Végül a 22 képességjavaslat és a hajnali mentés mérete.
 - **Irány (toti, 12-31):** a helyi modell sok mindent felügyel majd a gyárban. Szereposztás: program figyel és riaszt, a modell magyaráz és keres, toti dönt. Később ugyanígy: kamerák, hálózat, szerver, korábbi hibák megoldásai.
   A Zárt döntés külön kutatásként nem folytatódik (2. próba elmarad), az idézet-ellenőrzés elve a hibakódoknál él tovább. A szoba nagy ötletei parkolnak; a személyes asszisztens az S Pilot.
 - **Következő:** 01-01 03:17-es mentés mérete (`mentes-meret`, várható kb. 440 MB); szobaírás két apró lelete; valódi internetkimaradás próbája.
