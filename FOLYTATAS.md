@@ -18,6 +18,7 @@ _Utolsó frissítés: 2027-01-01 (Claude Code) – a legfrissebb „HOL TARTUNK�
 - **Totira vár:** (1) a régi kulcsok (`telefon2`, `toti-telefon`) visszavonása; (2) első teljes próba: Főnök-kérdés, egy jóváhagyás, telefon-átadás, kamera; (3) a hangos riasztás ma 11:49 óta ki van kapcsolva (az ő fiókjából): így marad-e.
 - **Félretéve (toti, 01-01):** egygombos beléptetés, most nem fontos.
 - **Reggeli lap (01-01):** elöl a money24 huszti árfolyama a lekérés idejével, utána a jegybanki; első éles lap 01-02 06:45. Visszaállítás: `elozo-kozvetlen-money24-20270101`.
+  Napközben félóránként frissül (`project-s-arfolyam.timer`), a Pilot kezdőlapján kártya „Frissítés most” gombbal; visszaállítás: `elozo-kozvetlen-arfolyamkartya-20270101` (+ az időzítő leállítása).
   **Nyitva:** egy Facebook-csoport árfolyam-bejegyzései is kellenek; a csoport linkjére várunk (toti). A Deye-hibakódok sorrendje lent változatlan.
 
 ## ⏭️ HOL TARTUNK (2026-12-31 19:30 UTC) – RIASZTÁS, ZÁR, CHATGPT-SZOBÁK ÉLES
