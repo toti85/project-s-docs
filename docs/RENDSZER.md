@@ -512,6 +512,9 @@ Teszt: `scripts/test_panel_pilot_muvelet.py`. A P1 tesztje: `scripts/test_panel_
 utolsó mérését mutatja (fogyasztás, napelem, akku, hálózat, inverterenként), 15 percnél régebbi mérésnél jelzi, hogy régi; kiírja, ha a hangos riasztás ki van kapcsolva. Forrás: `cc_adat.riasztas()` és `cc_adat.energia()`
 (`attekintes.riasztasok`, `attekintes.energia`), csak `rendszer-olvaso` tárral, művelet nincs. Teszt: `scripts/test_panel_pilot_gyar.py`.
 
+**Árfolyam a Kezdőlapon (2027-01-01):** a money24 huszti ára (USD, EUR, HUF; vétel, eladás) a lekérés idejével. `project-s-arfolyam.timer`: 07:00–19:30 között félóránként, csak a money24 (a jegybank napi kerete a reggeli lapé);
+„Frissítés most”: `POST /pilot/arfolyam` (`rendszer-olvaso`, 4 perc szünet, napi 60 kérés). Az oldal a jegyzés idejét nem közli, ezért a változás ideje a saját lekéréseinkből látszik (`arfolyam.valto_kep`); a reggeli lap is kiírja.
+
 ## 10i. dev_*: gazdaoldali Git-hívások altár-bejárás nélkül (2026-12-07)
 
 A `dev_exec` homokozójában futó program beágyazott Git-tárat hozhat létre (követett gitlink útvonalán is) saját konfigurációval
