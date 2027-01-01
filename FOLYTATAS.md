@@ -16,7 +16,9 @@ _Utolsó frissítés: 2027-01-01 (Claude Code) – a legfrissebb „HOL TARTUNK�
 ## ⏭️ HOL TARTUNK (2027-01-01 20:10 UTC) – S PILOT
 - **Kész:** toti telefonja a napló szerint teljes jogú kulccsal lépett be (`telefon3`, 19:40); a Pilot kezdőlapján riasztások és a gyári inverterek. Visszaállítás: `elozo-kozvetlen-pilot-gyar-20270101`.
 - **Totira vár:** (1) a régi kulcsok (`telefon2`, `toti-telefon`) visszavonása; (2) első teljes próba: Főnök-kérdés, egy jóváhagyás, telefon-átadás, kamera; (3) a hangos riasztás ma 11:49 óta ki van kapcsolva (az ő fiókjából): így marad-e.
-- **Következő:** egyszerűbb beléptetés a Control Centerből (jogosultság, tehát kritikus: két átnéző), `ugyek/s-pilot/eredmenyek/ATADAS-20270101.md`. A Deye-hibakódok sorrendje lent változatlan.
+- **Félretéve (toti, 01-01):** egygombos beléptetés, most nem fontos.
+- **Reggeli lap (01-01):** elöl a money24 huszti árfolyama a lekérés idejével, utána a jegybanki; első éles lap 01-02 06:45. Visszaállítás: `elozo-kozvetlen-money24-20270101`.
+  **Nyitva:** egy Facebook-csoport árfolyam-bejegyzései is kellenek; a csoport linkjére várunk (toti). A Deye-hibakódok sorrendje lent változatlan.
 
 ## ⏭️ HOL TARTUNK (2026-12-31 19:30 UTC) – RIASZTÁS, ZÁR, CHATGPT-SZOBÁK ÉLES
 Összefoglaló: `docs/RENDSZER.md` 10n. A 12-31-i sorrend (A saját modell és zár, B riasztás, C üzempróba, D irányelv és selejtezés) **kész**.
