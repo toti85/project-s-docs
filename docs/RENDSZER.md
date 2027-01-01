@@ -700,6 +700,10 @@ talalt → ertekelt → ajanlat_kesz (toti jóváhagyására vár) → bekuldve 
 visszalepett). A beadás, az elnyerés és a kifizetés tényét toti rögzíti; a kifizetéshez összeg és igazolás kell. A napi számok
 (`napi`) a reggeli jelentésben és a Control Center áttekintésén látszanak; a stratégia: `ugyek/platform-strategia/`.
 
+**Napi lehetőségfigyelő** (2027-01-01): `scripts/lehetoseg_figyelo.py`, időzítő `lehetoseg-figyelo.timer` (05:12 és 15:12 UTC). Belépés nélkül olvasható források: Freelancer.com API
+(hozzánk illő témák, legfeljebb 35 ajánlat; magyar/ukrán munkánál 60), Devpost (legalább 3000 USD díj), DrivenData (nyitott díjas versenyek), Telegram @grantsua. Az új tételek a reggeli lap „💼 Új munkák és
+versenyek” részében; két napja néma forrást és álló figyelőt külön kimond. Nem pályázik, nem értesít; 403-at adó oldalt nem kerül meg. Állapot: `~/.local/state/project-s/lehetoseg-figyelo/`. Teszt: `scripts/test_lehetoseg_figyelo.py`.
+
 ### Bevételi irány és eszközök (2026-12-01/02)
 - Arány: 60% Fiverr/közvetlen · 25% Upwork-előkészítés · 15% bounty (`ugyek/platform-strategia/eredmenyek/lehetoseg-terkep-20261201.md`).
 - **Fiverr** (fiók: totivisk): gig A „build ai agents that automate tasks with verifiable results” ($50/$150/$350), gig B árfigyelés
