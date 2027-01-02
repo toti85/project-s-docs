@@ -1,6 +1,6 @@
 <!-- Automatikus tükör a privát Projekt S műhelyrepóból (scripts/docs_tukor.py). Személyes és hálózati adatok kitakarva. Ne itt szerkeszd. -->
 
-# Szerver-képességek (generált: 2027-01-01 22:39 UTC, `scripts/kepessegek.py`)
+# Szerver-képességek (generált: 2027-01-02 03:17 UTC, `scripts/kepessegek.py`)
 
 > Mért állapot. Ha ez ellentmond egy régebbi ügyiratnak vagy javaslatlistának, EZ az érvényes.
 
@@ -60,7 +60,7 @@ proba    kikapcsolva (opcionális tesztvégpont)  a végpont nem válaszol (http
 - visszaállítási próba: ✅ RENDBEN (2027-01-01T03:25:11+00:00, 2094/2094 napló, `scripts/visszaallitas_proba.py`)
 
 ## Ügygazda (önálló irányító)
-- állapot: bekapcsolva; saját ügyek: elso-megbizas-toti-jovahagyasi-csomag; döntési sor: 112; elakadás (összes/megoldott): 7/7
+- állapot: bekapcsolva; saját ügyek: elso-megbizas-toti-jovahagyasi-csomag; döntési sor: 116; elakadás (összes/megoldott): 7/7
 - leírás: `docs/UGYGAZDA.md`; NEAR külső műveletek: `scripts/near_kulso.py`; ügynapló: `ugy naplo ellenoriz`
 
 ## Főnök önállóan (szuper-végrehajtó)
