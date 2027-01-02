@@ -97,6 +97,10 @@ A panel Szoba-nézete (`mcp/cc_szoba.py`) a listán és a részleten mutatja a f
 
 Próba: `python3 scripts/test_szoba_szolg.py` (szimulált adapter, systemd nélkül: megszakadt kör → folytat → kész; egyidejű folytatás; kettős futtató kizárva; újraindítás utáni viselkedés).
 
+### Ébresztő a szolgáltatói keret miatt megállt szobákhoz (2027-01-02)
+
+`scripts/szoba_ebreszto.py`, időzítő: `szoba-ebreszto.timer` (5 percenként, modell nélkül). `figyel NÉV [--modell claude-opus-5-6]` után a szobát és folytatásait nézi: ha az utolsó kör rövid keret-hibaüzenettel állt meg, a jelzett nullázódás után 3 perccel `folytat`-ot hív (naponta legfeljebb 6-szor). Más okból megállt szobához nem nyúl. Kész szobát elenged. Ok: 01-01-jén 23:33-kor a Claude-keret a szobákat és a felügyelő munkamenetet egyszerre állította meg.
+
 ## Többmodelles csevegőszoba (2026-12-29)
 
 A **Beszélgetések (AI) → Új csevegőszoba** útvonalon név és legalább egy résztvevő kell. A nevet külön tároljuk a véletlen azonosítótól. A páros munka mappáit, Git-klónjait és futtatóját a csevegés nem használja. A tagok száma legfeljebb 12. Egy üzenet legfeljebb 8000 karakter.
